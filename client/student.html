@@ -388,6 +388,7 @@
   <script>
     const LETTERS = ['A', 'B', 'C', 'D'];
     const STORAGE_KEY = 'meb_student_session_v1';
+    const FINISH_LOCK_KEY = 'meb_finished_lock_v1';
     const PC_USER_KEY = 'meb_client_pc_username_v2';
     const PC_HOST_KEY = 'meb_client_pc_hostname_v2';
     const tabChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('meb-student-tab-sync') : null;
@@ -424,16 +425,49 @@
       }
     }
 
+    function readFinishLock() {
+      try {
+        return JSON.parse(localStorage.getItem(FINISH_LOCK_KEY) || 'null');
+      } catch {
+        return null;
+      }
+    }
+
+    function saveFinishLock(payload) {
+      if (!payload || !payload.sessionId) return;
+      try {
+        localStorage.setItem(FINISH_LOCK_KEY, JSON.stringify({
+          sessionId: payload.sessionId,
+          studentId: (payload.student && payload.student.id) || studentId || '',
+          seatNo: (payload.student && payload.student.seatNo) || '',
+          finishedAt: Date.now()
+        }));
+      } catch {}
+    }
+
+    function clearFinishLock() {
+      try { localStorage.removeItem(FINISH_LOCK_KEY); } catch {}
+    }
+
     function saveStoredSession(payload) {
       if (!payload || !payload.student) return;
+      const isFin = payload.student.status === 'finished';
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           sessionId: payload.sessionId || '',
           studentId: payload.student.id,
           status: payload.student.status,
-          finished: payload.student.status === 'finished'
+          finished: isFin
         }));
       } catch {}
+      if (isFin) {
+        saveFinishLock(payload);
+      } else {
+        const lock = readFinishLock();
+        if (lock && lock.sessionId && payload.sessionId && lock.sessionId !== payload.sessionId) {
+          clearFinishLock();
+        }
+      }
     }
 
     function clearStoredSession() {
@@ -637,6 +671,7 @@
       sse.addEventListener('exam_reset', (e) => {
         document.getElementById('finishModal').classList.add('hidden');
         document.getElementById('pausedOverlay').classList.add('hidden');
+        clearFinishLock();
         questions = [];
         applySyncPayload(JSON.parse(e.data));
       });
@@ -663,6 +698,7 @@
         const d = JSON.parse(e.data);
         sse.close();
         clearStoredSession();
+        clearFinishLock();
         studentId = '';
         showAutoError(d.reason || 'Oturumunuz yönetici tarafından sonlandırıldı.', true);
       });
@@ -676,13 +712,15 @@
       tabChannel.onmessage = (ev) => {
         if (ev.data && ev.data.type === 'STUDENT_FINISHED' && ev.data.payload) {
           document.getElementById('finishModal').classList.add('hidden');
+          saveFinishLock(ev.data.payload);
+          questions = [];
           applySyncPayload(ev.data.payload, true);
         }
       };
     }
 
     window.addEventListener('storage', (ev) => {
-      if (ev.key === STORAGE_KEY) {
+      if (ev.key === STORAGE_KEY || ev.key === FINISH_LOCK_KEY) {
         restoreSessionFromServer();
       }
     });
@@ -758,8 +796,9 @@
 
     async function syncProgressToServer(qIdx, ansVal) {
       try {
-        await fetch('/api/student/answer', {
+        const res = await fetch('/api/student/answer', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             studentId,
@@ -769,6 +808,13 @@
             currentQuestion: currentIdx
           })
         });
+        if (res.status === 403) {
+          const data = await res.json().catch(() => null);
+          if (data && data.alreadyFinished && data.payload) {
+            questions = [];
+            applySyncPayload(data.payload, true);
+          }
+        }
       } catch {
         // Non-blocking sync
       }
@@ -943,11 +989,14 @@
       try {
         const res = await fetch('/api/student/finish', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ studentId })
         });
         const data = await res.json();
         document.getElementById('finishModal').classList.add('hidden');
+        saveFinishLock(data);
+        questions = [];
         applySyncPayload(data, true);
         if (tabChannel) {
           try { tabChannel.postMessage({ type: 'STUDENT_FINISHED', payload: data }); } catch {}
@@ -972,17 +1021,23 @@
 
     async function autoJoinSalon() {
       try {
+        const saved = readStoredSession();
+        const lock = readFinishLock();
         const res = await fetch('/api/student/auto-join', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             pcUsername: clientPcIdentity.pcUsername,
-            hostName: clientPcIdentity.hostName
+            hostName: clientPcIdentity.hostName,
+            studentId: studentId || (saved && saved.studentId) || (lock && lock.studentId) || ''
           })
         });
         const data = await res.json();
         if (!res.ok) {
           if (data.alreadyFinished && data.payload) {
+            saveFinishLock(data.payload);
+            questions = [];
             applySyncPayload(data.payload, true);
             connectStudentStream();
             startTicker();
@@ -1005,18 +1060,24 @@
     async function restoreSessionFromServer() {
       try {
         const saved = readStoredSession();
+        const finishLock = readFinishLock();
         const q = new URLSearchParams();
-        if (saved && saved.studentId) q.set('studentId', saved.studentId);
+        const knownId = (saved && saved.studentId) || (finishLock && finishLock.studentId) || '';
+        if (knownId) q.set('studentId', knownId);
         if (clientPcIdentity.pcUsername) q.set('pc', clientPcIdentity.pcUsername);
         if (clientPcIdentity.hostName) q.set('host', clientPcIdentity.hostName);
         const qs = q.toString() ? `?${q.toString()}` : '';
-        const res = await fetch(`/api/student/session${qs}`, { cache: 'no-store' });
+        const res = await fetch(`/api/student/session${qs}`, { cache: 'no-store', credentials: 'same-origin' });
         if (!res.ok) {
           return autoJoinSalon();
         }
         const data = await res.json();
 
         if (data.active && data.payload) {
+          if (data.locked || (data.payload.student && data.payload.student.status === 'finished')) {
+            saveFinishLock(data.payload);
+            questions = [];
+          }
           applySyncPayload(data.payload, Boolean(data.locked));
           connectStudentStream();
           startTicker();
@@ -1024,14 +1085,25 @@
         }
 
         if (data.locked && !data.payload) {
-          showAutoError(data.lockReason || 'Bu oturumda sınav zaten tamamlandı. Tekrar giriş yapılamaz.', false);
+          saveFinishLock({ sessionId: data.sessionId });
+          showAutoError(data.lockReason || 'Bu oturumda sınav zaten tamamlandı. Yeni sekme açarak tekrar sınava giremezsiniz.', false);
           return;
         }
 
-        // Clean stale session from previous exam
+        // Clean stale session/locks from a previous exam session
         if (saved && saved.sessionId && data.sessionId && saved.sessionId !== data.sessionId) {
           clearStoredSession();
           studentId = '';
+        }
+        if (finishLock && finishLock.sessionId && data.sessionId && finishLock.sessionId !== data.sessionId) {
+          clearFinishLock();
+        } else if (finishLock && finishLock.sessionId && data.sessionId && finishLock.sessionId === data.sessionId) {
+          // Local browser already finished this exact session — strictly refuse re-entry!
+          showAutoError('Bu oturumda sınav zaten tamamlandı. Yeni sekme açarak tekrar sınava giremezsiniz.', false);
+          return;
+        } else if (saved && saved.finished && saved.sessionId && data.sessionId && saved.sessionId === data.sessionId) {
+          showAutoError('Bu oturumda sınav zaten tamamlandı. Yeni sekme açarak tekrar sınava giremezsiniz.', false);
+          return;
         }
 
         // Automatically identify & join using client PC username + server roster (no manual form)

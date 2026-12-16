@@ -1191,7 +1191,22 @@
       const pcUser = inputEl.value.trim();
       if (!pcUser) return;
 
+      const locks = serverState.finishedLocks || { tcNos: [], seatNos: [] };
+      const match = (serverState.roster || []).find((r) => normSeat(r.pcUsername) === normSeat(pcUser));
       const existing = serverState.students.find((s) => normSeat(s.seatNo) === normSeat(pcUser));
+
+      if (
+        (existing && existing.status === 'finished') ||
+        (locks.seatNos || []).includes(normSeat(pcUser)) ||
+        (match && (locks.tcNos || []).includes(match.tcNo))
+      ) {
+        alert('🔒 Bu bilgisayar / aday bu sınav oturumunu zaten tamamladı. Yeni sekme açarak tekrar sınava giremezsiniz!');
+        if (existing) selectedClientId = existing.id;
+        inputEl.value = '';
+        renderAll();
+        return;
+      }
+
       if (existing) {
         selectedClientId = existing.id;
         inputEl.value = '';
@@ -1200,7 +1215,6 @@
       }
 
       // Match roster record if present; otherwise auto-open directly with this PC's username in waiting state!
-      const match = (serverState.roster || []).find((r) => normSeat(r.pcUsername) === normSeat(pcUser));
       const isMatched = Boolean(match);
       const canonicalSeat = isMatched ? match.pcUsername : pcUser;
       const newSt = {

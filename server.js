@@ -314,8 +314,10 @@ const examState = {
   activeQuestions: [], // Snapshot of selected questions for this session
   students: new Map(), // studentId -> student object
   finishedLocks: {
+    studentIds: new Set(),
     tcNos: new Set(),
     seatNos: new Set(),
+    hostNames: new Set(),
     clientIds: new Set(),
     ips: new Set()
   }
@@ -338,44 +340,105 @@ function parseCookies(req) {
     if (idx > 0) {
       const k = part.slice(0, idx).trim();
       const v = part.slice(idx + 1).trim();
-      out[k] = decodeURIComponent(v);
+      try {
+        out[k] = decodeURIComponent(v);
+      } catch {
+        out[k] = v;
+      }
     }
   }
   return out;
 }
 
-function lockFinishedStudent(student) {
+function buildFinishCookieHeaders(student, req) {
+  const cookies = req ? parseCookies(req) : {};
+  const cid = (student && student.clientCookieId) || cookies.meb_client_id || ('cli_' + crypto.randomBytes(12).toString('hex'));
+  if (student && !student.clientCookieId) student.clientCookieId = cid;
+  const list = [
+    `meb_client_id=${encodeURIComponent(cid)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400`,
+    `meb_finished_session=${encodeURIComponent(examState.sessionId)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400`
+  ];
+  return { 'Set-Cookie': list };
+}
+
+function lockFinishedStudent(student, req = null) {
   if (!student) return;
-  if (student.tcNo) examState.finishedLocks.tcNos.add(student.tcNo);
+  student.unlockedByAdmin = false;
+  if (student.id) examState.finishedLocks.studentIds.add(student.id);
+  if (student.tcNo && student.tcNo !== '-') examState.finishedLocks.tcNos.add(student.tcNo);
   if (student.seatNo) examState.finishedLocks.seatNos.add(normalizeSeat(student.seatNo));
+  if (student.pcUsername) examState.finishedLocks.seatNos.add(normalizeSeat(student.pcUsername));
+  if (student.hostName && !isGenericPcUsername(student.hostName)) {
+    examState.finishedLocks.hostNames.add(normalizeSeat(student.hostName));
+  }
   if (student.clientCookieId) examState.finishedLocks.clientIds.add(student.clientCookieId);
   if (student.ip && !isLoopbackIp(student.ip)) examState.finishedLocks.ips.add(student.ip);
+
+  if (req) {
+    const cookies = parseCookies(req);
+    if (cookies.meb_client_id) {
+      examState.finishedLocks.clientIds.add(cookies.meb_client_id);
+    }
+    const reqIp = getClientIp(req);
+    if (reqIp && !isLoopbackIp(reqIp)) {
+      examState.finishedLocks.ips.add(reqIp);
+    }
+  }
 }
 
 function unlockFinishedStudent(student) {
   if (!student) return;
+  if (student.id) examState.finishedLocks.studentIds.delete(student.id);
   if (student.tcNo) examState.finishedLocks.tcNos.delete(student.tcNo);
   if (student.seatNo) examState.finishedLocks.seatNos.delete(normalizeSeat(student.seatNo));
+  if (student.pcUsername) examState.finishedLocks.seatNos.delete(normalizeSeat(student.pcUsername));
+  if (student.hostName) examState.finishedLocks.hostNames.delete(normalizeSeat(student.hostName));
   if (student.clientCookieId) examState.finishedLocks.clientIds.delete(student.clientCookieId);
   if (student.ip) examState.finishedLocks.ips.delete(student.ip);
 }
 
 function clearFinishedLocks() {
+  examState.finishedLocks.studentIds.clear();
   examState.finishedLocks.tcNos.clear();
   examState.finishedLocks.seatNos.clear();
+  examState.finishedLocks.hostNames.clear();
   examState.finishedLocks.clientIds.clear();
   examState.finishedLocks.ips.clear();
 }
 
-function findFinishedStudentForRequest(req, tcNo, seatNo) {
+function findFinishedStudentForRequest(req, tcNo = '', seatNo = '', studentId = '', hostName = '') {
   const cookies = parseCookies(req);
   const clientCookieId = cookies.meb_client_id || '';
+  const finishedSessionCookie = cookies.meb_finished_session || '';
   const ip = getClientIp(req);
   const normSeat = seatNo ? normalizeSeat(seatNo) : '';
+  const normHost = hostName && !isGenericPcUsername(hostName) ? normalizeSeat(hostName) : '';
 
+  // Allow explicitly admin-unlocked active student to bypass stale finishedSessionCookie
+  let explicitlyUnlocked = false;
+  if (finishedSessionCookie === examState.sessionId) {
+    for (const s of examState.students.values()) {
+      if (s.status !== 'finished' && s.unlockedByAdmin) {
+        if (
+          (studentId && s.id === studentId) ||
+          (clientCookieId && s.clientCookieId === clientCookieId) ||
+          (normSeat && normalizeSeat(s.seatNo) === normSeat) ||
+          (!isLoopbackIp(ip) && s.ip === ip)
+        ) {
+          explicitlyUnlocked = true;
+          break;
+        }
+      }
+    }
+  }
+
+  const cookieSessionLocked = !explicitlyUnlocked && finishedSessionCookie === examState.sessionId;
   const isLocked =
+    cookieSessionLocked ||
+    (studentId && examState.finishedLocks.studentIds.has(studentId)) ||
     (tcNo && examState.finishedLocks.tcNos.has(tcNo)) ||
     (normSeat && examState.finishedLocks.seatNos.has(normSeat)) ||
+    (normHost && examState.finishedLocks.hostNames.has(normHost)) ||
     (clientCookieId && examState.finishedLocks.clientIds.has(clientCookieId)) ||
     (!isLoopbackIp(ip) && examState.finishedLocks.ips.has(ip));
 
@@ -384,9 +447,11 @@ function findFinishedStudentForRequest(req, tcNo, seatNo) {
   for (const s of examState.students.values()) {
     if (s.status !== 'finished') continue;
     if (
+      (studentId && s.id === studentId) ||
       (tcNo && s.tcNo === tcNo) ||
       (clientCookieId && s.clientCookieId === clientCookieId) ||
-      (normSeat && normalizeSeat(s.seatNo) === normSeat) ||
+      (normSeat && (normalizeSeat(s.seatNo) === normSeat || normalizeSeat(s.pcUsername) === normSeat)) ||
+      (normHost && s.hostName && normalizeSeat(s.hostName) === normHost) ||
       (!isLoopbackIp(ip) && s.ip === ip)
     ) {
       return s;
@@ -1024,12 +1089,16 @@ const server = http.createServer(async (req, res) => {
             student.rosterMatched = false;
           }
           rememberIpSeat(student.ip, finalSeat);
+          if (student.status === 'finished') {
+            lockFinishedStudent(student);
+          }
           broadcastStudent(student.id, 'identity_updated', buildStudentSyncPayload(student));
         } else if (action === 'finish' && student.status === 'in_exam') {
           gradeStudent(student);
           broadcastStudent(student.id, 'exam_finished', buildStudentSyncPayload(student));
         } else if (action === 'unlock' && student.status === 'finished') {
           unlockFinishedStudent(student);
+          student.unlockedByAdmin = true;
           student.status = (examState.status === 'running' || examState.status === 'paused') ? 'in_exam' : 'waiting';
           student.finishedAt = null;
           student.score = null;
@@ -1325,16 +1394,19 @@ const server = http.createServer(async (req, res) => {
       const lockedFinished = findFinishedStudentForRequest(
         req,
         matchedForLock ? matchedForLock.tcNo : '',
-        effectiveSeat
+        effectiveSeat,
+        qStudentId,
+        resolved.hostName || qHost
       );
       if (lockedFinished) {
+        const lockHeaders = buildFinishCookieHeaders(lockedFinished.lockedWithoutRecord ? null : lockedFinished, req);
         return sendJson(res, 200, {
           sessionId: examState.sessionId,
           active: true,
           locked: true,
           lockReason: 'Bu sınav oturumunu tamamladınız. Yeni sekme açarak tekrar sınava giremezsiniz.',
           payload: lockedFinished.lockedWithoutRecord ? null : buildStudentSyncPayload(lockedFinished)
-        });
+        }, lockHeaders);
       }
 
       // 2. Check existing active session by studentId, browser cookie, LAN IP, or same-host seatNo
@@ -1369,6 +1441,11 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (found) {
+        const extraHeaders = found.status === 'finished'
+          ? buildFinishCookieHeaders(found, req)
+          : (found.unlockedByAdmin
+            ? { 'Set-Cookie': 'meb_finished_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' }
+            : {});
         return sendJson(res, 200, {
           sessionId: examState.sessionId,
           active: true,
@@ -1377,7 +1454,7 @@ const server = http.createServer(async (req, res) => {
             ? 'Bu sınav oturumunu tamamladınız. Yeni sekme açarak tekrar sınava giremezsiniz.'
             : '',
           payload: buildStudentSyncPayload(found)
-        });
+        }, extraHeaders);
       }
 
       return sendJson(res, 200, {
@@ -1393,11 +1470,12 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       const rawPc = String(body.pcUsername || '').trim().slice(0, 40);
       const rawHost = String(body.hostName || '').trim().slice(0, 40);
+      const bodyStudentId = String(body.studentId || '').trim().slice(0, 64);
       const cookies = parseCookies(req);
       const clientCookieId = cookies.meb_client_id || ('cli_' + crypto.randomBytes(12).toString('hex'));
       const ip = getClientIp(req);
       const cookieHeader = {
-        'Set-Cookie': `meb_client_id=${encodeURIComponent(clientCookieId)}; Path=/; HttpOnly; SameSite=Lax`
+        'Set-Cookie': `meb_client_id=${encodeURIComponent(clientCookieId)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400`
       };
 
       // Check existing student by cookie first so reloads without ?pc keep the same seat
@@ -1421,14 +1499,15 @@ const server = http.createServer(async (req, res) => {
       }
       const candidateTc = matchedEntry ? matchedEntry.tcNo : '';
 
-      // 1. Strictly block re-entry if this PC / cookie / TC / IP already finished this session
-      const lockedFinished = findFinishedStudentForRequest(req, candidateTc, seatNo);
+      // 1. Strictly block re-entry if this PC / cookie / TC / IP / finished-session already finished this session
+      const lockedFinished = findFinishedStudentForRequest(req, candidateTc, seatNo, bodyStudentId, hostName);
       if (lockedFinished) {
+        const lockHeaders = buildFinishCookieHeaders(lockedFinished.lockedWithoutRecord ? null : lockedFinished, req);
         return sendJson(res, 403, {
           error: 'Bu oturumda sınav zaten tamamlandı. Yeni sekme açarak tekrar sınava giremezsiniz.',
           alreadyFinished: true,
           payload: lockedFinished.lockedWithoutRecord ? null : buildStudentSyncPayload(lockedFinished)
-        }, cookieHeader);
+        }, lockHeaders);
       }
 
       // 2. Reuse existing active student (by cookie, LAN IP, or same-machine seatNo — NEVER hijack another LAN IP!)
@@ -1725,6 +1804,14 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       const student = examState.students.get(body.studentId);
       if (!student) return sendJson(res, 404, { error: 'Öğrenci oturumu bulunamadı.' });
+      if (student.status === 'finished') {
+        const lockHeaders = buildFinishCookieHeaders(student, req);
+        return sendJson(res, 403, {
+          error: 'Sınavı zaten tamamladınız. Cevap değiştirilemez.',
+          alreadyFinished: true,
+          payload: buildStudentSyncPayload(student)
+        }, lockHeaders);
+      }
       if (examState.status !== 'running' || student.status !== 'in_exam') {
         return sendJson(res, 400, { error: 'Sınav şu anda cevaplamaya açık değil.' });
       }
@@ -1756,10 +1843,12 @@ const server = http.createServer(async (req, res) => {
       if (student.status !== 'finished') {
         gradeStudent(student);
       }
+      lockFinishedStudent(student, req);
+      const lockHeaders = buildFinishCookieHeaders(student, req);
       const payload = buildStudentSyncPayload(student);
       broadcastStudent(student.id, 'exam_finished', payload);
       broadcastAdmin('state');
-      return sendJson(res, 200, payload);
+      return sendJson(res, 200, payload, lockHeaders);
     }
 
     res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
