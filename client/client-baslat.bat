@@ -9,4 +9,4 @@ REM =====================================================================
 REM Sunucu bilgisayarinin IP adresini buraya yazin (veya Admin panelinden hazir indirin):
 set SERVER_URL=http://localhost:3000
 
-powershell -NoProfile -Command "$u=[uri]::EscapeDataString($env:USERNAME); $h=[uri]::EscapeDataString($env:COMPUTERNAME); Start-Process ('%SERVER_URL%/?pc=' + $u + '&host=' + $h)"
+powershell -NoProfile -Command "$u=[uri]::EscapeDataString($env:USERNAME); $h=[uri]::EscapeDataString($env:COMPUTERNAME); Start-Process ('%SERVER_URL%/?pc=' + $u + '&host=' + $h)" || start "" "%SERVER_URL%/?pc=%USERNAME%&host=%COMPUTERNAME%"

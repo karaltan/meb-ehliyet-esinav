@@ -388,8 +388,8 @@
   <script>
     const LETTERS = ['A', 'B', 'C', 'D'];
     const STORAGE_KEY = 'meb_student_session_v1';
-    const PC_USER_KEY = 'meb_client_pc_username_v1';
-    const PC_HOST_KEY = 'meb_client_pc_hostname_v1';
+    const PC_USER_KEY = 'meb_client_pc_username_v2';
+    const PC_HOST_KEY = 'meb_client_pc_hostname_v2';
     const tabChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('meb-student-tab-sync') : null;
 
     function resolveClientPcIdentity() {
@@ -526,12 +526,11 @@
         saveStoredSession(payload);
       }
 
-      const isUnassigned = st.status === 'unassigned' || st.rosterMatched === false;
+      const displayName = st.fullName || st.seatNo || 'Aday';
 
       document.getElementById('hdrExamTitle').textContent = cfg.examTitle || 'T.C. MEB MTSK (Ehliyet) e-Sınavı';
-      document.getElementById('hdrCandidateInfo').textContent = isUnassigned
-        ? `Masa: ${st.seatNo || ''} • Aday Ataması Bekleniyor`
-        : `Masa: ${st.seatNo || ''} • ${st.fullName || ''} (T.C. ${st.tcNo || ''})`;
+      document.getElementById('hdrCandidateInfo').textContent =
+        `Masa: ${st.seatNo || ''} • ${displayName} (T.C. ${st.tcNo || ''})`;
 
       // Rule updates & Read-only MEB Candidate Card
       document.getElementById('waitSalonName').textContent = cfg.salonName || 'e-Sınav Salonu';
@@ -545,17 +544,17 @@
         </div>
         <div>
           <div class="id-field-label">Aday Adı Soyadı</div>
-          <div class="id-field-value" style="${isUnassigned ? 'color:#b45309;' : ''}">${isUnassigned ? 'Aday Atanmadı' : escapeHtml(st.fullName)}</div>
+          <div class="id-field-value">${escapeHtml(displayName)}</div>
         </div>
         <div>
           <div class="id-field-label">T.C. Kimlik / Aday No</div>
-          <div class="id-field-value" style="font-variant-numeric:tabular-nums;${isUnassigned ? 'color:var(--text-muted);' : ''}">${isUnassigned ? '-' : escapeHtml(st.tcNo)}</div>
+          <div class="id-field-value" style="font-variant-numeric:tabular-nums;">${escapeHtml(st.tcNo || '-')}</div>
         </div>
       `;
-      document.getElementById('unassignedPcName').textContent = st.seatNo || '';
-      document.getElementById('unassignedWarnBox').classList.toggle('hidden', !isUnassigned);
-      document.getElementById('readyBarWrap').classList.toggle('hidden', isUnassigned);
-      document.getElementById('waitPulseWrap').classList.toggle('hidden', isUnassigned);
+      const warnBox = document.getElementById('unassignedWarnBox');
+      if (warnBox) warnBox.classList.add('hidden');
+      document.getElementById('readyBarWrap').classList.remove('hidden');
+      document.getElementById('waitPulseWrap').classList.remove('hidden');
       updateReadyButton(Boolean(st.ready));
 
       answers = { ...(st.answers || {}) };
@@ -571,7 +570,7 @@
         return;
       }
 
-      if (!isUnassigned && (payload.examStatus === 'running' || payload.examStatus === 'paused') && Array.isArray(payload.questions) && payload.questions.length > 0) {
+      if ((payload.examStatus === 'running' || payload.examStatus === 'paused') && Array.isArray(payload.questions) && payload.questions.length > 0) {
         questions = payload.questions;
         if (currentIdx >= questions.length) currentIdx = 0;
         showOnly('viewExam');
@@ -1004,6 +1003,7 @@
         const q = new URLSearchParams();
         if (saved && saved.studentId) q.set('studentId', saved.studentId);
         if (clientPcIdentity.pcUsername) q.set('pc', clientPcIdentity.pcUsername);
+        if (clientPcIdentity.hostName) q.set('host', clientPcIdentity.hostName);
         const qs = q.toString() ? `?${q.toString()}` : '';
         const res = await fetch(`/api/student/session${qs}`, { cache: 'no-store' });
         if (!res.ok) {
