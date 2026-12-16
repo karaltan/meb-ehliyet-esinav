@@ -102,6 +102,7 @@
       <span id="hdrStatusBadge" class="badge badge-waiting">BEKLEMEDE</span>
       <div id="hdrTimer" class="timer-box">45:00</div>
       <a href="/" target="_blank" class="btn btn-ghost-light no-print">Öğrenci Ekranını Aç ↗</a>
+      <button type="button" id="btnAdminLogout" class="btn btn-ghost-light no-print hidden" title="Yönetici oturumunu kapat">Çıkış</button>
     </div>
   </header>
 
@@ -117,12 +118,12 @@
         <form id="loginForm">
           <div class="form-group">
             <label class="form-label" for="pinInput">Yönetici PIN Kodu</label>
-            <input id="pinInput" type="password" class="form-input" placeholder="PIN giriniz (Varsayılan: 1234)" value="1234" required />
+            <input id="pinInput" type="password" class="form-input" placeholder="Yönetici PIN kodunu giriniz" autocomplete="off" required />
           </div>
           <button type="submit" id="loginBtn" class="btn btn-primary" style="width: 100%;">Yönetici Paneline Gir</button>
         </form>
         <p style="font-size: 12.5px; color: var(--text-muted); margin: 14px 0 0 0;">
-          Bu dosya sunucu tarafında çalışır. Sınav dersini seçip başlattığınız anda ağdaki tüm bağlı öğrenci bilgisayarlarına sorular otomatik olarak gönderilir.
+          Bu panel yalnızca sunucu bilgisayarından erişilebilir. Sınav dersini seçip başlattığınız anda ağdaki tüm bağlı öğrenci bilgisayarlarına sorular otomatik olarak gönderilir.
         </p>
       </div>
     </div>
@@ -488,13 +489,33 @@
     function showLogin() {
       document.getElementById('loginView').classList.remove('hidden');
       document.getElementById('adminView').classList.add('hidden');
+      const logoutBtn = document.getElementById('btnAdminLogout');
+      if (logoutBtn) logoutBtn.classList.add('hidden');
+      const pinEl = document.getElementById('pinInput');
+      if (pinEl) pinEl.value = '';
       if (sse) { sse.close(); sse = null; }
     }
 
     function showDashboard() {
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('adminView').classList.remove('hidden');
+      const logoutBtn = document.getElementById('btnAdminLogout');
+      if (logoutBtn) logoutBtn.classList.remove('hidden');
     }
+
+    document.getElementById('btnAdminLogout')?.addEventListener('click', async () => {
+      try {
+        if (adminToken) {
+          await fetch('/api/admin/logout', {
+            method: 'POST',
+            headers: { 'X-Admin-Token': adminToken }
+          });
+        }
+      } catch {}
+      adminToken = '';
+      sessionStorage.removeItem('meb_admin_token');
+      showLogin();
+    });
 
     function connectStream() {
       if (sse) sse.close();

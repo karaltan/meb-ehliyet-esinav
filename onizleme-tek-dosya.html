@@ -37,14 +37,17 @@
 
       <!-- View Switcher -->
       <div class="flex flex-wrap items-center gap-1.5 bg-white/10 p-1 rounded-lg border border-white/15">
-        <button id="modeSplit" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-white text-[#0e2a47]">
-          Bölünmüş (Server + Client)
+        <button id="modeClient" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-white text-[#0e2a47]">
+          Öğrenci (Client)
         </button>
         <button id="modeAdmin" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-white/90 hover:bg-white/15">
-          Yönetici (Server)
+          🔒 Yönetici (Server)
         </button>
-        <button id="modeClient" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-white/90 hover:bg-white/15">
-          Öğrenci (Client)
+        <button id="modeSplit" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-white/90 hover:bg-white/15">
+          🔒 Bölünmüş (Server + Client)
+        </button>
+        <button id="btnLockAdmin" class="hidden px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-rose-600/90 hover:bg-rose-700 text-white" title="Yönetici panelini kilitle">
+          Çıkış
         </button>
       </div>
 
@@ -58,11 +61,32 @@
     </div>
   </header>
 
+  <!-- Admin PIN Gate Modal (Standalone Preview) -->
+  <div id="previewAdminPinModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="w-full max-w-sm bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-xl overflow-hidden">
+      <div class="meb-nav-bg text-white px-4 py-3 border-b-2 border-[#c8102e]">
+        <div class="text-[11px] uppercase tracking-wider text-slate-300">Yetkili Erişim</div>
+        <h3 class="font-bold text-base">Yönetici / Öğretmen PIN Girişi</h3>
+      </div>
+      <form id="previewAdminPinForm" class="p-4 space-y-3">
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Yönetici paneline yalnızca öğretmen / salon başkanı erişebilir. Devam etmek için yönetici PIN kodunu giriniz.
+        </p>
+        <div id="previewAdminPinErr" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-md px-3 py-2"></div>
+        <input id="previewAdminPinInput" type="password" autocomplete="off" required placeholder="Yönetici PIN kodunu giriniz" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-semibold" />
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" id="btnCancelAdminPin" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold cursor-pointer">İptal</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-[#0e2a47] hover:bg-[#091d33] text-white text-xs font-bold cursor-pointer">Giriş Yap</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Main Workspace -->
-  <main id="workspaceGrid" class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+  <main id="workspaceGrid" class="flex-1 max-w-[1200px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 gap-4 items-start">
 
     <!-- ==================== LEFT PANE: SERVER / YÖNETİCİ PANELİ ==================== -->
-    <section id="adminPane" class="bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-sm overflow-hidden min-w-0">
+    <section id="adminPane" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-sm overflow-hidden min-w-0">
       <!-- Pane Header -->
       <div class="px-4 py-3 border-b border-[var(--border)] bg-[var(--sidebar)] flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -1428,8 +1452,44 @@
       renderClient();
     };
 
-    // View Mode Switcher
+    // View Mode Switcher (Admin/Split gated behind PIN so students cannot enter as admin)
+    const PREVIEW_ADMIN_PIN = '1234';
+    const PREVIEW_ADMIN_AUTH_KEY = 'meb_preview_admin_unlocked_v1';
+    let previewAdminUnlocked = false;
+    try { previewAdminUnlocked = sessionStorage.getItem(PREVIEW_ADMIN_AUTH_KEY) === '1'; } catch {}
+    let pendingAdminMode = null;
+
+    function updateAdminLockBadges() {
+      const btnLock = document.getElementById('btnLockAdmin');
+      const mAdmin = document.getElementById('modeAdmin');
+      const mSplit = document.getElementById('modeSplit');
+      if (btnLock) btnLock.classList.toggle('hidden', !previewAdminUnlocked);
+      if (mAdmin) mAdmin.textContent = previewAdminUnlocked ? 'Yönetici (Server)' : '🔒 Yönetici (Server)';
+      if (mSplit) mSplit.textContent = previewAdminUnlocked ? 'Bölünmüş (Server + Client)' : '🔒 Bölünmüş (Server + Client)';
+    }
+
+    function openAdminPinModal(targetMode) {
+      pendingAdminMode = targetMode;
+      const modal = document.getElementById('previewAdminPinModal');
+      const inp = document.getElementById('previewAdminPinInput');
+      const err = document.getElementById('previewAdminPinErr');
+      if (err) { err.textContent = ''; err.classList.add('hidden'); }
+      if (inp) inp.value = '';
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => inp && inp.focus(), 30);
+    }
+
+    function closeAdminPinModal() {
+      pendingAdminMode = null;
+      const modal = document.getElementById('previewAdminPinModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
     function setViewMode(mode) {
+      if ((mode === 'admin' || mode === 'split') && !previewAdminUnlocked) {
+        openAdminPinModal(mode);
+        return;
+      }
       viewMode = mode;
       const grid = document.getElementById('workspaceGrid');
       const adminPane = document.getElementById('adminPane');
@@ -1456,13 +1516,41 @@
         adminPane.classList.add('hidden');
         clientPane.classList.remove('hidden');
       }
+      updateAdminLockBadges();
       renderClient();
     }
+
+    document.getElementById('previewAdminPinForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('previewAdminPinInput');
+      const err = document.getElementById('previewAdminPinErr');
+      if (String((inp && inp.value) || '').trim() !== PREVIEW_ADMIN_PIN) {
+        if (err) {
+          err.textContent = 'Hatalı yönetici PIN kodu.';
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+      previewAdminUnlocked = true;
+      try { sessionStorage.setItem(PREVIEW_ADMIN_AUTH_KEY, '1'); } catch {}
+      const target = pendingAdminMode || 'split';
+      closeAdminPinModal();
+      setViewMode(target);
+    });
+
+    document.getElementById('btnCancelAdminPin')?.addEventListener('click', closeAdminPinModal);
+    document.getElementById('btnLockAdmin')?.addEventListener('click', () => {
+      previewAdminUnlocked = false;
+      try { sessionStorage.removeItem(PREVIEW_ADMIN_AUTH_KEY); } catch {}
+      setViewMode('client');
+    });
 
     document.getElementById('modeSplit').onclick = () => setViewMode('split');
     document.getElementById('modeAdmin').onclick = () => setViewMode('admin');
     document.getElementById('modeClient').onclick = () => setViewMode('client');
 
+    updateAdminLockBadges();
+    setViewMode(previewAdminUnlocked ? 'split' : 'client');
     renderAll();
   </script>
 </body>

@@ -10,6 +10,7 @@ const { URL } = require('url');
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
+const ALLOW_REMOTE_ADMIN = String(process.env.ALLOW_REMOTE_ADMIN || '').toLowerCase() === 'true';
 
 const DATA_DIR = path.join(__dirname, 'data');
 const QUESTIONS_FILE = path.join(DATA_DIR, 'questions.json');
@@ -175,15 +176,33 @@ function rememberIpSeat(ip, seatNo) {
 }
 
 const GENERIC_PC_USERNAMES = new Set([
-  'admin', 'administrator', 'root', 'user', 'kullanici', 'kullanıcı',
+  'admin', 'administrator', 'localadmin', 'sysadmin', 'btadmin', 'labadmin', 'superadmin',
+  'yonetici', 'yönetici', 'ogretmen', 'öğretmen', 'teacher', 'mudur', 'müdür',
+  'root', 'user', 'kullanici', 'kullanıcı',
   'ogrenci', 'öğrenci', 'student', 'guest', 'misafir', 'default',
   'defaultuser0', 'windows', 'pc', 'lab', 'sinav', 'sınav', 'meb', 'system'
 ]);
 
+function stripDomainPrefix(name) {
+  const s = String(name || '').trim();
+  if (!s) return { domain: '', user: '' };
+  const idx = s.lastIndexOf('\\');
+  if (idx >= 0) {
+    return { domain: s.slice(0, idx).trim(), user: s.slice(idx + 1).trim() };
+  }
+  return { domain: '', user: s };
+}
+
 function isGenericPcUsername(name) {
-  const n = String(name || '').trim().toLowerCase();
+  const { user } = stripDomainPrefix(name);
+  const n = user.toLowerCase();
   if (!n) return true;
-  return GENERIC_PC_USERNAMES.has(n);
+  if (GENERIC_PC_USERNAMES.has(n)) return true;
+  if (/^(?:local|sys|bt|lab|pc|okul|sinav|sınav)?[\s_-]*admin(?:istrator)?[\s_-]*(?:pc|lab|bt|\d*)$/i.test(n)) return true;
+  if (/^y[oö]netici[\s_-]*\d*$/i.test(n)) return true;
+  if (/^[oö][gğ]retmen[\s_-]*\d*$/i.test(n)) return true;
+  if (/^(?:user|kullanici|kullanıcı|guest|misafir|default)[\s_-]*\d*$/i.test(n)) return true;
+  return false;
 }
 
 function getLocalOsUsername() {
@@ -260,9 +279,14 @@ function findRosterEntry(pcUsername, hostName, ip) {
   return null;
 }
 
-async function resolveClientSeatIdentity(rawPc, rawHost, ip) {
-  let pcCand = String(rawPc || '').trim().slice(0, 40);
+async function resolveClientSeatIdentity(rawPc, rawHost, ip, clientCookieId = '') {
+  const parsedPc = stripDomainPrefix(String(rawPc || '').trim().slice(0, 40));
+  let pcCand = parsedPc.user;
   let hostCand = String(rawHost || '').trim().slice(0, 40);
+  // If Windows sent DOMAIN\admin (e.g. PC05\admin), recover PC05 as hostCand
+  if (!hostCand && parsedPc.domain && !isGenericPcUsername(parsedPc.domain)) {
+    hostCand = parsedPc.domain;
+  }
   const mappedSeat = !isLoopbackIp(ip) ? String(pcMap[ip] || '').trim().slice(0, 40) : '';
 
   // Auto-learn IP -> PC username whenever a real PC username arrives from client-baslat.bat or ?pc=PC14
@@ -271,12 +295,22 @@ async function resolveClientSeatIdentity(rawPc, rawHost, ip) {
   }
 
   if (isLoopbackIp(ip)) {
-    if (!pcCand) pcCand = getLocalOsUsername();
-    if (!hostCand) hostCand = String(os.hostname() || '').trim().slice(0, 40);
+    if (!pcCand) {
+      const localUser = stripDomainPrefix(getLocalOsUsername()).user;
+      if (!isGenericPcUsername(localUser)) pcCand = localUser;
+    }
+    if (!hostCand) {
+      const localHost = String(os.hostname() || '').trim().slice(0, 40);
+      if (!isGenericPcUsername(localHost)) hostCand = localHost;
+    }
   } else if ((!pcCand || isGenericPcUsername(pcCand)) && !mappedSeat) {
     const lan = await resolveLanClientInfo(ip);
-    if (!pcCand && lan.userName) pcCand = lan.userName;
-    if (!hostCand && lan.computerName) hostCand = lan.computerName;
+    if ((!pcCand || isGenericPcUsername(pcCand)) && lan.userName && !isGenericPcUsername(lan.userName)) {
+      pcCand = lan.userName;
+    }
+    if ((!hostCand || isGenericPcUsername(hostCand)) && lan.computerName && !isGenericPcUsername(lan.computerName)) {
+      hostCand = lan.computerName;
+    }
   }
 
   const effectivePc = (pcCand && !isGenericPcUsername(pcCand)) ? pcCand : mappedSeat;
@@ -298,14 +332,15 @@ async function resolveClientSeatIdentity(rawPc, rawHost, ip) {
   }
 
   // 2. No roster entry: prefer specific PC username or remembered IP-seat, then non-generic host.
-  //    NEVER fall back to generic "admin" on LAN — use IP-<ip> so every desk is distinct!
+  //    NEVER fall back to generic "admin" on LAN or localhost!
   let seatNo = '';
   if (effectivePc) {
     seatNo = effectivePc;
   } else if (hostCand && !isGenericPcUsername(hostCand)) {
     seatNo = hostCand;
   } else if (isLoopbackIp(ip)) {
-    seatNo = pcCand || hostCand || 'LOCAL-PC';
+    const shortTag = clientCookieId ? clientCookieId.replace(/^cli_/, '').slice(0, 4).toUpperCase() : '01';
+    seatNo = `LOCAL-${shortTag}`;
   } else {
     seatNo = `IP-${ip}`;
   }
@@ -441,6 +476,32 @@ function normalizeSeat(seat) {
 
 function isLoopbackIp(ip) {
   return ip === '127.0.0.1' || ip === '::1' || ip === 'localhost' || ip === '::ffff:127.0.0.1';
+}
+
+function getServerLocalIpSet() {
+  const ips = new Set(['127.0.0.1', '::1', 'localhost']);
+  const nets = os.networkInterfaces();
+  for (const name of Object.keys(nets)) {
+    for (const net of nets[name] || []) {
+      if (net && net.address) {
+        ips.add(String(net.address).replace(/^::ffff:/, ''));
+      }
+    }
+  }
+  return ips;
+}
+
+function isServerLocalIp(ip) {
+  const clean = String(ip || '').replace(/^::ffff:/, '').trim();
+  if (!clean) return false;
+  if (isLoopbackIp(clean)) return true;
+  return getServerLocalIpSet().has(clean);
+}
+
+function isAdminClientAllowed(req) {
+  if (ALLOW_REMOTE_ADMIN) return true;
+  const rawSocketIp = (req.socket && req.socket.remoteAddress || '').replace(/^::ffff:/, '');
+  return isServerLocalIp(rawSocketIp);
 }
 
 function parseCookies(req) {
@@ -995,14 +1056,22 @@ const server = http.createServer(async (req, res) => {
       return serveFile(res, STUDENT_HTML, 'text/html; charset=utf-8');
     }
     if (method === 'GET' && (pathname === '/admin' || pathname === '/yonetici')) {
+      if (!isAdminClientAllowed(req)) {
+        res.writeHead(302, { Location: '/' });
+        res.end();
+        return;
+      }
       return serveFile(res, ADMIN_HTML, 'text/html; charset=utf-8');
     }
     if (method === 'GET' && pathname === '/shared/styles.css') {
       return serveFile(res, SHARED_CSS, 'text/css; charset=utf-8');
     }
 
-    // Admin login
+    // Admin login (server PC only unless ALLOW_REMOTE_ADMIN=true)
     if (method === 'POST' && pathname === '/api/admin/login') {
+      if (!isAdminClientAllowed(req)) {
+        return sendJson(res, 403, { error: 'Yönetici paneline yalnızca sunucu bilgisayarından erişilebilir.' });
+      }
       const body = await readJsonBody(req);
       if (String(body.pin || '').trim() !== String(ADMIN_PIN)) {
         return sendJson(res, 401, { error: 'Hatalı yönetici PIN kodu.' });
@@ -1012,8 +1081,17 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { token, state: getAdminSnapshot() });
     }
 
+    if (method === 'POST' && pathname === '/api/admin/logout') {
+      const token = req.headers['x-admin-token'] || urlObj.searchParams.get('token');
+      if (token) adminTokens.delete(token);
+      return sendJson(res, 200, { ok: true });
+    }
+
     // Admin SSE stream
     if (method === 'GET' && pathname === '/api/admin/stream') {
+      if (!isAdminClientAllowed(req)) {
+        return sendJson(res, 403, { error: 'Yönetici paneline yalnızca sunucu bilgisayarından erişilebilir.' });
+      }
       if (!isAdminAuthorized(req, urlObj)) {
         return sendJson(res, 401, { error: 'Yetkisiz erişim' });
       }
@@ -1035,6 +1113,9 @@ const server = http.createServer(async (req, res) => {
 
     // Protected Admin API routes
     if (pathname.startsWith('/api/admin/')) {
+      if (!isAdminClientAllowed(req)) {
+        return sendJson(res, 403, { error: 'Yönetici paneline yalnızca sunucu bilgisayarından erişilebilir.' });
+      }
       if (!isAdminAuthorized(req, urlObj)) {
         return sendJson(res, 401, { error: 'Yetkisiz erişim' });
       }
@@ -1540,7 +1621,7 @@ const server = http.createServer(async (req, res) => {
       const qHost = String(urlObj.searchParams.get('host') || '').trim().slice(0, 40);
       const ip = getClientIp(req);
 
-      const resolved = await resolveClientSeatIdentity(qPc, qHost, ip);
+      const resolved = await resolveClientSeatIdentity(qPc, qHost, ip, clientCookieId);
       const effectiveSeat = resolved.seatNo;
       const matchedForLock = resolved.matchedEntry;
 
@@ -1563,7 +1644,7 @@ const server = http.createServer(async (req, res) => {
         }, lockHeaders);
       }
 
-      // 2. Check existing active session by studentId, browser cookie, LAN IP, or same-host seatNo
+      // 2. Check existing active session by studentId, browser cookie, LAN IP, or explicit same-host seatNo
       let found = qStudentId ? examState.students.get(qStudentId) : null;
       if (found && !isLoopbackIp(ip) && found.ip !== ip && found.clientCookieId !== clientCookieId) {
         found = null;
@@ -1584,7 +1665,7 @@ const server = http.createServer(async (req, res) => {
           }
         }
       }
-      if (!found && effectiveSeat && isLoopbackIp(ip)) {
+      if (!found && effectiveSeat && isLoopbackIp(ip) && ((qPc && !isGenericPcUsername(qPc)) || (qHost && !isGenericPcUsername(qHost)))) {
         const normSeat = normalizeSeat(effectiveSeat);
         for (const s of examState.students.values()) {
           if (normalizeSeat(s.seatNo) === normSeat) {
@@ -1644,7 +1725,7 @@ const server = http.createServer(async (req, res) => {
       }
 
       // Resolve this client PC's real username / computer name (avoids generic "admin" collisions & sequential numbering)
-      const resolved = await resolveClientSeatIdentity(rawPc, rawHost, ip);
+      const resolved = await resolveClientSeatIdentity(rawPc, rawHost, ip, clientCookieId);
       let seatNo = resolved.seatNo;
       const hostName = resolved.hostName || rawHost;
       const matchedEntry = resolved.matchedEntry;
@@ -1664,7 +1745,7 @@ const server = http.createServer(async (req, res) => {
         }, lockHeaders);
       }
 
-      // 2. Reuse existing active student (by cookie, LAN IP, or same-machine seatNo — NEVER hijack another LAN IP!)
+      // 2. Reuse existing active student (by cookie, LAN IP, or explicit same-machine seatNo — NEVER hijack another LAN IP!)
       let existing = existingByCookie;
       if (!existing && !isLoopbackIp(ip)) {
         for (const s of examState.students.values()) {
@@ -1674,7 +1755,7 @@ const server = http.createServer(async (req, res) => {
           }
         }
       }
-      if (!existing && isLoopbackIp(ip)) {
+      if (!existing && isLoopbackIp(ip) && ((rawPc && !isGenericPcUsername(rawPc)) || (rawHost && !isGenericPcUsername(rawHost)))) {
         const normSeat = normalizeSeat(seatNo);
         for (const s of examState.students.values()) {
           if (normalizeSeat(s.seatNo) === normSeat) {

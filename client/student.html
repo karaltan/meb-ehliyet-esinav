@@ -393,10 +393,22 @@
     const PC_HOST_KEY = 'meb_client_pc_hostname_v2';
     const tabChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('meb-student-tab-sync') : null;
 
+    function isGenericPcName(name) {
+      const raw = String(name || '').trim();
+      const bare = raw.includes('\\') ? raw.split('\\').pop().trim() : raw;
+      const n = bare.toLowerCase();
+      if (!n) return true;
+      if (/^(?:local|sys|bt|lab|pc|okul|sinav|sınav)?[\s_-]*admin(?:istrator)?[\s_-]*(?:pc|lab|bt|\d*)$/i.test(n)) return true;
+      if (/^(?:yonetici|yönetici|ogretmen|öğretmen|teacher|mudur|müdür|root|user|kullanici|kullanıcı|ogrenci|öğrenci|student|guest|misafir|default|defaultuser0|windows|pc|lab|sinav|sınav|meb|system|local-pc)[\s_-]*\d*$/i.test(n)) return true;
+      return false;
+    }
+
     function resolveClientPcIdentity() {
       const params = new URLSearchParams(window.location.search);
-      const qPc = String(params.get('pc') || params.get('user') || '').trim();
-      const qHost = String(params.get('host') || '').trim();
+      const rawQPc = String(params.get('pc') || params.get('user') || '').trim();
+      const rawQHost = String(params.get('host') || '').trim();
+      const qPc = isGenericPcName(rawQPc) ? '' : rawQPc;
+      const qHost = isGenericPcName(rawQHost) ? '' : rawQHost;
       if (qPc) {
         try { localStorage.setItem(PC_USER_KEY, qPc); } catch {}
       }
@@ -408,6 +420,14 @@
       try {
         storedPc = localStorage.getItem(PC_USER_KEY) || '';
         storedHost = localStorage.getItem(PC_HOST_KEY) || '';
+        if (storedPc && isGenericPcName(storedPc)) {
+          storedPc = '';
+          localStorage.removeItem(PC_USER_KEY);
+        }
+        if (storedHost && isGenericPcName(storedHost)) {
+          storedHost = '';
+          localStorage.removeItem(PC_HOST_KEY);
+        }
       } catch {}
       return {
         pcUsername: qPc || storedPc,
@@ -560,7 +580,7 @@
         saveStoredSession(payload);
       }
 
-      if (st.seatNo && !/^IP-/i.test(st.seatNo) && !/^(admin|administrator|user|ogrenci|local-pc)$/i.test(st.seatNo)) {
+      if (st.seatNo && !/^IP-/i.test(st.seatNo) && !/^LOCAL-/i.test(st.seatNo) && !isGenericPcName(st.seatNo)) {
         clientPcIdentity.pcUsername = st.seatNo;
         try { localStorage.setItem(PC_USER_KEY, st.seatNo); } catch {}
       }
