@@ -294,6 +294,15 @@
       </div>
     </div>
 
+    <div id="resReviewLockedBox" class="card hidden" style="margin-bottom: 18px;">
+      <h3 class="card-title" style="margin-bottom: 8px;">🔒 Soru Bazlı Cevap Anahtarı Beklemede</h3>
+      <div class="alert alert-info" style="margin-bottom: 0;">
+        Toplam sınav süresi henüz bitmediği için doğru cevaplar ve soru incelemesi şu anda gizlidir.
+        <strong>Kalan toplam sınav süresi: <span id="resRemainingTimer" style="font-variant-numeric: tabular-nums;">00:00</span></strong><br />
+        Toplam sınav süresi dolduğunda veya Salon Başkanı sınavı tamamen bitirdiğinde cevap anahtarı bu ekranda otomatik olarak açılacaktır.
+      </div>
+    </div>
+
     <div id="resReviewSection" class="card">
       <h3 class="card-title">Soru Bazlı Cevap Anahtarı ve İnceleme</h3>
       <div id="resReviewList"></div>
@@ -386,15 +395,18 @@
     }
 
     function updateTimerUI() {
+      const text = formatTime(remainingSec);
       const el = document.getElementById('studentTimer');
-      el.textContent = formatTime(remainingSec);
+      el.textContent = text;
       el.classList.toggle('urgent', remainingSec <= 300);
+      const resTimer = document.getElementById('resRemainingTimer');
+      if (resTimer) resTimer.textContent = text;
     }
 
     function startTicker() {
       if (timerInt) clearInterval(timerInt);
       timerInt = setInterval(() => {
-        if (syncData && syncData.examStatus === 'running' && syncData.student.status === 'in_exam' && remainingSec > 0) {
+        if (syncData && syncData.examStatus === 'running' && remainingSec > 0) {
           remainingSec -= 1;
           updateTimerUI();
         }
@@ -678,8 +690,17 @@
         `;
       }).join('');
 
+      const revLockedBox = document.getElementById('resReviewLockedBox');
       const revSection = document.getElementById('resReviewSection');
       const revList = document.getElementById('resReviewList');
+      updateTimerUI();
+      if (res.reviewLockedUntilExamEnds) {
+        revLockedBox.classList.remove('hidden');
+        revSection.classList.add('hidden');
+        revList.innerHTML = '';
+        return;
+      }
+      revLockedBox.classList.add('hidden');
       if (!res.review || res.review.length === 0) {
         revSection.classList.add('hidden');
         return;

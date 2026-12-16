@@ -67,7 +67,7 @@ const examState = {
     questionCount: Math.min(20, Math.max(1, questions.length || 20)),
     shuffleQuestions: true,
     showReviewAfterExam: true,
-    allowLateJoin: false
+    allowLateJoin: true
   },
   startedAt: null,
   endsAt: null,
@@ -236,6 +236,8 @@ function gradeStudent(student) {
   student.review = review;
   lockFinishedStudent(student);
 
+  const canRevealReview = Boolean(examState.config.showReviewAfterExam && examState.status === 'finished');
+
   return {
     totalQuestions: total,
     correctCount,
@@ -246,7 +248,8 @@ function gradeStudent(student) {
     passScore: Number(examState.config.passScore || 70),
     finishedAt: student.finishedAt,
     categoryBreakdown: student.categoryBreakdown,
-    review: examState.config.showReviewAfterExam ? review : []
+    review: canRevealReview ? review : [],
+    reviewLockedUntilExamEnds: Boolean(examState.config.showReviewAfterExam && examState.status !== 'finished')
   };
 }
 
@@ -347,6 +350,7 @@ function buildStudentSyncPayload(student) {
 
   if (examState.status === 'running' || examState.status === 'paused') {
     if (student.status === 'finished') {
+      // Do NOT send answer key (review) while total exam time is still running!
       payload.result = {
         totalQuestions: examState.activeQuestions.length,
         correctCount: student.correctCount,
@@ -357,7 +361,8 @@ function buildStudentSyncPayload(student) {
         passScore: examState.config.passScore,
         finishedAt: student.finishedAt,
         categoryBreakdown: student.categoryBreakdown,
-        review: examState.config.showReviewAfterExam ? student.review : []
+        review: [],
+        reviewLockedUntilExamEnds: Boolean(examState.config.showReviewAfterExam)
       };
     } else {
       payload.questions = getStudentQuestionsPayload();
@@ -373,7 +378,8 @@ function buildStudentSyncPayload(student) {
       passScore: examState.config.passScore,
       finishedAt: student.finishedAt,
       categoryBreakdown: student.categoryBreakdown,
-      review: examState.config.showReviewAfterExam ? student.review : []
+      review: examState.config.showReviewAfterExam ? student.review : [],
+      reviewLockedUntilExamEnds: false
     };
   }
 
