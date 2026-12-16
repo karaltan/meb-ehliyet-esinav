@@ -1,0 +1,1129 @@
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const crypto = require('crypto');
+const { URL } = require('url');
+
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = process.env.HOST || '0.0.0.0';
+const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
+
+const DATA_DIR = path.join(__dirname, 'data');
+const QUESTIONS_FILE = path.join(DATA_DIR, 'questions.json');
+const RESULTS_FILE = path.join(DATA_DIR, 'results.json');
+const ADMIN_HTML = path.join(__dirname, 'server-admin', 'admin.html');
+const STUDENT_HTML = path.join(__dirname, 'client', 'student.html');
+const SHARED_CSS = path.join(__dirname, 'shared', 'styles.css');
+
+if (!fs.existsSync(DATA_DIR)) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+}
+
+function loadQuestions() {
+  try {
+    const raw = fs.readFileSync(QUESTIONS_FILE, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveQuestions(list) {
+  fs.writeFileSync(QUESTIONS_FILE, JSON.stringify(list, null, 2), 'utf8');
+}
+
+function loadResultsHistory() {
+  try {
+    if (!fs.existsSync(RESULTS_FILE)) return [];
+    const raw = fs.readFileSync(RESULTS_FILE, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function appendResultRecord(record) {
+  const history = loadResultsHistory();
+  history.unshift(record);
+  fs.writeFileSync(RESULTS_FILE, JSON.stringify(history.slice(0, 200), null, 2), 'utf8');
+}
+
+let questions = loadQuestions();
+const adminTokens = new Set();
+const adminClients = new Set(); // SSE responses
+const studentStreams = new Map(); // studentId -> Set<res>
+
+const examState = {
+  sessionId: crypto.randomUUID(),
+  status: 'waiting', // 'waiting' | 'running' | 'paused' | 'finished'
+  config: {
+    examTitle: 'T.C. MEB MTSK (Ehliyet) e-Sınavı',
+    salonName: 'e-Sınav Salonu - 01',
+    durationMinutes: 45,
+    passScore: 70,
+    questionCount: Math.min(20, Math.max(1, questions.length || 20)),
+    shuffleQuestions: false,
+    showReviewAfterExam: true,
+    allowLateJoin: false
+  },
+  startedAt: null,
+  endsAt: null,
+  remainingSeconds: 45 * 60,
+  activeQuestions: [], // Snapshot of selected questions for this session
+  students: new Map(), // studentId -> student object
+  finishedLocks: {
+    tcNos: new Set(),
+    seatNos: new Set(),
+    clientIds: new Set(),
+    ips: new Set()
+  }
+};
+
+function normalizeSeat(seat) {
+  return String(seat || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function isLoopbackIp(ip) {
+  return ip === '127.0.0.1' || ip === '::1' || ip === 'localhost' || ip === '::ffff:127.0.0.1';
+}
+
+function parseCookies(req) {
+  const out = {};
+  const raw = req.headers && req.headers.cookie;
+  if (!raw) return out;
+  for (const part of raw.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx > 0) {
+      const k = part.slice(0, idx).trim();
+      const v = part.slice(idx + 1).trim();
+      out[k] = decodeURIComponent(v);
+    }
+  }
+  return out;
+}
+
+function lockFinishedStudent(student) {
+  if (!student) return;
+  if (student.tcNo) examState.finishedLocks.tcNos.add(student.tcNo);
+  if (student.seatNo) examState.finishedLocks.seatNos.add(normalizeSeat(student.seatNo));
+  if (student.clientCookieId) examState.finishedLocks.clientIds.add(student.clientCookieId);
+  if (student.ip && !isLoopbackIp(student.ip)) examState.finishedLocks.ips.add(student.ip);
+}
+
+function unlockFinishedStudent(student) {
+  if (!student) return;
+  if (student.tcNo) examState.finishedLocks.tcNos.delete(student.tcNo);
+  if (student.seatNo) examState.finishedLocks.seatNos.delete(normalizeSeat(student.seatNo));
+  if (student.clientCookieId) examState.finishedLocks.clientIds.delete(student.clientCookieId);
+  if (student.ip) examState.finishedLocks.ips.delete(student.ip);
+}
+
+function clearFinishedLocks() {
+  examState.finishedLocks.tcNos.clear();
+  examState.finishedLocks.seatNos.clear();
+  examState.finishedLocks.clientIds.clear();
+  examState.finishedLocks.ips.clear();
+}
+
+function findFinishedStudentForRequest(req, tcNo, seatNo) {
+  const cookies = parseCookies(req);
+  const clientCookieId = cookies.meb_client_id || '';
+  const ip = getClientIp(req);
+  const normSeat = seatNo ? normalizeSeat(seatNo) : '';
+
+  const isLocked =
+    (tcNo && examState.finishedLocks.tcNos.has(tcNo)) ||
+    (normSeat && examState.finishedLocks.seatNos.has(normSeat)) ||
+    (clientCookieId && examState.finishedLocks.clientIds.has(clientCookieId)) ||
+    (!isLoopbackIp(ip) && examState.finishedLocks.ips.has(ip));
+
+  if (!isLocked) return null;
+
+  for (const s of examState.students.values()) {
+    if (s.status !== 'finished') continue;
+    if (
+      (tcNo && s.tcNo === tcNo) ||
+      (clientCookieId && s.clientCookieId === clientCookieId) ||
+      (normSeat && normalizeSeat(s.seatNo) === normSeat) ||
+      (!isLoopbackIp(ip) && s.ip === ip)
+    ) {
+      return s;
+    }
+  }
+  return { lockedWithoutRecord: true };
+}
+
+function getRemainingSeconds() {
+  if (examState.status === 'running' && examState.endsAt) {
+    return Math.max(0, Math.ceil((examState.endsAt - Date.now()) / 1000));
+  }
+  return Math.max(0, Math.round(examState.remainingSeconds));
+}
+
+function sanitizeQuestionForStudent(q, index) {
+  return {
+    index,
+    id: q.id,
+    category: q.category,
+    text: q.text,
+    svg: q.svg || '',
+    imageUrl: q.imageUrl || '',
+    options: q.options
+  };
+}
+
+function getStudentQuestionsPayload() {
+  return examState.activeQuestions.map((q, idx) => sanitizeQuestionForStudent(q, idx));
+}
+
+function gradeStudent(student) {
+  const total = examState.activeQuestions.length || 1;
+  let correctCount = 0;
+  let wrongCount = 0;
+  let blankCount = 0;
+  const catMap = {};
+
+  const review = examState.activeQuestions.map((q, idx) => {
+    const selected = student.answers[idx];
+    const isAnswered = selected !== undefined && selected !== null;
+    const isCorrect = isAnswered && Number(selected) === Number(q.correctIndex);
+
+    if (!catMap[q.category]) {
+      catMap[q.category] = { category: q.category, total: 0, correct: 0, wrong: 0, blank: 0 };
+    }
+    catMap[q.category].total += 1;
+
+    if (!isAnswered) {
+      blankCount += 1;
+      catMap[q.category].blank += 1;
+    } else if (isCorrect) {
+      correctCount += 1;
+      catMap[q.category].correct += 1;
+    } else {
+      wrongCount += 1;
+      catMap[q.category].wrong += 1;
+    }
+
+    return {
+      index: idx,
+      id: q.id,
+      category: q.category,
+      text: q.text,
+      svg: q.svg || '',
+      imageUrl: q.imageUrl || '',
+      options: q.options,
+      selectedIndex: isAnswered ? Number(selected) : null,
+      correctIndex: Number(q.correctIndex),
+      isCorrect,
+      explanation: q.explanation || ''
+    };
+  });
+
+  const score = Math.round((correctCount / total) * 100);
+  const passed = score >= Number(examState.config.passScore || 70);
+
+  student.correctCount = correctCount;
+  student.wrongCount = wrongCount;
+  student.blankCount = blankCount;
+  student.score = score;
+  student.passed = passed;
+  student.categoryBreakdown = Object.values(catMap);
+  student.status = 'finished';
+  student.finishedAt = student.finishedAt || Date.now();
+  student.review = review;
+  lockFinishedStudent(student);
+
+  return {
+    totalQuestions: total,
+    correctCount,
+    wrongCount,
+    blankCount,
+    score,
+    passed,
+    passScore: Number(examState.config.passScore || 70),
+    finishedAt: student.finishedAt,
+    categoryBreakdown: student.categoryBreakdown,
+    review: examState.config.showReviewAfterExam ? review : []
+  };
+}
+
+function serializeStudentForAdmin(s) {
+  const answeredCount = Object.values(s.answers || {}).filter((v) => v !== null && v !== undefined).length;
+  return {
+    id: s.id,
+    tcNo: s.tcNo,
+    fullName: s.fullName,
+    seatNo: s.seatNo,
+    ip: s.ip,
+    status: s.status,
+    connected: s.connected,
+    joinedAt: s.joinedAt,
+    finishedAt: s.finishedAt,
+    answeredCount,
+    totalQuestions: examState.activeQuestions.length || examState.config.questionCount,
+    flaggedCount: (s.flagged || []).length,
+    currentQuestion: s.currentQuestion || 0,
+    score: s.score,
+    correctCount: s.correctCount,
+    wrongCount: s.wrongCount,
+    blankCount: s.blankCount,
+    passed: s.passed,
+    categoryBreakdown: s.categoryBreakdown || []
+  };
+}
+
+function getAdminSnapshot() {
+  const studentList = Array.from(examState.students.values())
+    .sort((a, b) => String(a.seatNo).localeCompare(String(b.seatNo), 'tr', { numeric: true }));
+
+  return {
+    sessionId: examState.sessionId,
+    status: examState.status,
+    config: examState.config,
+    remainingSeconds: getRemainingSeconds(),
+    activeQuestionCount: examState.activeQuestions.length,
+    students: studentList.map(serializeStudentForAdmin),
+    questions,
+    serverInfo: {
+      port: PORT,
+      lanUrls: getLanUrls()
+    }
+  };
+}
+
+function sendSSE(res, event, data) {
+  try {
+    res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+  } catch {
+    // Ignore closed socket
+  }
+}
+
+function broadcastAdmin(event = 'state') {
+  const payload = getAdminSnapshot();
+  for (const res of adminClients) {
+    sendSSE(res, event, payload);
+  }
+}
+
+function broadcastStudent(studentId, event, data) {
+  const set = studentStreams.get(studentId);
+  if (!set) return;
+  for (const res of set) {
+    sendSSE(res, event, data);
+  }
+}
+
+function broadcastAllStudents(event, dataOrFn) {
+  for (const [studentId, set] of studentStreams.entries()) {
+    const student = examState.students.get(studentId);
+    const data = typeof dataOrFn === 'function' ? dataOrFn(student) : dataOrFn;
+    for (const res of set) {
+      sendSSE(res, event, data);
+    }
+  }
+}
+
+function buildStudentSyncPayload(student) {
+  const payload = {
+    sessionId: examState.sessionId,
+    examStatus: examState.status,
+    config: examState.config,
+    remainingSeconds: getRemainingSeconds(),
+    student: {
+      id: student.id,
+      tcNo: student.tcNo,
+      fullName: student.fullName,
+      seatNo: student.seatNo,
+      status: student.status,
+      answers: student.answers,
+      flagged: student.flagged,
+      currentQuestion: student.currentQuestion
+    }
+  };
+
+  if (examState.status === 'running' || examState.status === 'paused') {
+    if (student.status === 'finished') {
+      payload.result = {
+        totalQuestions: examState.activeQuestions.length,
+        correctCount: student.correctCount,
+        wrongCount: student.wrongCount,
+        blankCount: student.blankCount,
+        score: student.score,
+        passed: student.passed,
+        passScore: examState.config.passScore,
+        finishedAt: student.finishedAt,
+        categoryBreakdown: student.categoryBreakdown,
+        review: examState.config.showReviewAfterExam ? student.review : []
+      };
+    } else {
+      payload.questions = getStudentQuestionsPayload();
+    }
+  } else if (examState.status === 'finished' && student.status === 'finished') {
+    payload.result = {
+      totalQuestions: examState.activeQuestions.length,
+      correctCount: student.correctCount,
+      wrongCount: student.wrongCount,
+      blankCount: student.blankCount,
+      score: student.score,
+      passed: student.passed,
+      passScore: examState.config.passScore,
+      finishedAt: student.finishedAt,
+      categoryBreakdown: student.categoryBreakdown,
+      review: examState.config.showReviewAfterExam ? student.review : []
+    };
+  }
+
+  return payload;
+}
+
+function finishExamForAll() {
+  examState.status = 'finished';
+  examState.remainingSeconds = 0;
+  examState.endsAt = null;
+
+  const summaryStudents = [];
+  for (const student of examState.students.values()) {
+    if (student.status !== 'finished') {
+      gradeStudent(student);
+    }
+    summaryStudents.push(serializeStudentForAdmin(student));
+    broadcastStudent(student.id, 'exam_finished', buildStudentSyncPayload(student));
+  }
+
+  if (summaryStudents.length > 0) {
+    appendResultRecord({
+      sessionId: examState.sessionId,
+      finishedAt: new Date().toISOString(),
+      salonName: examState.config.salonName,
+      examTitle: examState.config.examTitle,
+      questionCount: examState.activeQuestions.length,
+      students: summaryStudents
+    });
+  }
+
+  broadcastAdmin('state');
+}
+
+// Server clock ticker
+let lastBroadcastTick = 0;
+setInterval(() => {
+  if (examState.status !== 'running') return;
+  const rem = getRemainingSeconds();
+  examState.remainingSeconds = rem;
+  if (rem <= 0) {
+    finishExamForAll();
+    return;
+  }
+  const now = Date.now();
+  if (now - lastBroadcastTick >= 5000) {
+    lastBroadcastTick = now;
+    broadcastAllStudents('timer_sync', { remainingSeconds: rem, examStatus: examState.status });
+    broadcastAdmin('timer_sync');
+  }
+}, 1000);
+
+function getLanUrls() {
+  const ifaces = os.networkInterfaces();
+  const urls = [];
+  for (const list of Object.values(ifaces)) {
+    if (!list) continue;
+    for (const info of list) {
+      if (info.family === 'IPv4' && !info.internal) {
+        urls.push(`http://${info.address}:${PORT}`);
+      }
+    }
+  }
+  return urls;
+}
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > 2 * 1024 * 1024) {
+        reject(new Error('Payload too large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      if (chunks.length === 0) return resolve({});
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      } catch {
+        reject(new Error('Geçersiz JSON verisi'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function sendJson(res, statusCode, obj, extraHeaders = {}) {
+  const body = JSON.stringify(obj);
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    ...extraHeaders
+  });
+  res.end(body);
+}
+
+function serveFile(res, filePath, contentType) {
+  fs.readFile(filePath, (err, content) => {
+    if (err) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Dosya bulunamadı');
+      return;
+    }
+    res.writeHead(200, {
+      'Content-Type': contentType,
+      'Cache-Control': 'no-cache'
+    });
+    res.end(content);
+  });
+}
+
+function isAdminAuthorized(req, urlObj) {
+  const token = req.headers['x-admin-token'] || urlObj.searchParams.get('token');
+  return Boolean(token && adminTokens.has(token));
+}
+
+function getClientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.length > 0) return fwd.split(',')[0].trim();
+  return (req.socket && req.socket.remoteAddress || '').replace(/^::ffff:/, '') || '127.0.0.1';
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const server = http.createServer(async (req, res) => {
+  const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  const pathname = urlObj.pathname;
+  const method = req.method;
+
+  try {
+    // Static UI routes
+    if (method === 'GET' && (pathname === '/' || pathname === '/student' || pathname === '/client')) {
+      return serveFile(res, STUDENT_HTML, 'text/html; charset=utf-8');
+    }
+    if (method === 'GET' && (pathname === '/admin' || pathname === '/yonetici')) {
+      return serveFile(res, ADMIN_HTML, 'text/html; charset=utf-8');
+    }
+    if (method === 'GET' && pathname === '/shared/styles.css') {
+      return serveFile(res, SHARED_CSS, 'text/css; charset=utf-8');
+    }
+
+    // Admin login
+    if (method === 'POST' && pathname === '/api/admin/login') {
+      const body = await readJsonBody(req);
+      if (String(body.pin || '').trim() !== String(ADMIN_PIN)) {
+        return sendJson(res, 401, { error: 'Hatalı yönetici PIN kodu.' });
+      }
+      const token = crypto.randomBytes(24).toString('hex');
+      adminTokens.add(token);
+      return sendJson(res, 200, { token, state: getAdminSnapshot() });
+    }
+
+    // Admin SSE stream
+    if (method === 'GET' && pathname === '/api/admin/stream') {
+      if (!isAdminAuthorized(req, urlObj)) {
+        return sendJson(res, 401, { error: 'Yetkisiz erişim' });
+      }
+      res.writeHead(200, {
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-cache',
+        Connection: 'keep-alive',
+        'X-Accel-Buffering': 'no'
+      });
+      adminClients.add(res);
+      sendSSE(res, 'state', getAdminSnapshot());
+      const hb = setInterval(() => res.write(': ping\n\n'), 20000);
+      req.on('close', () => {
+        clearInterval(hb);
+        adminClients.delete(res);
+      });
+      return;
+    }
+
+    // Protected Admin API routes
+    if (pathname.startsWith('/api/admin/')) {
+      if (!isAdminAuthorized(req, urlObj)) {
+        return sendJson(res, 401, { error: 'Yetkisiz erişim' });
+      }
+
+      if (method === 'GET' && pathname === '/api/admin/state') {
+        return sendJson(res, 200, getAdminSnapshot());
+      }
+
+      if (method === 'POST' && pathname === '/api/admin/config') {
+        const body = await readJsonBody(req);
+        if (typeof body.examTitle === 'string' && body.examTitle.trim()) {
+          examState.config.examTitle = body.examTitle.trim().slice(0, 120);
+        }
+        if (typeof body.salonName === 'string' && body.salonName.trim()) {
+          examState.config.salonName = body.salonName.trim().slice(0, 80);
+        }
+        if (body.durationMinutes !== undefined) {
+          const dur = Math.max(1, Math.min(180, Number(body.durationMinutes) || 45));
+          examState.config.durationMinutes = dur;
+          if (examState.status === 'waiting') {
+            examState.remainingSeconds = dur * 60;
+          }
+        }
+        if (body.passScore !== undefined) {
+          examState.config.passScore = Math.max(1, Math.min(100, Number(body.passScore) || 70));
+        }
+        if (body.questionCount !== undefined) {
+          const maxQ = Math.max(1, questions.length);
+          examState.config.questionCount = Math.max(1, Math.min(maxQ, Number(body.questionCount) || maxQ));
+        }
+        if (body.shuffleQuestions !== undefined) {
+          examState.config.shuffleQuestions = Boolean(body.shuffleQuestions);
+        }
+        if (body.showReviewAfterExam !== undefined) {
+          examState.config.showReviewAfterExam = Boolean(body.showReviewAfterExam);
+        }
+        if (body.allowLateJoin !== undefined) {
+          examState.config.allowLateJoin = Boolean(body.allowLateJoin);
+        }
+
+        broadcastAllStudents('config_updated', { config: examState.config, remainingSeconds: getRemainingSeconds() });
+        broadcastAdmin('state');
+        return sendJson(res, 200, getAdminSnapshot());
+      }
+
+      if (method === 'POST' && pathname === '/api/admin/exam/start') {
+        if (questions.length === 0) {
+          return sendJson(res, 400, { error: 'Soru bankası boş! Önce soru ekleyin.' });
+        }
+
+        if (examState.status === 'finished') {
+          examState.sessionId = crypto.randomUUID();
+        }
+        clearFinishedLocks();
+
+        const count = Math.min(questions.length, Math.max(1, Number(examState.config.questionCount) || questions.length));
+        const pool = examState.config.shuffleQuestions ? shuffleArray(questions) : [...questions];
+        examState.activeQuestions = pool.slice(0, count);
+        examState.status = 'running';
+        examState.startedAt = Date.now();
+        examState.remainingSeconds = examState.config.durationMinutes * 60;
+        examState.endsAt = Date.now() + examState.remainingSeconds * 1000;
+
+        for (const student of examState.students.values()) {
+          student.status = 'in_exam';
+          student.answers = {};
+          student.flagged = [];
+          student.currentQuestion = 0;
+          student.finishedAt = null;
+          student.score = null;
+          student.correctCount = null;
+          student.wrongCount = null;
+          student.blankCount = null;
+          student.passed = null;
+          student.categoryBreakdown = [];
+          student.review = [];
+        }
+
+        // Push questions to all connected student computers immediately!
+        broadcastAllStudents('exam_started', (student) => (student ? buildStudentSyncPayload(student) : {}));
+        broadcastAdmin('state');
+        return sendJson(res, 200, getAdminSnapshot());
+      }
+
+      if (method === 'POST' && pathname === '/api/admin/exam/pause') {
+        if (examState.status === 'running') {
+          examState.remainingSeconds = getRemainingSeconds();
+          examState.endsAt = null;
+          examState.status = 'paused';
+          broadcastAllStudents('exam_paused', { examStatus: 'paused', remainingSeconds: examState.remainingSeconds });
+        } else if (examState.status === 'paused') {
+          examState.status = 'running';
+          examState.endsAt = Date.now() + examState.remainingSeconds * 1000;
+          broadcastAllStudents('exam_resumed', { examStatus: 'running', remainingSeconds: examState.remainingSeconds });
+        }
+        broadcastAdmin('state');
+        return sendJson(res, 200, getAdminSnapshot());
+      }
+
+      if (method === 'POST' && pathname === '/api/admin/exam/finish') {
+        finishExamForAll();
+        return sendJson(res, 200, getAdminSnapshot());
+      }
+
+      if (method === 'POST' && pathname === '/api/admin/exam/reset') {
+        const body = await readJsonBody(req);
+        examState.sessionId = crypto.randomUUID();
+        examState.status = 'waiting';
+        examState.startedAt = null;
+        examState.endsAt = null;
+        examState.remainingSeconds = examState.config.durationMinutes * 60;
+        examState.activeQuestions = [];
+        clearFinishedLocks();
+
+        if (body.clearStudents) {
+          for (const studentId of examState.students.keys()) {
+            broadcastStudent(studentId, 'kicked', { reason: 'Salon sıfırlandı. Lütfen tekrar giriş yapın.' });
+          }
+          examState.students.clear();
+        } else {
+          for (const student of examState.students.values()) {
+            student.status = 'waiting';
+            student.answers = {};
+            student.flagged = [];
+            student.currentQuestion = 0;
+            student.finishedAt = null;
+            student.score = null;
+            student.correctCount = null;
+            student.wrongCount = null;
+            student.blankCount = null;
+            student.passed = null;
+            student.categoryBreakdown = [];
+            student.review = [];
+          }
+          broadcastAllStudents('exam_reset', (student) => (student ? buildStudentSyncPayload(student) : {}));
+        }
+
+        broadcastAdmin('state');
+        return sendJson(res, 200, getAdminSnapshot());
+      }
+
+      // Single student actions
+      const studentActionMatch = pathname.match(/^\/api\/admin\/students\/([^/]+)\/(finish|kick|unlock)$/);
+      if (method === 'POST' && studentActionMatch) {
+        const studentId = decodeURIComponent(studentActionMatch[1]);
+        const action = studentActionMatch[2];
+        const student = examState.students.get(studentId);
+        if (!student) {
+          return sendJson(res, 404, { error: 'Öğrenci bulunamadı' });
+        }
+        if (action === 'finish' && student.status === 'in_exam') {
+          gradeStudent(student);
+          broadcastStudent(student.id, 'exam_finished', buildStudentSyncPayload(student));
+        } else if (action === 'unlock' && student.status === 'finished') {
+          unlockFinishedStudent(student);
+          student.status = (examState.status === 'running' || examState.status === 'paused') ? 'in_exam' : 'waiting';
+          student.finishedAt = null;
+          student.score = null;
+          student.correctCount = null;
+          student.wrongCount = null;
+          student.blankCount = null;
+          student.passed = null;
+          student.categoryBreakdown = [];
+          student.review = [];
+          broadcastStudent(student.id, student.status === 'in_exam' ? 'exam_started' : 'exam_reset', buildStudentSyncPayload(student));
+        } else if (action === 'kick') {
+          unlockFinishedStudent(student);
+          broadcastStudent(student.id, 'kicked', { reason: 'Sınav yöneticisi tarafından oturumunuz sonlandırıldı.' });
+          examState.students.delete(studentId);
+        }
+        broadcastAdmin('state');
+        return sendJson(res, 200, getAdminSnapshot());
+      }
+
+      // Question Bank CRUD
+      if (method === 'POST' && pathname === '/api/admin/questions') {
+        const body = await readJsonBody(req);
+        if (!body.text || !Array.isArray(body.options) || body.options.length !== 4) {
+          return sendJson(res, 400, { error: 'Soru metni ve 4 şık zorunludur.' });
+        }
+        const newQ = {
+          id: 'q_' + Date.now() + '_' + crypto.randomBytes(2).toString('hex'),
+          category: String(body.category || 'Trafik ve Çevre').trim(),
+          text: String(body.text).trim(),
+          svg: typeof body.svg === 'string' ? body.svg.trim() : '',
+          imageUrl: typeof body.imageUrl === 'string' ? body.imageUrl.trim() : '',
+          options: body.options.map((o) => String(o).trim()),
+          correctIndex: Math.max(0, Math.min(3, Number(body.correctIndex) || 0)),
+          explanation: String(body.explanation || '').trim()
+        };
+        questions.push(newQ);
+        saveQuestions(questions);
+        if (examState.config.questionCount < questions.length && examState.status === 'waiting') {
+          examState.config.questionCount = questions.length;
+        }
+        broadcastAdmin('state');
+        return sendJson(res, 201, { question: newQ, state: getAdminSnapshot() });
+      }
+
+      const qMatch = pathname.match(/^\/api\/admin\/questions\/([^/]+)$/);
+      if (qMatch && method === 'PUT') {
+        const qId = decodeURIComponent(qMatch[1]);
+        const idx = questions.findIndex((q) => q.id === qId);
+        if (idx === -1) return sendJson(res, 404, { error: 'Soru bulunamadı' });
+        const body = await readJsonBody(req);
+        questions[idx] = {
+          ...questions[idx],
+          category: String(body.category || questions[idx].category).trim(),
+          text: String(body.text || questions[idx].text).trim(),
+          svg: body.svg !== undefined ? String(body.svg).trim() : (questions[idx].svg || ''),
+          imageUrl: body.imageUrl !== undefined ? String(body.imageUrl).trim() : (questions[idx].imageUrl || ''),
+          options: Array.isArray(body.options) && body.options.length === 4
+            ? body.options.map((o) => String(o).trim())
+            : questions[idx].options,
+          correctIndex: body.correctIndex !== undefined
+            ? Math.max(0, Math.min(3, Number(body.correctIndex)))
+            : questions[idx].correctIndex,
+          explanation: body.explanation !== undefined ? String(body.explanation).trim() : (questions[idx].explanation || '')
+        };
+        saveQuestions(questions);
+        broadcastAdmin('state');
+        return sendJson(res, 200, { question: questions[idx], state: getAdminSnapshot() });
+      }
+
+      if (qMatch && method === 'DELETE') {
+        const qId = decodeURIComponent(qMatch[1]);
+        const prevLen = questions.length;
+        questions = questions.filter((q) => q.id !== qId);
+        if (questions.length === prevLen) return sendJson(res, 404, { error: 'Soru bulunamadı' });
+        saveQuestions(questions);
+        if (examState.config.questionCount > questions.length && questions.length > 0) {
+          examState.config.questionCount = questions.length;
+        }
+        broadcastAdmin('state');
+        return sendJson(res, 200, getAdminSnapshot());
+      }
+
+      if (method === 'POST' && pathname === '/api/admin/questions/import') {
+        const body = await readJsonBody(req);
+        const list = Array.isArray(body.questions) ? body.questions : (Array.isArray(body) ? body : null);
+        if (!list || list.length === 0) {
+          return sendJson(res, 400, { error: 'Geçerli soru listesi (JSON array) gönderilmelidir.' });
+        }
+        const normalized = list
+          .filter((q) => q && q.text && Array.isArray(q.options) && q.options.length === 4)
+          .map((q, i) => ({
+            id: q.id || `imp_${Date.now()}_${i}`,
+            category: String(q.category || 'Trafik ve Çevre').trim(),
+            text: String(q.text).trim(),
+            svg: typeof q.svg === 'string' ? q.svg.trim() : '',
+            imageUrl: typeof q.imageUrl === 'string' ? q.imageUrl.trim() : '',
+            options: q.options.map((o) => String(o).trim()),
+            correctIndex: Math.max(0, Math.min(3, Number(q.correctIndex) || 0)),
+            explanation: String(q.explanation || '').trim()
+          }));
+        if (normalized.length === 0) {
+          return sendJson(res, 400, { error: 'İçe aktarılabilir geçerli soru bulunamadı.' });
+        }
+        if (body.replace) {
+          questions = normalized;
+        } else {
+          questions = [...questions, ...normalized];
+        }
+        saveQuestions(questions);
+        examState.config.questionCount = Math.min(questions.length, Math.max(1, examState.config.questionCount));
+        broadcastAdmin('state');
+        return sendJson(res, 200, { imported: normalized.length, state: getAdminSnapshot() });
+      }
+    }
+
+    // Student API routes
+    if (method === 'GET' && pathname === '/api/public/info') {
+      return sendJson(res, 200, {
+        sessionId: examState.sessionId,
+        examStatus: examState.status,
+        config: examState.config,
+        remainingSeconds: getRemainingSeconds()
+      });
+    }
+
+    if (method === 'GET' && pathname === '/api/student/session') {
+      const cookies = parseCookies(req);
+      const clientCookieId = cookies.meb_client_id || '';
+      const qStudentId = urlObj.searchParams.get('studentId') || '';
+      const ip = getClientIp(req);
+
+      // 1. Check if this browser/device already finished this session
+      const lockedFinished = findFinishedStudentForRequest(req, '', '');
+      if (lockedFinished) {
+        return sendJson(res, 200, {
+          sessionId: examState.sessionId,
+          active: true,
+          locked: true,
+          lockReason: 'Bu sınav oturumunu tamamladınız. Yeni sekme açarak tekrar sınava giremezsiniz.',
+          payload: lockedFinished.lockedWithoutRecord ? null : buildStudentSyncPayload(lockedFinished)
+        });
+      }
+
+      // 2. Check existing active session by studentId, browser cookie, or LAN IP
+      let found = qStudentId ? examState.students.get(qStudentId) : null;
+      if (!found && clientCookieId) {
+        for (const s of examState.students.values()) {
+          if (s.clientCookieId === clientCookieId) {
+            found = s;
+            break;
+          }
+        }
+      }
+      if (!found && !isLoopbackIp(ip)) {
+        for (const s of examState.students.values()) {
+          if (s.ip === ip) {
+            found = s;
+            break;
+          }
+        }
+      }
+
+      if (found) {
+        return sendJson(res, 200, {
+          sessionId: examState.sessionId,
+          active: true,
+          locked: found.status === 'finished',
+          lockReason: found.status === 'finished'
+            ? 'Bu sınav oturumunu tamamladınız. Yeni sekme açarak tekrar sınava giremezsiniz.'
+            : '',
+          payload: buildStudentSyncPayload(found)
+        });
+      }
+
+      return sendJson(res, 200, {
+        sessionId: examState.sessionId,
+        active: false,
+        locked: false,
+        examStatus: examState.status,
+        allowLateJoin: Boolean(examState.config.allowLateJoin)
+      });
+    }
+
+    if (method === 'POST' && pathname === '/api/student/join') {
+      const body = await readJsonBody(req);
+      const tcNo = String(body.tcNo || '').replace(/\D/g, '').slice(0, 11);
+      const fullName = String(body.fullName || '').trim().slice(0, 80);
+      const seatNo = String(body.seatNo || '').trim().slice(0, 20) || `Masa ${String(examState.students.size + 1).padStart(2, '0')}`;
+      const normSeat = normalizeSeat(seatNo);
+
+      if (!fullName || tcNo.length < 3) {
+        return sendJson(res, 400, { error: 'Ad Soyad ve geçerli bir T.C. Kimlik / Aday Numarası giriniz.' });
+      }
+
+      const cookies = parseCookies(req);
+      const clientCookieId = cookies.meb_client_id || ('cli_' + crypto.randomBytes(12).toString('hex'));
+      const ip = getClientIp(req);
+      const cookieHeader = {
+        'Set-Cookie': `meb_client_id=${encodeURIComponent(clientCookieId)}; Path=/; HttpOnly; SameSite=Lax`
+      };
+
+      // 1. Block re-entry if this TC, seat, browser cookie, or LAN PC already finished this session
+      const lockedFinished = findFinishedStudentForRequest(req, tcNo, seatNo);
+      if (lockedFinished) {
+        return sendJson(res, 403, {
+          error: 'Bu oturumda sınav zaten tamamlandı. Yeni sekme açarak veya farklı bilgilerle tekrar sınava giremezsiniz.',
+          alreadyFinished: true,
+          payload: lockedFinished.lockedWithoutRecord ? null : buildStudentSyncPayload(lockedFinished)
+        }, cookieHeader);
+      }
+
+      // 2. If same browser cookie already has an active student in this session, reuse it (no duplicate attempt)
+      let existingByCookie = null;
+      for (const s of examState.students.values()) {
+        if (s.clientCookieId === clientCookieId) {
+          existingByCookie = s;
+          break;
+        }
+      }
+      if (existingByCookie) {
+        if (existingByCookie.status === 'finished') {
+          return sendJson(res, 403, {
+            error: 'Bu tarayıcıda sınav zaten tamamlandı. Tekrar sınava giremezsiniz.',
+            alreadyFinished: true,
+            payload: buildStudentSyncPayload(existingByCookie)
+          }, cookieHeader);
+        }
+        existingByCookie.connected = true;
+        existingByCookie.ip = ip;
+        broadcastAdmin('state');
+        return sendJson(res, 200, buildStudentSyncPayload(existingByCookie), cookieHeader);
+      }
+
+      // 3. Reuse existing student if same TC No reconnects during same session (only if not finished)
+      let existing = null;
+      for (const s of examState.students.values()) {
+        if (s.tcNo === tcNo) {
+          existing = s;
+          break;
+        }
+      }
+
+      if (existing) {
+        if (existing.status === 'finished') {
+          return sendJson(res, 403, {
+            error: 'Bu T.C. / Aday numarası ile sınav zaten tamamlandı. Tekrar giriş yapılamaz.',
+            alreadyFinished: true,
+            payload: buildStudentSyncPayload(existing)
+          }, cookieHeader);
+        }
+        existing.fullName = fullName;
+        existing.seatNo = seatNo;
+        existing.connected = true;
+        existing.ip = ip;
+        existing.clientCookieId = clientCookieId;
+        broadcastAdmin('state');
+        return sendJson(res, 200, buildStudentSyncPayload(existing), cookieHeader);
+      }
+
+      // 4. Prevent taking an already occupied seat in this session
+      for (const s of examState.students.values()) {
+        if (normalizeSeat(s.seatNo) === normSeat) {
+          return sendJson(res, 409, {
+            error: `${seatNo} bu oturumda başka bir aday tarafından kullanılıyor.`
+          });
+        }
+      }
+
+      // 5. Block brand-new joins once exam has started (unless admin enabled allowLateJoin) or ended
+      if (examState.status === 'finished') {
+        return sendJson(res, 403, {
+          error: 'Bu sınav oturumu sona erdi. Yönetici yeni oturum başlatana kadar giriş yapılamaz.'
+        });
+      }
+      if ((examState.status === 'running' || examState.status === 'paused') && !examState.config.allowLateJoin) {
+        return sendJson(res, 403, {
+          error: 'Sınav başladıktan sonra yeni aday girişi kapalıdır. Sınavı bitirdiyseniz tekrar giremezsiniz; teknik sorun varsa Salon Başkanına başvurun.'
+        });
+      }
+
+      const id = 'stu_' + crypto.randomBytes(6).toString('hex');
+      const initialStatus = examState.status === 'running' || examState.status === 'paused' ? 'in_exam' : 'waiting';
+      const student = {
+        id,
+        tcNo,
+        fullName,
+        seatNo,
+        ip,
+        clientCookieId,
+        status: initialStatus,
+        connected: true,
+        joinedAt: Date.now(),
+        finishedAt: null,
+        answers: {},
+        flagged: [],
+        currentQuestion: 0,
+        score: null,
+        correctCount: null,
+        wrongCount: null,
+        blankCount: null,
+        passed: null,
+        categoryBreakdown: [],
+        review: []
+      };
+      examState.students.set(id, student);
+
+      broadcastAdmin('state');
+      return sendJson(res, 200, buildStudentSyncPayload(student), cookieHeader);
+    }
+
+    if (method === 'GET' && pathname === '/api/student/stream') {
+      const studentId = urlObj.searchParams.get('studentId');
+      const student = studentId && examState.students.get(studentId);
+      if (!student) {
+        return sendJson(res, 404, { error: 'Öğrenci oturumu bulunamadı.' });
+      }
+      res.writeHead(200, {
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-cache',
+        Connection: 'keep-alive',
+        'X-Accel-Buffering': 'no'
+      });
+
+      if (!studentStreams.has(studentId)) {
+        studentStreams.set(studentId, new Set());
+      }
+      studentStreams.get(studentId).add(res);
+      student.connected = true;
+      sendSSE(res, 'connected', buildStudentSyncPayload(student));
+      broadcastAdmin('state');
+
+      const hb = setInterval(() => res.write(': ping\n\n'), 20000);
+      req.on('close', () => {
+        clearInterval(hb);
+        const set = studentStreams.get(studentId);
+        if (set) {
+          set.delete(res);
+          if (set.size === 0) {
+            studentStreams.delete(studentId);
+            if (examState.students.has(studentId)) {
+              examState.students.get(studentId).connected = false;
+              broadcastAdmin('state');
+            }
+          }
+        }
+      });
+      return;
+    }
+
+    if (method === 'POST' && pathname === '/api/student/answer') {
+      const body = await readJsonBody(req);
+      const student = examState.students.get(body.studentId);
+      if (!student) return sendJson(res, 404, { error: 'Öğrenci oturumu bulunamadı.' });
+      if (examState.status !== 'running' || student.status !== 'in_exam') {
+        return sendJson(res, 400, { error: 'Sınav şu anda cevaplamaya açık değil.' });
+      }
+      const qIdx = Number(body.questionIndex);
+      if (Number.isInteger(qIdx) && qIdx >= 0 && qIdx < examState.activeQuestions.length) {
+        if (body.answerIndex === null || body.answerIndex === undefined) {
+          delete student.answers[qIdx];
+        } else {
+          const ans = Number(body.answerIndex);
+          if (ans >= 0 && ans <= 3) {
+            student.answers[qIdx] = ans;
+          }
+        }
+      }
+      if (Array.isArray(body.flagged)) {
+        student.flagged = body.flagged.filter((n) => Number.isInteger(n));
+      }
+      if (Number.isInteger(body.currentQuestion)) {
+        student.currentQuestion = body.currentQuestion;
+      }
+      broadcastAdmin('state');
+      return sendJson(res, 200, { ok: true });
+    }
+
+    if (method === 'POST' && pathname === '/api/student/finish') {
+      const body = await readJsonBody(req);
+      const student = examState.students.get(body.studentId);
+      if (!student) return sendJson(res, 404, { error: 'Öğrenci oturumu bulunamadı.' });
+      if (student.status !== 'finished') {
+        gradeStudent(student);
+      }
+      const payload = buildStudentSyncPayload(student);
+      broadcastStudent(student.id, 'exam_finished', payload);
+      broadcastAdmin('state');
+      return sendJson(res, 200, payload);
+    }
+
+    res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: 'Bulunamadı' }));
+  } catch (err) {
+    sendJson(res, 500, { error: err.message || 'Sunucu hatası' });
+  }
+});
+
+server.listen(PORT, HOST, () => {
+  console.log('\n=======================================================');
+  console.log('  T.C. MEB MTSK (EHLİYET) e-SINAV SİSTEMİ SUNUCUSU');
+  console.log('=======================================================');
+  console.log(`  Yönetici Paneli (Server): http://localhost:${PORT}/admin`);
+  console.log(`  Varsayılan Yönetici PIN : ${ADMIN_PIN}`);
+  console.log(`  Öğrenci Ekranı (Local)  : http://localhost:${PORT}/`);
+  const lans = getLanUrls();
+  if (lans.length > 0) {
+    console.log('  Ağdaki Öğrenci Client Adresleri:');
+    lans.forEach((u) => console.log(`    -> ${u}/`));
+  }
+  console.log('=======================================================\n');
+});

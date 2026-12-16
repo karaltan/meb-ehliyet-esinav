@@ -1,0 +1,267 @@
+[
+  {
+    "id": "q1",
+    "category": "Trafik ve Çevre",
+    "text": "Şekildeki kontrolsüz kavşakta 1 numaralı araç sola dönüş yapmakta, 2 ve 3 numaralı araçlar ise düz gitmektedir. Bu kavşakta araçların geçiş hakkı sıralaması nasıl olmalıdır?",
+    "svg": "<svg viewBox='0 0 320 220' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Kontrolsüz kavşak şeması'><rect width='320' height='220' rx='10' fill='#e8edf2'/><rect x='115' y='0' width='90' height='220' fill='#475569'/><rect x='0' y='65' width='320' height='90' fill='#475569'/><line x1='160' y1='0' x2='160' y2='60' stroke='#f8fafc' stroke-width='2' stroke-dasharray='8 6'/><line x1='160' y1='160' x2='160' y2='220' stroke='#f8fafc' stroke-width='2' stroke-dasharray='8 6'/><line x1='0' y1='110' x2='110' y2='110' stroke='#f8fafc' stroke-width='2' stroke-dasharray='8 6'/><line x1='210' y1='110' x2='320' y2='110' stroke='#f8fafc' stroke-width='2' stroke-dasharray='8 6'/><rect x='168' y='162' width='28' height='44' rx='6' fill='#dc2626' stroke='#fff' stroke-width='2'/><text x='182' y='189' text-anchor='middle' fill='#fff' font-size='14' font-weight='700' font-family='sans-serif'>1</text><path d='M182 158 L182 115 Q182 95 162 95 L132 95' fill='none' stroke='#facc15' stroke-width='3' marker-end='url(#a1)'/><rect x='124' y='14' width='28' height='44' rx='6' fill='#2563eb' stroke='#fff' stroke-width='2'/><text x='138' y='41' text-anchor='middle' fill='#fff' font-size='14' font-weight='700' font-family='sans-serif'>2</text><path d='M138 62 L138 112' fill='none' stroke='#93c5fd' stroke-width='3'/><polygon points='138,120 133,110 143,110' fill='#93c5fd'/><rect x='228' y='74' width='44' height='28' rx='6' fill='#16a34a' stroke='#fff' stroke-width='2'/><text x='250' y='93' text-anchor='middle' fill='#fff' font-size='14' font-weight='700' font-family='sans-serif'>3</text><path d='M224 88 L176 88' fill='none' stroke='#86efac' stroke-width='3'/><polygon points='168,88 178,83 178,93' fill='#86efac'/><polygon points='124,95 134,90 134,100' fill='#facc15'/></svg>",
+    "options": [
+      "1 - 2 - 3",
+      "2 - 3 - 1",
+      "3 - 2 - 1",
+      "3 - 1 - 2"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kontrolsüz kavşakta dönüş yapan 1 numaralı araç en son geçer. Düz giden 2 ve 3 numaralı araçlardan 3 numaralı araç, 2 numaralı aracın sağında (sağdan gelen) kaldığı için önce 3, sonra 2, en son 1 geçer."
+  },
+  {
+    "id": "q2",
+    "category": "Trafik ve Çevre",
+    "text": "Şekildeki trafik tanzim işaretinin anlamı aşağıdakilerden hangisidir?",
+    "svg": "<svg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Sola dönülmez trafik işareti'><circle cx='90' cy='90' r='74' fill='#ffffff' stroke='#dc2626' stroke-width='16'/><path d='M110 132 L110 84 Q110 66 92 66 L64 66' fill='none' stroke='#111827' stroke-width='13' stroke-linecap='round'/><polygon points='46,66 72,50 72,82' fill='#111827'/><line x1='40' y1='40' x2='140' y2='140' stroke='#dc2626' stroke-width='14' stroke-linecap='round'/></svg>",
+    "options": [
+      "Sola mecburi yön",
+      "Sola dönülmez",
+      "U dönüşü yasaktır",
+      "Sola tehlikeli viraj"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kırmızı çerçeveli yuvarlak levha içinde üzeri kırmızı çizgiyle kapatılmış sola dönüş oku 'Sola Dönülmez' anlamındadır."
+  },
+  {
+    "id": "q3",
+    "category": "Trafik ve Çevre",
+    "text": "Şekildeki tehlike uyarı işaretini gören sürücü aşağıdakilerden hangisini yapmalıdır?",
+    "svg": "<svg viewBox='0 0 200 180' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Kaygan yol tehlike uyarı işareti'><polygon points='100,14 186,164 14,164' fill='#ffffff' stroke='#dc2626' stroke-width='14' stroke-linejoin='round'/><rect x='74' y='74' width='52' height='22' rx='5' fill='#111827'/><path d='M82 74 L90 60 L110 60 L118 74 Z' fill='#111827'/><rect x='78' y='96' width='10' height='8' rx='2' fill='#111827'/><rect x='112' y='96' width='10' height='8' rx='2' fill='#111827'/><path d='M83 108 C72 118, 96 128, 76 146' fill='none' stroke='#111827' stroke-width='5' stroke-linecap='round'/><path d='M117 108 C106 118, 130 128, 110 146' fill='none' stroke='#111827' stroke-width='5' stroke-linecap='round'/></svg>",
+    "options": [
+      "Hızını artırarak kaygan bölgeden hızlıca çıkmalıdır",
+      "Ani fren ve sert direksiyon hareketlerinden kaçınarak hızını azaltmalıdır",
+      "Öndeki araca olan takip mesafesini azaltmalıdır",
+      "Vitesi boşa alarak ilerlemelidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "'Kaygan Yol' levhası görüldüğünde hız azaltılmalı, takip mesafesi artırılmalı, ani fren ve sert direksiyon hareketlerinden kaçınılmalıdır."
+  },
+  {
+    "id": "q4",
+    "category": "Trafik ve Çevre",
+    "text": "Saatte 90 km hızla seyreden bir otomobil sürücüsü, önündeki aracı güvenli olarak en az kaç metre mesafeden takip etmelidir?",
+    "options": [
+      "25 metre",
+      "35 metre",
+      "45 metre",
+      "60 metre"
+    ],
+    "correctIndex": 2,
+    "explanation": "Güvenli takip mesafesi, kilometre cinsinden saatteki hızın en az yarısı kadar metredir (90 / 2 = 45 metre)."
+  },
+  {
+    "id": "q5",
+    "category": "Trafik ve Çevre",
+    "text": "Aksine bir işaret bulunmadıkça yerleşim yeri dışındaki bölünmüş kara yollarında otomobiller için azami hız sınırı saatte kaç kilometredir?",
+    "options": [
+      "90 km/saat",
+      "100 km/saat",
+      "110 km/saat",
+      "120 km/saat"
+    ],
+    "correctIndex": 2,
+    "explanation": "Otomobiller için hız sınırları: yerleşim yeri içi 50, iki yönlü şehirlerarası 90, bölünmüş yol 110 km/saattir."
+  },
+  {
+    "id": "q6",
+    "category": "Trafik ve Çevre",
+    "text": "Işıklı trafik işaret cihazında kırmızı ışık ile birlikte yanan sarı ışık sürücüye aşağıdakilerden hangisini bildirir?",
+    "options": [
+      "Yolun trafiğe kapanmak üzere olduğunu",
+      "Yolun trafiğe açılmak üzere olduğunu",
+      "Kavşakta durmadan yavaşça geçilebileceğini",
+      "Sadece sağa dönüş yapılabileceğini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kırmızı ışıkla birlikte yanan sarı ışık, yeşil ışığın yanmak üzere olduğunu ve yolun trafiğe açılacağını bildirir."
+  },
+  {
+    "id": "q7",
+    "category": "Trafik ve Çevre",
+    "text": "Geçiş üstünlüğüne sahip olan aşağıdaki araçların kavşakta aynı anda karşılaşmaları hâlinde, ilk geçiş hakkı hangisine aittir?",
+    "options": [
+      "İtfaiye aracına",
+      "Zabıta aracına",
+      "Cankurtaran (Ambulans) aracına",
+      "Kar mücadele aracına"
+    ],
+    "correctIndex": 2,
+    "explanation": "Geçiş üstünlüğüne sahip araçların karşılaşmasında sıralama: 1) Cankurtaran/organ nakil, 2) İtfaiye, 3) Polis/asayiş, 4) Trafik zabıtası şeklindedir."
+  },
+  {
+    "id": "q8",
+    "category": "Trafik ve Çevre",
+    "text": "Hususi otomobil (B sınıfı) sürücülerinin trafiğe çıkabilmesi için yasal kandaki alkol sınırı en fazla kaç promildir?",
+    "options": [
+      "0,20 promil",
+      "0,50 promil",
+      "0,80 promil",
+      "1,00 promil"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hususi otomobil sürücüleri için yasal sınır 0,50 promil, ticari araç ve diğer araç sürücüleri için 0,20 promildir."
+  },
+  {
+    "id": "q9",
+    "category": "İlk Yardım",
+    "text": "Yetişkin bir kazazedeye uygulanan Temel Yaşam Desteği (kalp masajı ve suni solunum) oranı aşağıdakilerden hangisidir?",
+    "options": [
+      "15 kalp masajı / 1 suni solunum",
+      "15 kalp masajı / 2 suni solunum",
+      "30 kalp masajı / 2 suni solunum",
+      "30 kalp masajı / 5 suni solunum"
+    ],
+    "correctIndex": 2,
+    "explanation": "Temel Yaşam Desteğinde 30 kalp masajı ve 2 suni solunum (30:2) döngüsü uygulanır."
+  },
+  {
+    "id": "q10",
+    "category": "İlk Yardım",
+    "text": "Nefes alamayan, konuşamayan, rengi morarmış ve ellerini boğazına götürerek yardım isteyen bilinci açık bir kazazedeye hangi ilk yardım uygulaması yapılır?",
+    "options": [
+      "Heimlich manevrası (Karına bası uygulama)",
+      "Rentek manevrası",
+      "Şok pozisyonu verme",
+      "Koma pozisyonu verme"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tam tıkanıklık belirtileri gösteren bilinci açık kişiye yabancı cismi çıkarmak için Heimlich manevrası uygulanır."
+  },
+  {
+    "id": "q11",
+    "category": "İlk Yardım",
+    "text": "Atardamar kanamalarını diğer kanamalardan ayıran en belirgin özellik aşağıdakilerden hangisidir?",
+    "options": [
+      "Koyu kırmızı renkte ve sızıntı şeklinde akması",
+      "Açık kırmızı renkte ve kalp atımlarıyla uyumlu fışkırır tarzda akması",
+      "Koyu kırmızı renkte ve taşma tarzında akması",
+      "Küçük kabarcıklar hâlinde yavaşça akması"
+    ],
+    "correctIndex": 1,
+    "explanation": "Atardamar kanı oksijenden zengin olduğu için açık kırmızı renktedir ve yüksek basınç nedeniyle kalp atımıyla uyumlu fışkırır."
+  },
+  {
+    "id": "q12",
+    "category": "İlk Yardım",
+    "text": "Şoka girmiş bir kazazedeye sırtüstü yatırılıp ayaklarının yaklaşık 30 cm yukarı kaldırılması hangi amaçla yapılır?",
+    "options": [
+      "Sindirim sistemini rahatlatmak",
+      "Solunum yolunu genişletmek",
+      "Beyin ve hayati organlara kan akışını artırmak",
+      "Vücut sıcaklığını hızla düşürmek"
+    ],
+    "correctIndex": 2,
+    "explanation": "Şok pozisyonunda bacaklar 30 cm yükseltilerek kanın hayati organlara (özellikle beyne) gitmesi desteklenir."
+  },
+  {
+    "id": "q13",
+    "category": "İlk Yardım",
+    "text": "Trafik kazası sonucu araç içerisinde sıkışmış ve patlama/yangın tehlikesi bulunan yaralıyı, omuriliğine zarar vermeden çıkarmak için kullanılan yöntem hangisidir?",
+    "options": [
+      "Heimlich manevrası",
+      "Rentek manevrası",
+      "İtfaiyeci yöntemi",
+      "Altın beşik yöntemi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rentek manevrası, araç içindeki yaralının baş-boyun-gövde eksenini bozmadan omurilik yaralanmasını önleyerek çıkarılmasını sağlar."
+  },
+  {
+    "id": "q14",
+    "category": "Araç Tekniği",
+    "text": "Seyir hâlindeyken aracın gösterge panelinde şekildeki kırmızı ikaz lambası yanarsa sürücü aşağıdakilerden hangisini yapmalıdır?",
+    "svg": "<svg viewBox='0 0 200 130' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Yağ basıncı ikaz lambası'><rect width='200' height='130' rx='12' fill='#111827'/><path d='M36 72 L52 54 L66 64 L130 64 L152 52 L166 56 L138 92 L58 92 Z' fill='none' stroke='#ef4444' stroke-width='6' stroke-linejoin='round'/><line x1='82' y1='46' x2='112' y2='46' stroke='#ef4444' stroke-width='6' stroke-linecap='round'/><line x1='97' y1='46' x2='97' y2='64' stroke='#ef4444' stroke-width='6'/><path d='M168 68 C168 68 176 80 176 86 A8 8 0 0 1 160 86 C160 80 168 68 168 68 Z' fill='#ef4444'/></svg>",
+    "options": [
+      "Hızını artırarak en yakın servise kadar sürmeye devam etmelidir",
+      "Aracı derhal trafik kurallarına uyarak durdurup motoru stop etmelidir",
+      "Klima ve farları kapatarak yoluna devam etmelidir",
+      "Radyatöre soğuk su eklemelidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Motor yağ basıncı ikaz lambası yandığında yağlama yetersizdir; motorun ciddi hasar görmemesi için araç hemen durdurulup motor stop edilmelidir."
+  },
+  {
+    "id": "q15",
+    "category": "Araç Tekniği",
+    "text": "Araç hareket hâlindeyken gösterge panelinde şekildeki ikaz ışığının yanması aşağıdakilerden hangisini bildirir?",
+    "svg": "<svg viewBox='0 0 200 130' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Akü şarj ikaz lambası'><rect width='200' height='130' rx='12' fill='#111827'/><rect x='46' y='40' width='108' height='66' rx='6' fill='none' stroke='#ef4444' stroke-width='6'/><rect x='62' y='28' width='18' height='12' fill='#ef4444'/><rect x='120' y='28' width='18' height='12' fill='#ef4444'/><line x1='62' y1='73' x2='84' y2='73' stroke='#ef4444' stroke-width='6' stroke-linecap='round'/><line x1='116' y1='73' x2='138' y2='73' stroke='#ef4444' stroke-width='6' stroke-linecap='round'/><line x1='127' y1='62' x2='127' y2='84' stroke='#ef4444' stroke-width='6' stroke-linecap='round'/></svg>",
+    "options": [
+      "Yakıt deposunun bitmek üzere olduğunu",
+      "El freninin çekili kaldığını",
+      "Şarj sisteminde arıza olduğunu ve akünün şarj olmadığını",
+      "Fren hidrolik seviyesinin düştüğünü"
+    ],
+    "correctIndex": 2,
+    "explanation": "Akü (şarj) ikaz lambası seyir hâlinde yanıyorsa alternatör/şarj sistemi aküyü beslemiyor demektir; güvenli yerde durulup motor kapatılmalıdır."
+  },
+  {
+    "id": "q16",
+    "category": "Araç Tekniği",
+    "text": "Dört zamanlı benzinli motorlarda sıkıştırılmış yakıt-hava karışımının ateşlenmesini sağlayan parça aşağıdakilerden hangisidir?",
+    "options": [
+      "Enjektör",
+      "Buji",
+      "Karbüratör",
+      "Radyatör"
+    ],
+    "correctIndex": 1,
+    "explanation": "Benzinli motorlarda yakıt-hava karışımını kıvılcım oluşturarak ateşleyen parça bujidir."
+  },
+  {
+    "id": "q17",
+    "category": "Araç Tekniği",
+    "text": "Soğuk havalarda motor soğutma suyunun donmasını engellemek ve paslanmayı önlemek amacıyla soğutma sistemine ne ilave edilir?",
+    "options": [
+      "Motor yağı",
+      "Fren hidroliği",
+      "Antifriz",
+      "Akü asidi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Antifriz, soğutma suyunun donma noktasını düşürür ve sistemi paslanma ile korozyona karşı korur."
+  },
+  {
+    "id": "q18",
+    "category": "Trafik Adabı",
+    "text": "Trafikte diğer yol kullanıcılarının güvenliği ve rahatlığı için gerektiğinde kendi geçiş hakkından vazgeçebilme davranışı hangi kavramla ifade edilir?",
+    "options": [
+      "Diğergamlık (Feragat ve fedakârlık)",
+      "Bencillik",
+      "Tepkisizlik",
+      "Aşırı özgüven"
+    ],
+    "correctIndex": 0,
+    "explanation": "Diğergamlık, kendi çıkarından önce başkalarının yararını ve güvenliğini düşünerek gerektiğinde hakkından feragat etmektir."
+  },
+  {
+    "id": "q19",
+    "category": "Trafik Adabı",
+    "text": "Görevli veya ışıklı işaret bulunmayan bir yaya geçidine yaklaşan sürücü, geçitten geçmek üzere olan yayaları gördüğünde nasıl davranmalıdır?",
+    "options": [
+      "Korna çalarak yayaların durmasını sağlamalıdır",
+      "Hızını artırarak yayalardan önce geçmelidir",
+      "Yavaşlayıp durarak ilk geçiş hakkını yayalara vermelidir",
+      "Sadece selektör yaparak yoluna devam etmelidir"
+    ],
+    "correctIndex": 2,
+    "explanation": "Işıklı işaret veya görevli bulunmayan yaya ve okul geçitlerinde sürücüler yavaşlamak ve gerekirse durarak ilk geçiş hakkını yayalara vermek zorundadır."
+  },
+  {
+    "id": "q20",
+    "category": "Trafik Adabı",
+    "text": "Trafikte öfke duygusunu kontrol edemeyen bir sürücünün sergileyeceği davranışlar aşağıdakilerden hangisine yol açar?",
+    "options": [
+      "Yakıt tüketiminin belirgin şekilde azalmasına",
+      "Kural ihlallerinin artmasına ve trafik güvenliğinin tehlikeye düşmesine",
+      "Trafik akışının daha düzenli hâle gelmesine",
+      "Diğer sürücülerle iletişimin güçlenmesine"
+    ],
+    "correctIndex": 1,
+    "explanation": "Öfkeli araç kullanımı dikkat dağınıklığına, agresif manevralara, kural ihlallerine ve ciddi trafik kazalarına yol açar."
+  }
+]

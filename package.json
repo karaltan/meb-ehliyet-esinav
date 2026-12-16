@@ -1,0 +1,12 @@
+{
+  "name": "meb-ehliyet-esinav",
+  "version": "1.0.0",
+  "description": "MEB MTSK (Ehliyet) e-Sınav Sistemi - Yönetici (Server) ve Öğrenci (Client) Canlı Sınav Uygulaması",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
