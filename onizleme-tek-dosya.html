@@ -172,7 +172,8 @@
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-[var(--content)] border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
-                  <th class="p-2.5 font-bold">Masa (PC Adı)</th>
+                  <th class="p-2.5 font-bold">Masa (PC)</th>
+                  <th class="p-2.5 font-bold">Öğrenci (Okul No / Ad Soyad)</th>
                   <th class="p-2.5 font-bold">Durum</th>
                   <th class="p-2.5 font-bold">İlerleme</th>
                   <th class="p-2.5 font-bold">Sonuç</th>
@@ -369,7 +370,7 @@
     const INITIAL_QUESTIONS = PREVIEW_EXAM_BANKS.ehliyet;
 
     // Simulated Server State (persisted in localStorage & synced across tabs!)
-    const PREVIEW_STORE_KEY = 'meb_ehliyet_preview_state_v10';
+    const PREVIEW_STORE_KEY = 'meb_ehliyet_preview_state_v11';
     const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('meb-ehliyet-esinav-preview') : null;
 
     const DEFAULT_ROSTER = [];
@@ -399,10 +400,11 @@
             id: 'stu_1',
             seatNo: 'PC01',
             pcUsername: 'PC01',
+            schoolNo: '',
             tcNo: '',
-            fullName: 'PC01',
+            fullName: '',
             rosterMatched: false,
-            joined: true,
+            joined: false,
             ready: false,
             status: 'waiting',
             answers: {},
@@ -414,10 +416,11 @@
             id: 'stu_2',
             seatNo: 'PC02',
             pcUsername: 'PC02',
+            schoolNo: '',
             tcNo: '',
-            fullName: 'PC02',
+            fullName: '',
             rosterMatched: false,
-            joined: true,
+            joined: false,
             ready: false,
             status: 'waiting',
             answers: {},
@@ -721,10 +724,15 @@
           ? `<div class="font-extrabold">${st.result.score} Puan</div><span class="text-xs font-bold ${st.result.passed ? 'text-emerald-600' : 'text-red-600'}">${st.result.passed ? 'BAŞARILI' : 'BAŞARISIZ'}</span>`
           : `<span class="text-xs text-[var(--muted-foreground)]">${st.status === 'in_exam' ? `Soru ${st.currentQ + 1}` : '-'}</span>`;
 
+        const studentCell = st.joined
+          ? `<div class="font-semibold">${esc(st.fullName || '-')}</div><div class="text-xs text-[var(--muted-foreground)] font-mono">Okul No: ${esc(st.schoolNo || st.tcNo || '-')}</div>`
+          : `<span class="text-xs italic text-[var(--muted-foreground)]">Giriş bekleniyor...</span>`;
+
         return `
           <tr class="${st.id === selectedClientId ? 'bg-[var(--content)]' : ''}">
             <td class="p-2.5 font-bold whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-[#0e2a47] text-white text-xs font-mono">${esc(st.seatNo)}</span></td>
-            <td class="p-2.5 whitespace-nowrap">${stPill}</td>
+            <td class="p-2.5">${studentCell}</td>
+            <td class="p-2.5 whitespace-nowrap">${st.joined ? stPill : '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Giriş Formunda</span>'}</td>
             <td class="p-2.5 min-w-[110px]">
               <div class="text-xs font-semibold mb-1 tabular-nums">${ansCount} / ${totalQ}</div>
               <div class="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
@@ -822,10 +830,47 @@
       const sel = document.getElementById('activeClientSelector');
       sel.innerHTML = serverState.students.map((st) => `
         <option value="${st.id}" ${st.id === selectedClientId ? 'selected' : ''}>
-          ${esc(st.seatNo)} — ${esc(st.fullName)}
+          ${esc(st.seatNo)}${st.joined && st.fullName ? ` — ${esc(st.fullName)} (${esc(st.schoolNo || st.tcNo || '')})` : ' (Giriş Bekliyor)'}
         </option>
       `).join('');
     }
+
+    window.submitPreviewStudentLogin = (e, id) => {
+      e.preventDefault();
+      const st = serverState.students.find((s) => s.id === id);
+      if (!st) return;
+      const schoolNo = String((document.getElementById('pvSchoolNo') && document.getElementById('pvSchoolNo').value) || '').trim().replace(/\s+/g, '').slice(0, 20);
+      const fullName = String((document.getElementById('pvFullName') && document.getElementById('pvFullName').value) || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+      const errEl = document.getElementById('pvLoginErr');
+      const showErr = (msg) => {
+        if (errEl) { errEl.textContent = msg; errEl.classList.remove('hidden'); }
+      };
+      if (!schoolNo) return showErr('Lütfen Okul Numaranızı giriniz.');
+      if (fullName.length < 3) return showErr('Lütfen Adınızı ve Soyadınızı eksiksiz giriniz.');
+
+      const locks = serverState.finishedLocks || { tcNos: [], seatNos: [] };
+      if ((locks.tcNos || []).includes(schoolNo) || (locks.seatNos || []).includes(normSeat(st.seatNo))) {
+        return showErr('Bu oturumda sınav zaten tamamlandı. Tekrar giriş yapılamaz.');
+      }
+      const dup = serverState.students.find((s) => s.id !== st.id && s.joined && (s.schoolNo || s.tcNo) === schoolNo);
+      if (dup) {
+        return showErr(`${schoolNo} okul numarası bu oturumda zaten kullanılıyor.`);
+      }
+      if (serverState.status === 'finished') {
+        return showErr('Bu sınav oturumu sona erdi.');
+      }
+      if ((serverState.status === 'running' || serverState.status === 'paused') && !serverState.config.allowLateJoin) {
+        return showErr('Sınav başladıktan sonra yeni öğrenci girişi kapalıdır.');
+      }
+
+      st.schoolNo = schoolNo;
+      st.tcNo = schoolNo;
+      st.fullName = fullName;
+      st.joined = true;
+      st.ready = true;
+      st.status = (serverState.status === 'running' || serverState.status === 'paused') ? 'in_exam' : 'waiting';
+      broadcastSync();
+    };
 
     function renderClient() {
       renderClientSelector();
@@ -834,36 +879,80 @@
       selectedClientId = st.id;
       const stage = document.getElementById('clientStage');
 
-      // 1. Waiting Room — Auto-loaded Read-Only Candidate Card (No Manual Typing!)
+      // 0. Student Login Form (Okul Numarası + Adı Soyadı)
+      if (!st.joined && st.status !== 'finished') {
+        const examMeta = PREVIEW_EXAM_CATALOG[serverState.config.examType] || PREVIEW_EXAM_CATALOG.ehliyet;
+        stage.innerHTML = `
+          <div class="max-w-md mx-auto my-3 border border-[var(--border)] rounded-xl overflow-hidden bg-[var(--content)] shadow-sm">
+            <div class="bg-[#0e2a47] text-white px-5 py-3.5 border-b-4 border-[#c8102e]">
+              <div class="text-xs opacity-80">T.C. MİLLÎ EĞİTİM BAKANLIĞI • ${esc(serverState.config.salonName)}</div>
+              <div class="text-base font-bold mt-0.5">Öğrenci Sınav Girişi</div>
+            </div>
+            <div class="p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2 p-3 rounded-lg border-l-4 border-[#0e2a47] border border-[var(--border)] bg-[var(--card)]">
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Masa / Bilgisayar</div>
+                  <div class="mt-0.5"><span class="inline-block px-2 py-0.5 rounded bg-[#0e2a47] text-white font-mono font-extrabold text-xs">${esc(st.seatNo)}</span></div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Aktif Sınav Dersi</div>
+                  <div class="text-xs font-extrabold text-[#0e2a47] dark:text-sky-300 mt-0.5">${esc(examMeta.name)}</div>
+                </div>
+              </div>
+              <div id="pvLoginErr" class="hidden p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+              <form onsubmit="submitPreviewStudentLogin(event, '${st.id}')" class="space-y-3" autocomplete="off">
+                <div>
+                  <label class="block text-xs font-bold mb-1" for="pvSchoolNo">Okul Numarası</label>
+                  <input id="pvSchoolNo" type="text" inputmode="numeric" maxlength="20" required placeholder="Örn: 1042" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1" for="pvFullName">Adı Soyadı</label>
+                  <input id="pvFullName" type="text" maxlength="80" required placeholder="Örn: Ali Demir" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-semibold" />
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-lg bg-[#0e2a47] hover:bg-[#091d33] text-white text-sm font-bold cursor-pointer transition">
+                  Sınava Giriş Yap ve Bekle →
+                </button>
+              </form>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                Masa numaranız bilgisayarınızdan otomatik alınır. Okul numaranızı ve adınızı soyadınızı girerek bekleme ekranına geçiniz.
+              </p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 1. Waiting Room
       if (st.status === 'waiting') {
         const displayName = st.fullName || st.seatNo;
+        const schoolNo = st.schoolNo || st.tcNo || '-';
         stage.innerHTML = `
           <div class="max-w-lg mx-auto my-3 border border-[var(--border)] rounded-xl overflow-hidden bg-[var(--content)]">
             <div class="bg-[#0e2a47] text-white px-5 py-3.5 border-b-4 border-[#c8102e] flex items-center justify-between gap-2">
               <div>
                 <div class="text-xs opacity-80">${esc(serverState.config.examTitle || 'T.C. MEB e-Sınavı')} • ${esc(serverState.config.salonName)}</div>
-                <div class="text-base font-bold">Otomatik Aday Kimlik Onayı</div>
+                <div class="text-base font-bold">Öğrenci Bilgileri ve Sınav Bekleme</div>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">● Otomatik Bağlandı</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">● Sunucuya Bağlı</span>
             </div>
             <div class="p-5 space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-lg border-l-4 border-[#0e2a47] border border-[var(--border)] bg-[var(--card)]">
                 <div>
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Masa No (Bilgisayar Adı)</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Masa No (Bilgisayar)</div>
                   <div class="mt-1"><span class="inline-block px-2 py-0.5 rounded bg-[#0e2a47] text-white font-mono font-extrabold text-xs sm:text-sm">${esc(st.seatNo)}</span></div>
                 </div>
                 <div>
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Sınav Salonu</div>
-                  <div class="mt-1 font-extrabold text-sm">${esc(serverState.config.salonName || 'e-Sınav Salonu')}</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Okul Numarası</div>
+                  <div class="mt-1 font-mono font-extrabold text-sm">${esc(schoolNo)}</div>
                 </div>
                 <div>
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Aktif Sınav Dersi</div>
-                  <div class="mt-1 font-bold text-sm">${esc((PREVIEW_EXAM_CATALOG[serverState.config.examType] && PREVIEW_EXAM_CATALOG[serverState.config.examType].name) || serverState.config.examTitle)}</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Adı Soyadı</div>
+                  <div class="mt-1 font-extrabold text-sm">${esc(displayName)}</div>
                 </div>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg border border-[var(--border)] bg-[var(--card)]">
-                <span class="text-xs text-[var(--muted-foreground)]">Masa numarası bu bilgisayarın kullanıcı adına göre otomatik tanımlandı.</span>
+                <span class="text-xs text-[var(--muted-foreground)]">Bilgileriniz kaydedildi. Sınav başlatıldığında sorular ekranınıza gelir.</span>
                 <button type="button" onclick="confirmClientReady('${st.id}')" ${st.ready ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${st.ready ? 'border border-emerald-500 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 cursor-default' : 'bg-emerald-600 hover:bg-emerald-700 text-white'}">
                   ${st.ready ? '✓ Onaylandı — Hazırsınız' : '✓ Sınava Hazırım'}
                 </button>
@@ -898,8 +987,8 @@
             <div class="p-5 rounded-xl bg-[#0e2a47] text-white border-b-4 border-[#c8102e] flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div class="text-xs opacity-80">${esc(serverState.config.examTitle).toUpperCase()} — SONUÇ BELGESİ</div>
-                <div class="text-lg font-extrabold mt-0.5">${esc(st.seatNo)}</div>
-                <div class="text-xs opacity-85">${esc(serverState.config.salonName || 'e-Sınav Salonu')}</div>
+                <div class="text-lg font-extrabold mt-0.5">${esc(st.fullName || st.seatNo)}</div>
+                <div class="text-xs opacity-85">Okul No: ${esc(st.schoolNo || st.tcNo || '-')} • Masa: ${esc(st.seatNo)} • ${esc(serverState.config.salonName || 'e-Sınav Salonu')}</div>
               </div>
               <div class="flex items-center gap-4">
                 <div class="text-right">
@@ -1261,12 +1350,13 @@
         id: 'stu_' + Date.now(),
         seatNo: canonicalSeat,
         pcUsername: canonicalSeat,
+        schoolNo: '',
         tcNo: '',
-        fullName: canonicalSeat,
+        fullName: '',
         rosterMatched: false,
-        joined: true,
+        joined: false,
         ready: false,
-        status: (serverState.status === 'running' || serverState.status === 'paused') ? 'in_exam' : 'waiting',
+        status: 'waiting',
         answers: {},
         flagged: [],
         currentQ: 0,

@@ -156,8 +156,8 @@
     <div class="meb-brand">
       <div class="meb-emblem">MEB</div>
       <div>
-        <h1 class="meb-brand-title" id="hdrExamTitle">T.C. MEB MTSK (Ehliyet) e-Sınavı</h1>
-        <div class="meb-brand-sub" id="hdrCandidateInfo">Aday Bilgisayarı (Client) • Otomatik Kimlik Tanıma</div>
+        <h1 class="meb-brand-title" id="hdrExamTitle">T.C. MEB e-Sınav Sistemi</h1>
+        <div class="meb-brand-sub" id="hdrCandidateInfo">Öğrenci Bilgisayarı (Client) • Okul No ve Ad Soyad Girişi</div>
       </div>
     </div>
     <div class="header-controls">
@@ -171,36 +171,75 @@
     </div>
   </header>
 
-  <!-- VIEW 1: AUTOMATIC CLIENT IDENTIFICATION (NO MANUAL TYPING) -->
+  <!-- VIEW 1A: SESSION CHECK / LOCKED STATUS -->
   <main id="viewAutoConnect" class="center-screen">
     <div class="auth-card">
       <div class="auth-card-head">
         <div style="font-size: 12px; opacity: 0.85;">T.C. MİLLÎ EĞİTİM BAKANLIĞI • e-SINAV MERKEZİ</div>
-        <h2 style="margin: 4px 0 0 0; font-size: 20px;">Otomatik Aday Kimlik Doğrulama</h2>
+        <h2 style="margin: 4px 0 0 0; font-size: 20px;">Sınav Oturumu Kontrol Ediliyor</h2>
       </div>
       <div class="auth-card-body" style="text-align: center;">
         <div id="autoSpinner" class="spinner-ring"></div>
         <div id="autoStatusText" style="font-weight: 700; font-size: 15px; margin-bottom: 10px;">
-          Bilgisayar kullanıcı adı ve aday bilgileri sunucudan otomatik alınıyor...
+          Sunucuya bağlanılıyor, lütfen bekleyiniz...
         </div>
         <div id="autoErr" class="alert alert-danger hidden" style="text-align: left;"></div>
         <button type="button" id="btnRetryConnect" class="btn btn-primary hidden" style="width: 100%; padding: 11px; margin-top: 8px;">
           ↻ Sunucuya Tekrar Bağlan
         </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 1B: STUDENT LOGIN FORM (OKUL NUMARASI + AD SOYAD) -->
+  <main id="viewLogin" class="center-screen hidden">
+    <div class="auth-card">
+      <div class="auth-card-head">
+        <div style="font-size: 12px; opacity: 0.85;" id="loginSalonSub">T.C. MİLLÎ EĞİTİM BAKANLIĞI • e-SINAV SALONU</div>
+        <h2 style="margin: 4px 0 0 0; font-size: 20px;">Öğrenci Sınav Girişi</h2>
+      </div>
+      <div class="auth-card-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid var(--meb-navy);border-radius:8px;margin-bottom:14px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Masa / Bilgisayar</div>
+            <div style="font-size:15px;font-weight:800;margin-top:2px;"><span id="loginSeatBadge" class="id-seat-pill">PC</span></div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Aktif Sınav Dersi</div>
+            <div id="loginExamBadge" style="font-size:13.5px;font-weight:800;color:var(--meb-navy);margin-top:2px;">e-Sınav</div>
+          </div>
+        </div>
+
+        <div id="loginErr" class="alert alert-danger hidden"></div>
+
+        <form id="studentLoginForm" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label" for="inputSchoolNo">Okul Numarası</label>
+            <input id="inputSchoolNo" type="text" inputmode="numeric" maxlength="20" class="form-input" placeholder="Örn: 1042" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputFullName">Adı Soyadı</label>
+            <input id="inputFullName" type="text" maxlength="80" class="form-input" placeholder="Örn: Ali Demir" required />
+          </div>
+          <button type="submit" id="btnStudentJoin" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 15px;">
+            Sınava Giriş Yap ve Bekle →
+          </button>
+        </form>
+
         <p style="font-size: 12.5px; color: var(--text-muted); margin: 14px 0 0 0;">
-          Aday bilgileri bu bilgisayarın oturum kullanıcı adına göre sunucu tarafından otomatik yüklenir. Bilgi girişi yapmanıza gerek yoktur.
+          Masa numaranız bilgisayarınızdan otomatik alınır. Okul numaranızı ve adınızı soyadınızı doğru girerek sınav bekleme ekranına geçiniz.
         </p>
       </div>
     </div>
   </main>
 
-  <!-- VIEW 2: WAITING ROOM WITH AUTO-LOADED READ-ONLY IDENTITY -->
+  <!-- VIEW 2: WAITING ROOM WITH STUDENT IDENTITY -->
   <main id="viewWaiting" class="center-screen hidden">
     <div class="wait-card">
       <div class="auth-card-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
         <div>
           <div style="font-size: 12px; opacity: 0.85;" id="waitSalonName">e-Sınav Salonu - 01</div>
-          <h2 style="margin: 4px 0 0 0; font-size: 20px;">Masa Bilgisi ve Sınav Bekleme Ekranı</h2>
+          <h2 style="margin: 4px 0 0 0; font-size: 20px;">Öğrenci Bilgileri ve Sınav Bekleme Ekranı</h2>
         </div>
         <span class="badge badge-waiting" id="waitConnBadge">● Sunucuya Bağlı</span>
       </div>
@@ -211,7 +250,7 @@
 
         <div id="readyBarWrap" class="ready-bar">
           <div style="font-size: 12.5px; color: var(--text-muted); flex: 1; min-width: 220px;">
-            Masa numaranız bu bilgisayarın kullanıcı adına göre otomatik tanımlandı. Hatalıysa öğretmeninize bildiriniz.
+            Bilgileriniz kaydedildi. Yönetici sınavı başlattığında sorular ekranınıza otomatik olarak gelecektir.
           </div>
           <button type="button" id="btnConfirmReady" class="btn btn-success btn-sm">
             ✓ Sınava Hazırım
@@ -226,7 +265,7 @@
         </div>
 
         <div class="alert alert-info" style="margin-top: 10px;">
-          <strong>MEB MTSK (Ehliyet) e-Sınav Kuralları:</strong>
+          <strong id="waitRulesTitle">MEB e-Sınav Kuralları:</strong>
           <ul class="rules-list">
             <li>Sınav süresi <strong id="ruleDuration">45</strong> dakika, soru sayısı <strong id="ruleQCount">20</strong> adettir.</li>
             <li>Her soru 4 şıklıdır. Yanlış cevaplar doğru cevapları <strong>götürmez</strong>.</li>
@@ -517,15 +556,16 @@
     }
 
     function showOnly(viewId) {
-      ['viewAutoConnect', 'viewWaiting', 'viewExam', 'viewResult'].forEach((id) => {
-        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      ['viewAutoConnect', 'viewLogin', 'viewWaiting', 'viewExam', 'viewResult'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
       });
       document.getElementById('examTools').classList.toggle('hidden', viewId !== 'viewExam');
     }
 
     function showAutoError(msg, allowRetry = true) {
       document.getElementById('autoSpinner').classList.add('hidden');
-      document.getElementById('autoStatusText').textContent = 'Sınav Salonuna Bağlanılamadı';
+      document.getElementById('autoStatusText').textContent = 'Sınav Oturumu Durumu';
       const errEl = document.getElementById('autoErr');
       errEl.textContent = msg;
       errEl.classList.remove('hidden');
@@ -538,11 +578,11 @@
       if (!btn) return;
       if (isReady) {
         btn.disabled = true;
-        btn.textContent = '✓ Kimlik Onaylandı — Sınava Hazırsınız';
+        btn.textContent = '✓ Onaylandı — Sınava Hazırsınız';
         btn.className = 'btn btn-outline btn-sm';
       } else {
         btn.disabled = false;
-        btn.textContent = '✓ Bilgilerim Doğru, Sınava Hazırım';
+        btn.textContent = '✓ Sınava Hazırım';
         btn.className = 'btn btn-success btn-sm';
       }
     }
@@ -583,30 +623,34 @@
       }
 
       const seatLabel = st.seatNo || 'PC';
+      const studentName = st.fullName || seatLabel;
+      const schoolNo = st.schoolNo || st.tcNo || '';
       const titleText = cfg.examTitle || 'T.C. MEB e-Sınavı';
       document.getElementById('hdrExamTitle').textContent = titleText;
       const resBanner = document.getElementById('resExamTitleBanner');
       if (resBanner) resBanner.textContent = `${titleText.toUpperCase()} — SONUÇ BELGESİ`;
+      const rulesTitle = document.getElementById('waitRulesTitle');
+      if (rulesTitle) rulesTitle.textContent = `${titleText} Kuralları:`;
       document.getElementById('hdrCandidateInfo').textContent =
-        `Masa / Bilgisayar: ${seatLabel} • ${cfg.salonName || 'e-Sınav Salonu'}`;
+        `Masa: ${seatLabel} • ${studentName}${schoolNo ? ` (Okul No: ${schoolNo})` : ''}`;
 
-      // Rule updates & Read-only MEB PC Seat Card
+      // Rule updates & Read-only Student Identity Card
       document.getElementById('waitSalonName').textContent = cfg.salonName || 'e-Sınav Salonu';
       document.getElementById('ruleDuration').textContent = cfg.durationMinutes || 45;
       document.getElementById('ruleQCount').textContent = cfg.questionCount || 20;
       document.getElementById('rulePass').textContent = cfg.passScore || 70;
       document.getElementById('waitCandidateCard').innerHTML = `
         <div>
-          <div class="id-field-label">Masa No (Bilgisayar Adı)</div>
+          <div class="id-field-label">Masa No (Bilgisayar)</div>
           <div class="id-field-value"><span class="id-seat-pill">${escapeHtml(seatLabel)}</span></div>
         </div>
         <div>
-          <div class="id-field-label">Sınav Salonu</div>
-          <div class="id-field-value">${escapeHtml(cfg.salonName || 'e-Sınav Salonu')}</div>
+          <div class="id-field-label">Okul Numarası</div>
+          <div class="id-field-value" style="font-variant-numeric:tabular-nums;">${escapeHtml(schoolNo || '-')}</div>
         </div>
         <div>
-          <div class="id-field-label">Aktif Sınav Dersi</div>
-          <div class="id-field-value">${escapeHtml(cfg.examTypeName || titleText)}</div>
+          <div class="id-field-label">Adı Soyadı</div>
+          <div class="id-field-value">${escapeHtml(studentName)}</div>
         </div>
       `;
       const warnBox = document.getElementById('unassignedWarnBox');
@@ -862,9 +906,15 @@
     function renderResult(res) {
       if (!res || !syncData) return;
       const st = syncData.student || {};
-      const seatLabel = st.seatNo || st.fullName || 'PC';
-      document.getElementById('resCandidateName').textContent = seatLabel;
-      document.getElementById('resMetaInfo').textContent = `${syncData.config.salonName || 'e-Sınav Salonu'} • ${(syncData.config && syncData.config.examTypeName) || ''}`.replace(/\s*•\s*$/, '');
+      const seatLabel = st.seatNo || 'PC';
+      const schoolNo = st.schoolNo || st.tcNo || '';
+      const studentName = st.fullName || seatLabel;
+      document.getElementById('resCandidateName').textContent = studentName;
+      document.getElementById('resMetaInfo').textContent = [
+        schoolNo ? `Okul No: ${schoolNo}` : '',
+        `Masa: ${seatLabel}`,
+        syncData.config.salonName || 'e-Sınav Salonu'
+      ].filter(Boolean).join(' • ');
       document.getElementById('resScore').textContent = res.score;
       document.getElementById('resCorrect').textContent = res.correctCount;
       document.getElementById('resWrong').textContent = res.wrongCount;
@@ -1044,15 +1094,56 @@
       else if (['d', 'D'].includes(e.key)) selectOption(3);
     });
 
-    async function autoJoinSalon() {
+    function showLoginForm(sessionInfo) {
+      const cfg = (sessionInfo && sessionInfo.config) || {};
+      const seatLabel = (sessionInfo && sessionInfo.detectedSeat) || clientPcIdentity.pcUsername || clientPcIdentity.hostName || 'PC';
+      const titleText = cfg.examTitle || 'T.C. MEB e-Sınav Sistemi';
+      document.getElementById('hdrExamTitle').textContent = titleText;
+      document.getElementById('hdrCandidateInfo').textContent = `Masa: ${seatLabel} • Öğrenci Girişi`;
+      const salonSub = document.getElementById('loginSalonSub');
+      if (salonSub) salonSub.textContent = `T.C. MİLLÎ EĞİTİM BAKANLIĞI • ${(cfg.salonName || 'e-Sınav Salonu').toUpperCase()}`;
+      const seatEl = document.getElementById('loginSeatBadge');
+      if (seatEl) seatEl.textContent = seatLabel;
+      const examEl = document.getElementById('loginExamBadge');
+      if (examEl) examEl.textContent = cfg.examTypeName || titleText;
+      const errEl = document.getElementById('loginErr');
+      if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
+      showOnly('viewLogin');
+      const schoolInput = document.getElementById('inputSchoolNo');
+      if (schoolInput) setTimeout(() => schoolInput.focus(), 40);
+    }
+
+    document.getElementById('studentLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('loginErr');
+      const btn = document.getElementById('btnStudentJoin');
+      const schoolNo = document.getElementById('inputSchoolNo').value.trim();
+      const fullName = document.getElementById('inputFullName').value.trim();
+
+      errEl.classList.add('hidden');
+      if (!schoolNo) {
+        errEl.textContent = 'Lütfen Okul Numaranızı giriniz.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (fullName.length < 3) {
+        errEl.textContent = 'Lütfen Adınızı ve Soyadınızı eksiksiz giriniz.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Giriş yapılıyor...';
       try {
         const saved = readStoredSession();
         const lock = readFinishLock();
-        const res = await fetch('/api/student/auto-join', {
+        const res = await fetch('/api/student/join', {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            schoolNo,
+            fullName,
             pcUsername: clientPcIdentity.pcUsername,
             hostName: clientPcIdentity.hostName,
             studentId: studentId || (saved && saved.studentId) || (lock && lock.studentId) || ''
@@ -1068,7 +1159,12 @@
             startTicker();
             return;
           }
-          showAutoError(data.error || 'Sınav salonuna otomatik bağlantı sağlanamadı.', !data.alreadyFinished);
+          if (data.alreadyFinished) {
+            showAutoError(data.error || 'Bu oturumda sınav zaten tamamlandı. Tekrar giriş yapılamaz.', false);
+            return;
+          }
+          errEl.textContent = data.error || 'Sınava giriş yapılamadı.';
+          errEl.classList.remove('hidden');
           return;
         }
         studentId = data.student.id;
@@ -1077,11 +1173,15 @@
         connectStudentStream();
         startTicker();
       } catch (err) {
-        showAutoError('Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edip tekrar deneyin.', true);
+        errEl.textContent = 'Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edip tekrar deneyin.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sınava Giriş Yap ve Bekle →';
       }
-    }
+    });
 
-    // Check server cookie + PC username + localStorage on EVERY tab load; automatically identify student without typing
+    // Check server cookie + PC username + localStorage on EVERY tab load
     async function restoreSessionFromServer() {
       try {
         const saved = readStoredSession();
@@ -1094,7 +1194,8 @@
         const qs = q.toString() ? `?${q.toString()}` : '';
         const res = await fetch(`/api/student/session${qs}`, { cache: 'no-store', credentials: 'same-origin' });
         if (!res.ok) {
-          return autoJoinSalon();
+          showLoginForm({});
+          return;
         }
         const data = await res.json();
 
@@ -1123,7 +1224,6 @@
         if (finishLock && finishLock.sessionId && data.sessionId && finishLock.sessionId !== data.sessionId) {
           clearFinishLock();
         } else if (finishLock && finishLock.sessionId && data.sessionId && finishLock.sessionId === data.sessionId) {
-          // Local browser already finished this exact session — strictly refuse re-entry!
           showAutoError('Bu oturumda sınav zaten tamamlandı. Yeni sekme açarak tekrar sınava giremezsiniz.', false);
           return;
         } else if (saved && saved.finished && saved.sessionId && data.sessionId && saved.sessionId === data.sessionId) {
@@ -1131,8 +1231,16 @@
           return;
         }
 
-        // Automatically identify & join using client PC username + server roster (no manual form)
-        await autoJoinSalon();
+        if (data.examStatus === 'finished') {
+          showAutoError('Bu sınav oturumu sona erdi. Yönetici yeni oturum başlatana kadar giriş yapılamaz.', true);
+          return;
+        }
+        if ((data.examStatus === 'running' || data.examStatus === 'paused') && !data.allowLateJoin) {
+          showAutoError('Sınav başladıktan sonra yeni öğrenci girişi kapalıdır.', true);
+          return;
+        }
+
+        showLoginForm(data);
       } catch {
         showAutoError('Sunucu bağlantısı kurulamadı. Lütfen tekrar deneyin.', true);
       }

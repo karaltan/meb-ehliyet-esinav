@@ -734,7 +734,8 @@ function serializeStudentForAdmin(s) {
   const answeredCount = Object.values(s.answers || {}).filter((v) => v !== null && v !== undefined).length;
   return {
     id: s.id,
-    tcNo: s.tcNo,
+    schoolNo: s.schoolNo || s.tcNo || '',
+    tcNo: s.tcNo || s.schoolNo || '',
     fullName: s.fullName,
     seatNo: s.seatNo,
     pcUsername: s.pcUsername || s.seatNo,
@@ -827,7 +828,8 @@ function buildStudentSyncPayload(student) {
     remainingSeconds: getRemainingSeconds(),
     student: {
       id: student.id,
-      tcNo: student.tcNo,
+      schoolNo: student.schoolNo || student.tcNo || '',
+      tcNo: student.tcNo || student.schoolNo || '',
       fullName: student.fullName,
       seatNo: student.seatNo,
       pcUsername: student.pcUsername || student.seatNo,
@@ -1305,19 +1307,9 @@ const server = http.createServer(async (req, res) => {
           if (!rawNewSeat) {
             return sendJson(res, 400, { error: 'Geçerli bir masa / PC adı giriniz (ör. PC14).' });
           }
-          const matched = findRosterByKey(rawNewSeat);
-          const finalSeat = matched ? matched.pcUsername : rawNewSeat;
+          const finalSeat = rawNewSeat;
           student.seatNo = finalSeat;
           student.pcUsername = finalSeat;
-          if (matched) {
-            student.fullName = matched.fullName;
-            student.tcNo = matched.tcNo;
-            student.rosterMatched = true;
-          } else {
-            student.fullName = finalSeat;
-            student.tcNo = '';
-            student.rosterMatched = false;
-          }
           rememberIpSeat(student.ip, finalSeat);
           if (student.status === 'finished') {
             lockFinishedStudent(student);
@@ -1698,7 +1690,9 @@ const server = http.createServer(async (req, res) => {
         active: false,
         locked: false,
         examStatus: examState.status,
-        allowLateJoin: Boolean(examState.config.allowLateJoin)
+        allowLateJoin: Boolean(examState.config.allowLateJoin),
+        detectedSeat: effectiveSeat,
+        config: examState.config
       });
     }
 
@@ -1872,108 +1866,137 @@ const server = http.createServer(async (req, res) => {
 
     if (method === 'POST' && pathname === '/api/student/join') {
       const body = await readJsonBody(req);
-      const tcNo = String(body.tcNo || '').replace(/\D/g, '').slice(0, 11);
-      const fullName = String(body.fullName || '').trim().slice(0, 80);
-      const seatNo = String(body.seatNo || '').trim().slice(0, 20) || `Masa ${String(examState.students.size + 1).padStart(2, '0')}`;
-      const normSeat = normalizeSeat(seatNo);
+      const schoolNo = String(body.schoolNo || body.tcNo || '').trim().replace(/\s+/g, '').slice(0, 20);
+      const fullName = String(body.fullName || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+      const rawPc = String(body.pcUsername || body.seatNo || '').trim().slice(0, 40);
+      const rawHost = String(body.hostName || '').trim().slice(0, 40);
+      const bodyStudentId = String(body.studentId || '').trim().slice(0, 64);
 
-      if (!fullName || tcNo.length < 3) {
-        return sendJson(res, 400, { error: 'Ad Soyad ve geçerli bir T.C. Kimlik / Aday Numarası giriniz.' });
+      if (!schoolNo || schoolNo.length < 1) {
+        return sendJson(res, 400, { error: 'Lütfen geçerli bir Okul Numarası giriniz.' });
+      }
+      if (!fullName || fullName.length < 3) {
+        return sendJson(res, 400, { error: 'Lütfen Adınızı ve Soyadınızı eksiksiz giriniz.' });
       }
 
       const cookies = parseCookies(req);
       const clientCookieId = cookies.meb_client_id || ('cli_' + crypto.randomBytes(12).toString('hex'));
       const ip = getClientIp(req);
       const cookieHeader = {
-        'Set-Cookie': `meb_client_id=${encodeURIComponent(clientCookieId)}; Path=/; HttpOnly; SameSite=Lax`
+        'Set-Cookie': `meb_client_id=${encodeURIComponent(clientCookieId)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400`
       };
 
-      // 1. Block re-entry if this TC, seat, browser cookie, or LAN PC already finished this session
-      const lockedFinished = findFinishedStudentForRequest(req, tcNo, seatNo);
+      const resolved = await resolveClientSeatIdentity(rawPc, rawHost, ip, clientCookieId);
+      let seatNo = resolved.seatNo;
+      const hostName = resolved.hostName || rawHost;
+
+      // 1. Block re-entry if this schoolNo, seat, browser cookie, finished-session cookie, or LAN PC already finished
+      const lockedFinished = findFinishedStudentForRequest(req, schoolNo, seatNo, bodyStudentId, hostName);
       if (lockedFinished) {
+        const lockHeaders = buildFinishCookieHeaders(lockedFinished.lockedWithoutRecord ? null : lockedFinished, req);
         return sendJson(res, 403, {
           error: 'Bu oturumda sınav zaten tamamlandı. Yeni sekme açarak veya farklı bilgilerle tekrar sınava giremezsiniz.',
           alreadyFinished: true,
           payload: lockedFinished.lockedWithoutRecord ? null : buildStudentSyncPayload(lockedFinished)
-        }, cookieHeader);
+        }, lockHeaders);
       }
 
-      // 2. If same browser cookie already has an active student in this session, reuse it (no duplicate attempt)
-      let existingByCookie = null;
+      // 2. If same browser cookie or same LAN IP already has an active student, reuse it (no duplicate attempt)
+      let existingSameClient = null;
       for (const s of examState.students.values()) {
-        if (s.clientCookieId === clientCookieId) {
-          existingByCookie = s;
+        if (s.clientCookieId === clientCookieId || (!isLoopbackIp(ip) && s.ip === ip)) {
+          existingSameClient = s;
           break;
         }
       }
-      if (existingByCookie) {
-        if (existingByCookie.status === 'finished') {
+      if (existingSameClient) {
+        if (existingSameClient.status === 'finished') {
+          const lockHeaders = buildFinishCookieHeaders(existingSameClient, req);
           return sendJson(res, 403, {
-            error: 'Bu tarayıcıda sınav zaten tamamlandı. Tekrar sınava giremezsiniz.',
+            error: 'Bu bilgisayarda sınav zaten tamamlandı. Tekrar sınava giremezsiniz.',
             alreadyFinished: true,
-            payload: buildStudentSyncPayload(existingByCookie)
-          }, cookieHeader);
+            payload: buildStudentSyncPayload(existingSameClient)
+          }, lockHeaders);
         }
-        existingByCookie.connected = true;
-        existingByCookie.ip = ip;
+        // Allow correcting typo while still in waiting room, unless schoolNo belongs to another active student
+        if (existingSameClient.status === 'waiting') {
+          const dupOther = Array.from(examState.students.values()).find(
+            (s) => s.id !== existingSameClient.id && normalizeSeat(s.schoolNo || s.tcNo) === normalizeSeat(schoolNo)
+          );
+          if (dupOther) {
+            return sendJson(res, 409, { error: `${schoolNo} okul numarası ile başka bir öğrenci zaten oturum açmış.` });
+          }
+          existingSameClient.schoolNo = schoolNo;
+          existingSameClient.tcNo = schoolNo;
+          existingSameClient.fullName = fullName;
+        }
+        existingSameClient.connected = true;
+        existingSameClient.ip = ip;
+        existingSameClient.clientCookieId = clientCookieId;
         broadcastAdmin('state');
-        return sendJson(res, 200, buildStudentSyncPayload(existingByCookie), cookieHeader);
+        return sendJson(res, 200, buildStudentSyncPayload(existingSameClient), cookieHeader);
       }
 
-      // 3. Reuse existing student if same TC No reconnects during same session (only if not finished)
-      let existing = null;
+      // 3. Check if same schoolNo already exists in this session
+      const normSchool = normalizeSeat(schoolNo);
+      let existingBySchool = null;
       for (const s of examState.students.values()) {
-        if (s.tcNo === tcNo) {
-          existing = s;
+        if (normalizeSeat(s.schoolNo || s.tcNo) === normSchool) {
+          existingBySchool = s;
           break;
         }
       }
-
-      if (existing) {
-        if (existing.status === 'finished') {
+      if (existingBySchool) {
+        if (existingBySchool.status === 'finished') {
+          const lockHeaders = buildFinishCookieHeaders(existingBySchool, req);
           return sendJson(res, 403, {
-            error: 'Bu T.C. / Aday numarası ile sınav zaten tamamlandı. Tekrar giriş yapılamaz.',
+            error: 'Bu okul numarası ile sınav zaten tamamlandı. Tekrar giriş yapılamaz.',
             alreadyFinished: true,
-            payload: buildStudentSyncPayload(existing)
-          }, cookieHeader);
+            payload: buildStudentSyncPayload(existingBySchool)
+          }, lockHeaders);
         }
-        existing.fullName = fullName;
-        existing.seatNo = seatNo;
-        existing.connected = true;
-        existing.ip = ip;
-        existing.clientCookieId = clientCookieId;
-        broadcastAdmin('state');
-        return sendJson(res, 200, buildStudentSyncPayload(existing), cookieHeader);
+        return sendJson(res, 409, {
+          error: `${schoolNo} okul numarası bu oturumda zaten kullanılıyor. Bilgilerinizi kontrol ediniz.`
+        });
       }
 
-      // 4. Prevent taking an already occupied seat in this session
-      for (const s of examState.students.values()) {
-        if (normalizeSeat(s.seatNo) === normSeat) {
-          return sendJson(res, 409, {
-            error: `${seatNo} bu oturumda başka bir aday tarafından kullanılıyor.`
-          });
-        }
-      }
-
-      // 5. Block brand-new joins once exam has started (unless admin enabled allowLateJoin) or ended
+      // 4. Enforce exam status & late join settings
       if (examState.status === 'finished') {
         return sendJson(res, 403, {
           error: 'Bu sınav oturumu sona erdi. Yönetici yeni oturum başlatana kadar giriş yapılamaz.'
-        });
+        }, cookieHeader);
       }
       if ((examState.status === 'running' || examState.status === 'paused') && !examState.config.allowLateJoin) {
         return sendJson(res, 403, {
-          error: 'Sınav başladıktan sonra yeni aday girişi kapalıdır. Sınavı bitirdiyseniz tekrar giremezsiniz; teknik sorun varsa Salon Başkanına başvurun.'
-        });
+          error: 'Sınav başladıktan sonra yeni öğrenci girişi kapalıdır. Teknik sorun varsa öğretmeninize başvurun.'
+        }, cookieHeader);
+      }
+
+      // 5. Disambiguate if another distinct client already holds the exact same seatNo
+      const seatOccupied = Array.from(examState.students.values()).some(
+        (s) => normalizeSeat(s.seatNo) === normalizeSeat(seatNo)
+      );
+      if (seatOccupied) {
+        if (!isLoopbackIp(ip)) {
+          const lastOctet = ip.includes('.') ? ip.split('.').pop() : ip.slice(-4);
+          seatNo = `${seatNo}-${lastOctet}`;
+        } else {
+          seatNo = `${seatNo}-${clientCookieId.replace(/^cli_/, '').slice(0, 4).toUpperCase()}`;
+        }
       }
 
       const id = 'stu_' + crypto.randomBytes(6).toString('hex');
       const initialStatus = examState.status === 'running' || examState.status === 'paused' ? 'in_exam' : 'waiting';
       const student = {
         id,
-        tcNo,
+        schoolNo,
+        tcNo: schoolNo,
         fullName,
         seatNo,
+        pcUsername: seatNo,
+        hostName,
+        rosterMatched: false,
+        ready: true,
         ip,
         clientCookieId,
         status: initialStatus,

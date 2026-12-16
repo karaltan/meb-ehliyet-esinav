@@ -136,7 +136,7 @@
         <strong>Öğrenci (Client) Bağlantı Adresi:</strong>
         <span id="lanUrls" style="margin-left: 6px;"></span>
         <div style="font-size: 12px; margin-top: 4px; color: #334155;">
-          Öğrenciler isim yazmaz: client bilgisayarda aşağıdaki başlatıcıyı çalıştırdığınızda bilgisayarın kullanıcı/masa adı (<code>%USERNAME%</code> / <code>%COMPUTERNAME%</code>) otomatik alınır ve doğrudan bekleme ekranı açılır.
+          Öğrenciler bilgisayarlarından bağlandıklarında masa adı otomatik alınır; <strong>Okul Numarası</strong> ve <strong>Ad Soyad</strong> girerek sınav bekleme ekranına geçerler.
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -168,7 +168,7 @@
 
     <section class="stats-row">
       <div class="stat-card">
-        <div class="stat-label">Bağlı Aday (Client)</div>
+        <div class="stat-label">Bağlı Öğrenci (Client)</div>
         <div class="stat-value" id="statConnected">0 / 0</div>
       </div>
       <div class="stat-card">
@@ -202,14 +202,16 @@
       </div>
 
       <div id="emptyStudentsMsg" class="alert alert-info">
-        Henüz salona bağlı öğrenci bilgisayarı yok. Client bilgisayarlarda <code>client-baslat.bat</code> çalıştırıldığında veya üstteki "Öğrenci Ekranını Aç" tıklandığında bilgisayarlar kendi masa/kullanıcı adlarıyla otomatik olarak burada listelenir.
+        Henüz salona giriş yapan öğrenci yok. Öğrenciler kendi bilgisayarlarından <strong>Okul Numarası</strong> ve <strong>Ad Soyad</strong> girerek katıldıklarında burada canlı olarak listelenir.
       </div>
 
       <div class="table-wrap">
         <table id="studentsTable" class="hidden">
           <thead>
             <tr>
-              <th>Masa (Bilgisayar / PC Adı)</th>
+              <th>Masa (PC)</th>
+              <th>Okul No</th>
+              <th>Adı Soyadı</th>
               <th>Bağlantı</th>
               <th>Durum</th>
               <th>İlerleme</th>
@@ -621,7 +623,9 @@
 
         return `
           <tr>
-            <td><strong style="font-size:15px;">${escapeHtml(s.seatNo)}</strong></td>
+            <td><strong>${escapeHtml(s.seatNo)}</strong></td>
+            <td style="font-variant-numeric: tabular-nums; font-weight: 700;">${escapeHtml(s.schoolNo || s.tcNo || '-')}</td>
+            <td><strong>${escapeHtml(s.fullName || '-')}</strong></td>
             <td><span class="${s.connected ? 'dot-online' : 'dot-offline'}"></span> ${s.connected ? 'Çevrimiçi' : 'Koptu'}<div style="font-size:11px;color:var(--text-muted)">${escapeHtml(s.ip)}</div></td>
             <td>${(stBadge[s.status] || stBadge.waiting)}${readyTag}</td>
             <td>
@@ -994,10 +998,10 @@
     document.getElementById('btnExportCsv').addEventListener('click', () => {
       if (!state || !state.students.length) return;
       const examName = (state.activeExam && state.activeExam.shortName) || (state.config && state.config.examTypeName) || 'e-Sinav';
-      const rows = [['Masa / PC', 'IP', 'Sinav Dersi', 'Durum', 'Dogru', 'Yanlis', 'Bos', 'Puan', 'Sonuc']];
+      const rows = [['Masa / PC', 'Okul No', 'Ad Soyad', 'IP', 'Sinav Dersi', 'Durum', 'Dogru', 'Yanlis', 'Bos', 'Puan', 'Sonuc']];
       state.students.forEach((s) => {
         rows.push([
-          s.seatNo, s.ip || '', examName, s.status,
+          s.seatNo, s.schoolNo || s.tcNo || '', s.fullName || '', s.ip || '', examName, s.status,
           s.correctCount ?? '', s.wrongCount ?? '', s.blankCount ?? '',
           s.score ?? '', s.passed === true ? 'BASARILI' : (s.passed === false ? 'BASARISIZ' : '')
         ]);
