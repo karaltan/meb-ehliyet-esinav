@@ -20,13 +20,96 @@ const ADMIN_HTML = path.join(__dirname, 'server-admin', 'admin.html');
 const STUDENT_HTML = path.join(__dirname, 'client', 'student.html');
 const SHARED_CSS = path.join(__dirname, 'shared', 'styles.css');
 
+const EXAM_CATALOG = {
+  ehliyet: {
+    id: 'ehliyet',
+    name: 'Trafik Bilgisi (MEB Ehliyet)',
+    shortName: 'Trafik / Ehliyet',
+    defaultTitle: 'T.C. MEB MTSK (Ehliyet) e-Sınavı',
+    durationMinutes: 45,
+    passScore: 70,
+    file: path.join(DATA_DIR, 'questions.json'),
+    categories: ['Trafik ve Çevre', 'İlk Yardım', 'Araç Tekniği', 'Trafik Adabı'],
+    weights: [
+      ['Trafik ve Çevre', 0.40],
+      ['İlk Yardım', 0.25],
+      ['Araç Tekniği', 0.20],
+      ['Trafik Adabı', 0.15]
+    ]
+  },
+  bilgisayar_donanimi: {
+    id: 'bilgisayar_donanimi',
+    name: 'Bilgisayar Donanımı',
+    shortName: 'Bilgisayar Donanımı',
+    defaultTitle: 'T.C. MEB — Bilgisayar Donanımı e-Sınavı',
+    durationMinutes: 40,
+    passScore: 50,
+    file: path.join(DATA_DIR, 'questions-donanim.json'),
+    categories: [
+      'Temel Bileşenler (CPU/Anakart)',
+      'Bellek ve Depolama',
+      'Giriş/Çıkış ve Bağlantılar',
+      'BIOS, Güç ve Bakım'
+    ],
+    weights: [
+      ['Temel Bileşenler (CPU/Anakart)', 0.25],
+      ['Bellek ve Depolama', 0.25],
+      ['Giriş/Çıkış ve Bağlantılar', 0.25],
+      ['BIOS, Güç ve Bakım', 0.25]
+    ]
+  },
+  bilgisayar_yazilimi: {
+    id: 'bilgisayar_yazilimi',
+    name: 'Bilgisayar Yazılımı',
+    shortName: 'Bilgisayar Yazılımı',
+    defaultTitle: 'T.C. MEB — Bilgisayar Yazılımı e-Sınavı',
+    durationMinutes: 40,
+    passScore: 50,
+    file: path.join(DATA_DIR, 'questions-yazilim.json'),
+    categories: [
+      'İşletim Sistemleri',
+      'Algoritma ve Programlama',
+      'Veritabanı ve Web',
+      'Ağ ve Bilgi Güvenliği'
+    ],
+    weights: [
+      ['İşletim Sistemleri', 0.25],
+      ['Algoritma ve Programlama', 0.25],
+      ['Veritabanı ve Web', 0.25],
+      ['Ağ ve Bilgi Güvenliği', 0.25]
+    ]
+  },
+  mesleki_gelisim: {
+    id: 'mesleki_gelisim',
+    name: 'Mesleki Gelişim Atölyesi',
+    shortName: 'Mesleki Gelişim',
+    defaultTitle: 'T.C. MEB — Mesleki Gelişim Atölyesi e-Sınavı',
+    durationMinutes: 40,
+    passScore: 50,
+    file: path.join(DATA_DIR, 'questions-mesleki.json'),
+    categories: [
+      'İş Sağlığı ve Güvenliği',
+      'İş Etiği ve Ahilik',
+      'İletişim ve Girişimcilik',
+      'Çevre, Kalite ve Planlama'
+    ],
+    weights: [
+      ['İş Sağlığı ve Güvenliği', 0.25],
+      ['İş Etiği ve Ahilik', 0.25],
+      ['İletişim ve Girişimcilik', 0.25],
+      ['Çevre, Kalite ve Planlama', 0.25]
+    ]
+  }
+};
+
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
-function loadQuestions() {
+function loadQuestionsFromFile(filePath) {
   try {
-    const raw = fs.readFileSync(QUESTIONS_FILE, 'utf8');
+    if (!fs.existsSync(filePath)) return [];
+    const raw = fs.readFileSync(filePath, 'utf8');
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
   } catch {
@@ -34,8 +117,17 @@ function loadQuestions() {
   }
 }
 
-function saveQuestions(list) {
-  fs.writeFileSync(QUESTIONS_FILE, JSON.stringify(list, null, 2), 'utf8');
+function loadAllQuestionBanks() {
+  const banks = {};
+  for (const key of Object.keys(EXAM_CATALOG)) {
+    banks[key] = loadQuestionsFromFile(EXAM_CATALOG[key].file);
+  }
+  return banks;
+}
+
+function saveQuestionsForType(examType, list) {
+  const meta = EXAM_CATALOG[examType] || EXAM_CATALOG.ehliyet;
+  fs.writeFileSync(meta.file, JSON.stringify(list, null, 2), 'utf8');
 }
 
 function loadRoster() {
@@ -289,20 +381,40 @@ function appendResultRecord(record) {
   fs.writeFileSync(RESULTS_FILE, JSON.stringify(history.slice(0, 200), null, 2), 'utf8');
 }
 
-let questions = loadQuestions();
+const questionBanks = loadAllQuestionBanks();
+let questions = questionBanks.ehliyet || [];
 let roster = loadRoster();
 const adminTokens = new Set();
 const adminClients = new Set(); // SSE responses
 const studentStreams = new Map(); // studentId -> Set<res>
 
+function getActiveExamMeta() {
+  return EXAM_CATALOG[examState.config.examType] || EXAM_CATALOG.ehliyet;
+}
+
+function getExamCatalogPayload() {
+  return Object.values(EXAM_CATALOG).map((m) => ({
+    id: m.id,
+    name: m.name,
+    shortName: m.shortName,
+    defaultTitle: m.defaultTitle,
+    durationMinutes: m.durationMinutes,
+    passScore: m.passScore,
+    categories: m.categories,
+    questionCount: (questionBanks[m.id] || []).length
+  }));
+}
+
 const examState = {
   sessionId: crypto.randomUUID(),
   status: 'waiting', // 'waiting' | 'running' | 'paused' | 'finished'
   config: {
-    examTitle: 'T.C. MEB MTSK (Ehliyet) e-Sınavı',
+    examType: 'ehliyet',
+    examTypeName: EXAM_CATALOG.ehliyet.name,
+    examTitle: EXAM_CATALOG.ehliyet.defaultTitle,
     salonName: 'e-Sınav Salonu - 01',
-    durationMinutes: 45,
-    passScore: 70,
+    durationMinutes: EXAM_CATALOG.ehliyet.durationMinutes,
+    passScore: EXAM_CATALOG.ehliyet.passScore,
     questionCount: Math.min(20, Math.max(1, questions.length || 20)),
     shuffleQuestions: true,
     showReviewAfterExam: true,
@@ -588,11 +700,19 @@ function serializeStudentForAdmin(s) {
 function getAdminSnapshot() {
   const studentList = Array.from(examState.students.values())
     .sort((a, b) => String(a.seatNo).localeCompare(String(b.seatNo), 'tr', { numeric: true }));
+  const meta = getActiveExamMeta();
 
   return {
     sessionId: examState.sessionId,
     status: examState.status,
     config: examState.config,
+    examCatalog: getExamCatalogPayload(),
+    activeExam: {
+      id: meta.id,
+      name: meta.name,
+      shortName: meta.shortName,
+      categories: meta.categories
+    },
     remainingSeconds: getRemainingSeconds(),
     activeQuestionCount: examState.activeQuestions.length,
     students: studentList.map(serializeStudentForAdmin),
@@ -827,19 +947,14 @@ function shuffleArray(arr) {
   return copy;
 }
 
-function selectExamQuestions(allQuestions, count, shuffle) {
+function selectExamQuestions(allQuestions, count, shuffle, examType = 'ehliyet') {
   const target = Math.min(allQuestions.length, Math.max(1, Number(count) || 20));
   if (!shuffle) {
     return allQuestions.slice(0, target);
   }
 
-  // Official MEB MTSK category weights (for 20 questions: 8 Trafik, 5 İlk Yardım, 4 Araç Tekniği, 3 Trafik Adabı)
-  const weights = [
-    ['Trafik ve Çevre', 0.40],
-    ['İlk Yardım', 0.25],
-    ['Araç Tekniği', 0.20],
-    ['Trafik Adabı', 0.15]
-  ];
+  const meta = EXAM_CATALOG[examType] || EXAM_CATALOG.ehliyet;
+  const weights = meta.weights || [];
 
   const picked = [];
   const pickedIds = new Set();
@@ -930,6 +1045,34 @@ const server = http.createServer(async (req, res) => {
 
       if (method === 'POST' && pathname === '/api/admin/config') {
         const body = await readJsonBody(req);
+        if (typeof body.examType === 'string' && EXAM_CATALOG[body.examType]) {
+          const nextType = body.examType;
+          if (nextType !== examState.config.examType) {
+            if (examState.status === 'running' || examState.status === 'paused') {
+              return sendJson(res, 400, {
+                error: 'Sınav devam ederken ders değiştirilemez. Önce sınavı bitirin veya sıfırlayın.'
+              });
+            }
+            const meta = EXAM_CATALOG[nextType];
+            examState.config.examType = nextType;
+            examState.config.examTypeName = meta.name;
+            questions = questionBanks[nextType] || [];
+            if (typeof body.examTitle !== 'string' || !body.examTitle.trim()) {
+              examState.config.examTitle = meta.defaultTitle;
+            }
+            if (body.passScore === undefined) {
+              examState.config.passScore = meta.passScore;
+            }
+            if (body.durationMinutes === undefined) {
+              examState.config.durationMinutes = meta.durationMinutes;
+              if (examState.status === 'waiting') {
+                examState.remainingSeconds = meta.durationMinutes * 60;
+              }
+            }
+            const maxQ = Math.max(1, questions.length);
+            examState.config.questionCount = Math.min(maxQ, Math.max(1, examState.config.questionCount || 20));
+          }
+        }
         if (typeof body.examTitle === 'string' && body.examTitle.trim()) {
           examState.config.examTitle = body.examTitle.trim().slice(0, 120);
         }
@@ -967,7 +1110,7 @@ const server = http.createServer(async (req, res) => {
 
       if (method === 'POST' && pathname === '/api/admin/exam/start') {
         if (questions.length === 0) {
-          return sendJson(res, 400, { error: 'Soru bankası boş! Önce soru ekleyin.' });
+          return sendJson(res, 400, { error: 'Seçili dersin soru bankası boş! Önce soru ekleyin.' });
         }
 
         if (examState.status === 'finished') {
@@ -976,7 +1119,12 @@ const server = http.createServer(async (req, res) => {
         clearFinishedLocks();
 
         const count = Math.min(questions.length, Math.max(1, Number(examState.config.questionCount) || 20));
-        examState.activeQuestions = selectExamQuestions(questions, count, examState.config.shuffleQuestions);
+        examState.activeQuestions = selectExamQuestions(
+          questions,
+          count,
+          examState.config.shuffleQuestions,
+          examState.config.examType
+        );
         examState.status = 'running';
         examState.startedAt = Date.now();
         examState.remainingSeconds = examState.config.durationMinutes * 60;
@@ -1118,15 +1266,16 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, getAdminSnapshot());
       }
 
-      // Question Bank CRUD
+      // Question Bank CRUD (operates on the currently selected examType bank)
       if (method === 'POST' && pathname === '/api/admin/questions') {
         const body = await readJsonBody(req);
         if (!body.text || !Array.isArray(body.options) || body.options.length !== 4) {
           return sendJson(res, 400, { error: 'Soru metni ve 4 şık zorunludur.' });
         }
+        const defaultCat = getActiveExamMeta().categories[0] || 'Genel';
         const newQ = {
           id: 'q_' + Date.now() + '_' + crypto.randomBytes(2).toString('hex'),
-          category: String(body.category || 'Trafik ve Çevre').trim(),
+          category: String(body.category || defaultCat).trim(),
           text: String(body.text).trim(),
           svg: typeof body.svg === 'string' ? body.svg.trim() : '',
           imageUrl: typeof body.imageUrl === 'string' ? body.imageUrl.trim() : '',
@@ -1135,7 +1284,8 @@ const server = http.createServer(async (req, res) => {
           explanation: String(body.explanation || '').trim()
         };
         questions.push(newQ);
-        saveQuestions(questions);
+        questionBanks[examState.config.examType] = questions;
+        saveQuestionsForType(examState.config.examType, questions);
         broadcastAdmin('state');
         return sendJson(res, 201, { question: newQ, state: getAdminSnapshot() });
       }
@@ -1160,7 +1310,8 @@ const server = http.createServer(async (req, res) => {
             : questions[idx].correctIndex,
           explanation: body.explanation !== undefined ? String(body.explanation).trim() : (questions[idx].explanation || '')
         };
-        saveQuestions(questions);
+        questionBanks[examState.config.examType] = questions;
+        saveQuestionsForType(examState.config.examType, questions);
         broadcastAdmin('state');
         return sendJson(res, 200, { question: questions[idx], state: getAdminSnapshot() });
       }
@@ -1170,7 +1321,8 @@ const server = http.createServer(async (req, res) => {
         const prevLen = questions.length;
         questions = questions.filter((q) => q.id !== qId);
         if (questions.length === prevLen) return sendJson(res, 404, { error: 'Soru bulunamadı' });
-        saveQuestions(questions);
+        questionBanks[examState.config.examType] = questions;
+        saveQuestionsForType(examState.config.examType, questions);
         if (examState.config.questionCount > questions.length && questions.length > 0) {
           examState.config.questionCount = questions.length;
         }
@@ -1184,11 +1336,12 @@ const server = http.createServer(async (req, res) => {
         if (!list || list.length === 0) {
           return sendJson(res, 400, { error: 'Geçerli soru listesi (JSON array) gönderilmelidir.' });
         }
+        const defaultCat = getActiveExamMeta().categories[0] || 'Genel';
         const normalized = list
           .filter((q) => q && q.text && Array.isArray(q.options) && q.options.length === 4)
           .map((q, i) => ({
             id: q.id || `imp_${Date.now()}_${i}`,
-            category: String(q.category || 'Trafik ve Çevre').trim(),
+            category: String(q.category || defaultCat).trim(),
             text: String(q.text).trim(),
             svg: typeof q.svg === 'string' ? q.svg.trim() : '',
             imageUrl: typeof q.imageUrl === 'string' ? q.imageUrl.trim() : '',
@@ -1204,7 +1357,8 @@ const server = http.createServer(async (req, res) => {
         } else {
           questions = [...questions, ...normalized];
         }
-        saveQuestions(questions);
+        questionBanks[examState.config.examType] = questions;
+        saveQuestionsForType(examState.config.examType, questions);
         examState.config.questionCount = Math.min(questions.length, Math.max(1, examState.config.questionCount));
         broadcastAdmin('state');
         return sendJson(res, 200, { imported: normalized.length, state: getAdminSnapshot() });

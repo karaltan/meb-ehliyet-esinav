@@ -94,7 +94,7 @@
     <div class="meb-brand">
       <div class="meb-emblem">MEB</div>
       <div>
-        <h1 class="meb-brand-title">MEB MTSK (Ehliyet) e-Sınav — Yönetici Sunucusu</h1>
+        <h1 class="meb-brand-title">MEB e-Sınav Sistemi — Yönetici Sunucusu</h1>
         <div class="meb-brand-sub" id="hdrSalon">e-Sınav Salonu - 01 • Salon Başkanı / Öğretmen Paneli</div>
       </div>
     </div>
@@ -122,7 +122,7 @@
           <button type="submit" id="loginBtn" class="btn btn-primary" style="width: 100%;">Yönetici Paneline Gir</button>
         </form>
         <p style="font-size: 12.5px; color: var(--text-muted); margin: 14px 0 0 0;">
-          Bu dosya sunucu tarafında çalışır. Sınavı başlattığınız anda ağdaki tüm bağlı öğrenci bilgisayarlarına sorular otomatik olarak gönderilir.
+          Bu dosya sunucu tarafında çalışır. Sınav dersini seçip başlattığınız anda ağdaki tüm bağlı öğrenci bilgisayarlarına sorular otomatik olarak gönderilir.
         </p>
       </div>
     </div>
@@ -145,9 +145,17 @@
     </div>
 
     <section class="admin-toolbar no-print">
-      <div>
-        <div style="font-size: 13px; color: var(--text-muted); font-weight: 600;">CANLI SALON KONTROLÜ</div>
-        <div style="font-size: 16px; font-weight: 800;" id="toolbarTitle">T.C. MEB MTSK (Ehliyet) e-Sınavı</div>
+      <div style="display:flex;flex-direction:column;gap:6px;min-width:260px;">
+        <div style="font-size: 12px; color: var(--text-muted); font-weight: 700;">SINAV DERSİ SEÇİMİ VE CANLI SALON KONTROLÜ</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+          <select id="quickExamTypeSelect" class="form-select" style="width:auto;min-width:270px;font-weight:700;border-color:var(--meb-navy);" title="Sınav yapılacak dersi seçin">
+            <option value="ehliyet">Trafik Bilgisi (MEB Ehliyet)</option>
+            <option value="bilgisayar_donanimi">Bilgisayar Donanımı</option>
+            <option value="bilgisayar_yazilimi">Bilgisayar Yazılımı</option>
+            <option value="mesleki_gelisim">Mesleki Gelişim Atölyesi</option>
+          </select>
+          <span id="toolbarTitle" style="font-size: 14px; font-weight: 700; color: var(--text-muted);">T.C. MEB MTSK (Ehliyet) e-Sınavı</span>
+        </div>
       </div>
       <div class="toolbar-actions">
         <button id="btnStartExam" class="btn btn-success">▶ Sınavı Başlat (Soruları Gönder)</button>
@@ -167,11 +175,11 @@
         <div class="stat-value" id="statActive">0 / 0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Soru Bankası / Sınav</div>
+        <div class="stat-label" id="statQuestionsLabel">Soru Bankası / Sınav</div>
         <div class="stat-value" id="statQuestions">0 / 0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Başarı Oranı (≥70)</div>
+        <div class="stat-label" id="statPassLabel">Başarı Oranı (≥70)</div>
         <div class="stat-value" id="statPassRate">-</div>
       </div>
     </section>
@@ -310,6 +318,15 @@
       <form id="settingsForm">
         <div class="grid-2">
           <div class="form-group">
+            <label class="form-label" for="cfgExamType">Sınav Dersi</label>
+            <select id="cfgExamType" class="form-select">
+              <option value="ehliyet">Trafik Bilgisi (MEB Ehliyet)</option>
+              <option value="bilgisayar_donanimi">Bilgisayar Donanımı</option>
+              <option value="bilgisayar_yazilimi">Bilgisayar Yazılımı</option>
+              <option value="mesleki_gelisim">Mesleki Gelişim Atölyesi</option>
+            </select>
+          </div>
+          <div class="form-group">
             <label class="form-label" for="cfgTitle">Sınav Başlığı</label>
             <input id="cfgTitle" class="form-input" type="text" required />
           </div>
@@ -326,7 +343,7 @@
             <input id="cfgQCount" class="form-input" type="number" min="1" max="200" required />
           </div>
           <div class="form-group">
-            <label class="form-label" for="cfgPassScore">Geçme Puanı (MEB Standardı: 70)</label>
+            <label class="form-label" for="cfgPassScore">Geçme Puanı (Ehliyet: 70 • Meslek Dersleri: 50)</label>
             <input id="cfgPassScore" class="form-input" type="number" min="1" max="100" required />
           </div>
         </div>
@@ -513,13 +530,63 @@
       el.classList.toggle('urgent', state && state.status === 'running' && localRemaining <= 300);
     }
 
+    let lastRenderedExamType = '';
+
+    function syncExamSelectorsAndCategories() {
+      const catalog = state.examCatalog || [];
+      const activeType = (state.config && state.config.examType) || 'ehliyet';
+      const locked = state.status === 'running' || state.status === 'paused';
+
+      ['quickExamTypeSelect', 'cfgExamType'].forEach((id) => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        if (catalog.length > 0) {
+          sel.innerHTML = catalog
+            .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${c.questionCount} soru)</option>`)
+            .join('');
+        }
+        sel.value = activeType;
+        sel.disabled = locked;
+        sel.title = locked
+          ? 'Sınav devam ederken ders değiştirilemez. Önce sınavı bitirin veya sıfırlayın.'
+          : 'Sınav yapılacak dersi seçin';
+      });
+
+      const cats = (state.activeExam && Array.isArray(state.activeExam.categories) && state.activeExam.categories.length)
+        ? state.activeExam.categories
+        : [...new Set((state.questions || []).map((q) => q.category).filter(Boolean))];
+
+      const filterSel = document.getElementById('filterCategory');
+      if (filterSel) {
+        const prev = lastRenderedExamType === activeType ? filterSel.value : '';
+        filterSel.innerHTML = `<option value="">Tüm Konular / Kategoriler</option>` +
+          cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        filterSel.value = cats.includes(prev) ? prev : '';
+      }
+
+      const qCatSel = document.getElementById('qCategory');
+      if (qCatSel && cats.length > 0) {
+        const prevQ = lastRenderedExamType === activeType ? qCatSel.value : cats[0];
+        qCatSel.innerHTML = cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        qCatSel.value = cats.includes(prevQ) ? prevQ : cats[0];
+      }
+
+      if (lastRenderedExamType && lastRenderedExamType !== activeType) {
+        settingsInitialized = false;
+        qPage = 1;
+      }
+      lastRenderedExamType = activeType;
+    }
+
     function renderAll() {
       if (!state) return;
       showDashboard();
 
       // Header & Status
-      document.getElementById('hdrSalon').textContent = `${state.config.salonName} • Salon Başkanı / Öğretmen Paneli`;
+      const examName = (state.activeExam && state.activeExam.name) || state.config.examTypeName || 'MEB e-Sınav';
+      document.getElementById('hdrSalon').textContent = `${state.config.salonName} • ${examName} • Yönetici Paneli`;
       document.getElementById('toolbarTitle').textContent = state.config.examTitle;
+      syncExamSelectorsAndCategories();
 
       const statusMap = {
         waiting: ['BEKLEMEDE', 'badge-waiting'],
@@ -560,7 +627,9 @@
 
       document.getElementById('statConnected').textContent = `${connectedCount} / ${students.length}`;
       document.getElementById('statActive').textContent = `${inExamCount} / ${finishedList.length}`;
+      document.getElementById('statQuestionsLabel').textContent = `${(state.activeExam && state.activeExam.shortName) || 'Ders'} Havuzu / Sınav`;
       document.getElementById('statQuestions').textContent = `${state.questions.length} / ${state.activeQuestionCount || state.config.questionCount}`;
+      document.getElementById('statPassLabel').textContent = `Başarı Oranı (≥${state.config.passScore})`;
       document.getElementById('statPassRate').textContent = finishedList.length > 0
         ? `%${Math.round((passedCount / finishedList.length) * 100)} (${passedCount}/${finishedList.length})`
         : '-';
@@ -913,6 +982,30 @@
       if (state) renderQuestionsList(state.questions || []);
     });
 
+    async function switchExamType(examType) {
+      try {
+        const nextState = await api('/api/admin/config', {
+          method: 'POST',
+          body: JSON.stringify({ examType })
+        });
+        settingsInitialized = false;
+        state = nextState;
+        localRemaining = state.remainingSeconds;
+        renderAll();
+      } catch (err) {
+        alert(err.message);
+        if (state) renderAll();
+      }
+    }
+
+    document.getElementById('quickExamTypeSelect').addEventListener('change', (e) => {
+      switchExamType(e.target.value);
+    });
+
+    document.getElementById('cfgExamType').addEventListener('change', (e) => {
+      switchExamType(e.target.value);
+    });
+
     // Settings Save
     document.getElementById('settingsForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -920,6 +1013,7 @@
         await api('/api/admin/config', {
           method: 'POST',
           body: JSON.stringify({
+            examType: document.getElementById('cfgExamType').value,
             examTitle: document.getElementById('cfgTitle').value,
             salonName: document.getElementById('cfgSalon').value,
             durationMinutes: Number(document.getElementById('cfgDuration').value),
@@ -941,7 +1035,8 @@
     // Question Modal
     const qModal = document.getElementById('questionModal');
     document.getElementById('btnAddQuestion').addEventListener('click', () => {
-      document.getElementById('qModalTitle').textContent = 'Yeni Ehliyet Sorusu Ekle';
+      const courseName = (state && state.activeExam && state.activeExam.shortName) || 'Sınav';
+      document.getElementById('qModalTitle').textContent = `Yeni ${courseName} Sorusu Ekle`;
       document.getElementById('qEditId').value = '';
       document.getElementById('questionForm').reset();
       qModal.classList.remove('hidden');
@@ -1008,7 +1103,7 @@
       const blob = new Blob([JSON.stringify(state.questions, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'meb-ehliyet-soru-bankasi.json';
+      a.download = `meb-${(state.config && state.config.examType) || 'sinav'}-soru-bankasi.json`;
       a.click();
     });
 

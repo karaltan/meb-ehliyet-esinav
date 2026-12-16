@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "sw1",
+    "category": "İşletim Sistemleri",
+    "text": "Bilgisayar donanımı ile kullanıcı ve uygulama yazılımları arasında köprü görevi görerek tüm sistem kaynaklarını yöneten temel sistem yazılımı hangisidir?",
+    "options": [
+      "Medya Oynatıcı",
+      "Hesap Tablosu Programı",
+      "Görüntü Düzenleyici",
+      "İşletim Sistemi (OS)"
+    ],
+    "correctIndex": 3,
+    "explanation": "İşletim sistemi (Windows, Linux/Pardus, macOS vb.), CPU, bellek, disk ve giriş/çıkış kaynaklarını yönetir."
+  },
+  {
+    "id": "sw2",
+    "category": "İşletim Sistemleri",
+    "text": "İşletim sisteminin donanımla doğrudan iletişim kuran, bellek ve süreç (process) yönetimini yürüten en temel çekirdek katmanına ne ad verilir?",
+    "options": [
+      "Masaüstü Duvar Kâğıdı",
+      "Görev Çubuğu",
+      "Çekirdek (Kernel)",
+      "Kısayol Simgesi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kernel (çekirdek), işletim sisteminin donanım kaynaklarını kontrol eden en yetkili merkez bileşenidir."
+  },
+  {
+    "id": "sw3",
+    "category": "İşletim Sistemleri",
+    "text": "TÜBİTAK ULAKBİM tarafından geliştirilen, Debian tabanlı açık kaynaklı yerli Linux işletim sistemi hangisidir?",
+    "options": [
+      "Windows Server",
+      "Pardus",
+      "macOS",
+      "iOS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pardus, Türkiye'de kamu kurumları ve okullarda yaygın olarak kullanılan açık kaynaklı Linux dağıtımıdır."
+  },
+  {
+    "id": "sw4",
+    "category": "İşletim Sistemleri",
+    "text": "Bir donanım aygıtının (örneğin yazıcı veya ekran kartı) işletim sistemi tarafından tanınıp doğru çalıştırılmasını sağlayan ara yazılıma ne ad verilir?",
+    "options": [
+      "Derleyici (Compiler)",
+      "Veritabanı Tablosu",
+      "Aygıt Sürücüsü (Driver)",
+      "Arama Motoru"
+    ],
+    "correctIndex": 2,
+    "explanation": "Aygıt sürücüleri, işletim sisteminin belirli bir donanım modeliyle nasıl haberleşeceğini tanımlayan yazılımlardır."
+  },
+  {
+    "id": "sw5",
+    "category": "İşletim Sistemleri",
+    "text": "Windows işletim sisteminde büyük boyutlu (4 GB'tan büyük) tekil dosyaları, dosya izinlerini ve günlüklemeyi destekleyen varsayılan dosya sistemi hangisidir?",
+    "options": [
+      "NTFS",
+      "ISO 9660",
+      "FAT16",
+      "FAT32"
+    ],
+    "correctIndex": 0,
+    "explanation": "FAT32 tek dosya boyutunu 4 GB ile sınırlar; NTFS ise çok büyük dosyaları, güvenlik izinlerini ve şifrelemeyi destekler."
+  },
+  {
+    "id": "sw6",
+    "category": "İşletim Sistemleri",
+    "text": "Linux tabanlı işletim sistemlerinde (Pardus, Ubuntu vb.) en yaygın kullanılan yerel dosya sistemi hangisidir?",
+    "options": [
+      "ext4",
+      "FAT12",
+      "NTFS",
+      "HFS+"
+    ],
+    "correctIndex": 0,
+    "explanation": "ext4, Linux dağıtımlarında kararlılığı ve günlükleme (journaling) özelliğiyle en yaygın kullanılan dosya sistemidir."
+  },
+  {
+    "id": "sw7",
+    "category": "İşletim Sistemleri",
+    "text": "İşletim sisteminde 'Çoklu Görev (Multitasking)' özelliği neyi ifade eder?",
+    "options": [
+      "Bilgisayarın internet olmadan çalışmasını",
+      "Birden fazla uygulama veya sürecin aynı anda (CPU zaman paylaşımıyla) çalışabilmesini",
+      "Bilgisayara yalnızca tek program kurulabilmesini",
+      "Yalnızca tek bir kullanıcının dosya kaydedebilmesini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multitasking, işletim sisteminin işlemci zamanını süreçler arasında hızla paylaştırarak eşzamanlı çalışma sağlamasıdır."
+  },
+  {
+    "id": "sw8",
+    "category": "İşletim Sistemleri",
+    "text": "Windows'ta çalışan uygulamaları, CPU/RAM kullanımını izlemek ve yanıt vermeyen bir programı sonlandırmak için kullanılan araç hangisidir?",
+    "options": [
+      "Hesap Makinesi",
+      "Not Defteri",
+      "Görev Yöneticisi (Task Manager — Ctrl+Shift+Esc)",
+      "Paint"
+    ],
+    "correctIndex": 2,
+    "explanation": "Görev Yöneticisi süreçleri, sistem performansını ve başlangıç programlarını yönetmek için kullanılır."
+  },
+  {
+    "id": "sw9",
+    "category": "İşletim Sistemleri",
+    "text": "Linux/Pardus terminalinde bulunulan dizindeki dosya ve klasörleri listelemek için kullanılan temel komut hangisidir?",
+    "options": [
+      "ls",
+      "shutdown",
+      "rm",
+      "mkdir"
+    ],
+    "correctIndex": 0,
+    "explanation": "`ls` (list) komutu dizin içeriğini listeler; `mkdir` klasör oluşturur, `rm` dosya siler."
+  },
+  {
+    "id": "sw10",
+    "category": "İşletim Sistemleri",
+    "text": "Linux/Pardus terminalinde yönetici (root) yetkisiyle tek bir komut çalıştırmak için komutun başına hangisi yazılır?",
+    "options": [
+      "pwd",
+      "cat",
+      "echo",
+      "sudo"
+    ],
+    "correctIndex": 3,
+    "explanation": "`sudo` (Superuser Do), yetkili kullanıcının sistem düzeyinde yönetimsel komutları güvenli şekilde çalıştırmasını sağlar."
+  },
+  {
+    "id": "sw11",
+    "category": "İşletim Sistemleri",
+    "text": "Windows komut isteminde (CMD) bilgisayarın IP adresi, alt ağ maskesi ve varsayılan ağ geçidini görüntüleyen komut hangisidir?",
+    "options": [
+      "cls",
+      "dir",
+      "ipconfig",
+      "copy"
+    ],
+    "correctIndex": 2,
+    "explanation": "`ipconfig` (Linux'ta `ip addr` / `ifconfig`) ağ bağdaştırıcılarının IP yapılandırmasını listeler."
+  },
+  {
+    "id": "sw12",
+    "category": "İşletim Sistemleri",
+    "text": "Tek bir fiziksel bilgisayar üzerinde aynı anda birden fazla yalıtılmış işletim sistemi çalıştırmaya olanak tanıyan teknolojiye ne ad verilir?",
+    "options": [
+      "Ekran Görüntüsü Alma",
+      "Sanallaştırma (Virtualization — Hypervisor / VirtualBox / VMware)",
+      "Disk Birleştirme",
+      "Sıkıştırma (ZIP)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sanallaştırma yazılımları (Hypervisor) fiziksel donanımı paylaştırarak sanal makineler (VM) oluşturur."
+  },
+  {
+    "id": "sw13",
+    "category": "İşletim Sistemleri",
+    "text": "Kaynak kodları herkese açık olan, incelenebilen, değiştirilebilen ve özgürce dağıtılabilen yazılım türüne ne ad verilir?",
+    "options": [
+      "Açık Kaynak Kodlu Yazılım (Open Source)",
+      "Reklam Yazılımı (Adware)",
+      "Deneme Sürümü (Trial)",
+      "Kapalı Kaynak (Tescilli) Yazılım"
+    ],
+    "correctIndex": 0,
+    "explanation": "Açık kaynak yazılımlarda (Linux, LibreOffice, Python vb.) kaynak kod şeffaftır ve toplulukça geliştirilebilir."
+  },
+  {
+    "id": "sw14",
+    "category": "İşletim Sistemleri",
+    "text": "Kullanıcının belirli bir süre (örneğin 30 gün) ücretsiz deneyip kullanmaya devam etmek için lisans satın alması gereken yazılım dağıtım modeli hangisidir?",
+    "options": [
+      "Kamu Malı (Public Domain)",
+      "GPL Özgür Yazılım",
+      "Freeware",
+      "Shareware (Paylaşımlı / Deneme Yazılımı)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Shareware yazılımlar deneme süresinden sonra tam kullanım için lisans ücreti gerektirir."
+  },
+  {
+    "id": "sw15",
+    "category": "İşletim Sistemleri",
+    "text": "İşletim sisteminde bir programın bellekte çalıştırılmakta olan aktif örneğine (kopyasına) ne ad verilir?",
+    "options": [
+      "Uzantı (Extension)",
+      "Süreç (Process)",
+      "Kısayol (Shortcut)",
+      "Klasör (Directory)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Diskteki program kodu çalıştırılıp belleğe yüklendiğinde işletim sistemi tarafından bir süreç (process) olarak yönetilir."
+  },
+  {
+    "id": "sw16",
+    "category": "İşletim Sistemleri",
+    "text": "İki veya daha fazla sürecin birbirlerinin elinde tuttuğu kaynakları süresiz olarak beklemesi sonucu sistemin kilitlenmesine ne ad verilir?",
+    "options": [
+      "Derleme (Compilation)",
+      "Önbellekleme (Caching)",
+      "Kilitlenme (Deadlock)",
+      "Yedekleme (Backup)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Deadlock durumunda süreçler karşılıklı kaynak beklediği için hiçbiri ilerleyemez."
+  },
+  {
+    "id": "sw17",
+    "category": "İşletim Sistemleri",
+    "text": "Windows işletim sisteminde bir dosyanın hangi programla açılacağını belirleyen, dosya adının sonundaki nokta sonrası kısma (ör. `.docx`, `.pdf`) ne ad verilir?",
+    "options": [
+      "Sürücü Harfi",
+      "Dosya Uzantısı",
+      "Dosya Yolu",
+      "Kök Dizin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dosya uzantıları dosyanın biçimini ve varsayılan olarak hangi yazılımla ilişkilendirileceğini gösterir."
+  },
+  {
+    "id": "sw18",
+    "category": "İşletim Sistemleri",
+    "text": "Windows'ta sistem ayarlarının, donanım yapılandırmalarının ve yazılım tercihlerinin hiyerarşik olarak tutulduğu merkezi veritabanı hangisidir?",
+    "options": [
+      "Pano (Clipboard)",
+      "Kayıt Defteri (Registry — regedit)",
+      "İndirilenler Klasörü",
+      "Geri Dönüşüm Kutusu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Windows Kayıt Defteri, işletim sistemi ve kurulu uygulamaların yapılandırma anahtarlarını saklar."
+  },
+  {
+    "id": "sw19",
+    "category": "İşletim Sistemleri",
+    "text": "İşletim sisteminin yalnızca temel sürücüler ve kritik servislerle başlatılarak arıza ve virüs tespitinin kolaylaştırıldığı açılış modu hangisidir?",
+    "options": [
+      "Uyku Modu (Sleep)",
+      "Güvenli Mod (Safe Mode)",
+      "Uçak Modu",
+      "Karanlık Mod"
+    ],
+    "correctIndex": 1,
+    "explanation": "Güvenli Mod, hatalı sürücü veya zararlı yazılımları temizlemek için sistemi en temel bileşenlerle açar."
+  },
+  {
+    "id": "sw20",
+    "category": "İşletim Sistemleri",
+    "text": "Bilgisayarda 'Hazırda Beklet (Hibernate)' modunun 'Uyku (Sleep)' modundan temel farkı nedir?",
+    "options": [
+      "Bellekteki (RAM) tüm açık oturumu sabit diske/SSD'ye kaydedip gücü tamamen kesmesidir.",
+      "Yalnızca monitörü kapatıp işlemciyi tam yükte çalıştırmasıdır.",
+      "Tüm açık belgeleri kaydetmeden silmesidir.",
+      "Sadece internete bağlıyken çalışmasıdır."
+    ],
+    "correctIndex": 0,
+    "explanation": "Hibernate RAM içeriğini diske (`hiberfil.sys`) yazar ve elektrik kesilse bile kaldığınız yerden açılır."
+  },
+  {
+    "id": "sw21",
+    "category": "İşletim Sistemleri",
+    "text": "Linux/Pardus sistemlerinde yazılım paketlerini depolardan kurmak, güncellemek ve kaldırmak için kullanılan paket yöneticisi komutu hangisidir?",
+    "options": [
+      "format",
+      "regedit",
+      "apt (ör. sudo apt update && sudo apt install)",
+      "mspaint"
+    ],
+    "correctIndex": 2,
+    "explanation": "Debian ve Pardus tabanlı Linux sistemlerinde paket yönetimi için `apt` (veya `dpkg`) kullanılır."
+  },
+  {
+    "id": "sw22",
+    "category": "İşletim Sistemleri",
+    "text": "Dosya ve klasörleri sıkıştırarak daha az yer kaplamasını ve tek paket hâlinde taşınmasını sağlayan arşiv formatlarına örnek hangisidir?",
+    "options": [
+      "ZIP, RAR, 7z, TAR.GZ",
+      "JPG, PNG, BMP",
+      "MP3, WAV, FLAC",
+      "EXE, DLL, SYS"
+    ],
+    "correctIndex": 0,
+    "explanation": "ZIP, 7z ve TAR.GZ sıkıştırma/arşivleme formatlarıdır; veri boyutunu küçültüp paylaşımı kolaylaştırır."
+  },
+  {
+    "id": "sw23",
+    "category": "İşletim Sistemleri",
+    "text": "Windows'ta sistem dosyalarını bozulmaya karşı tarayıp onaran yerleşik komut satırı aracı hangisidir?",
+    "options": [
+      "calc",
+      "sfc /scannow",
+      "ping 127.0.0.1",
+      "notepad"
+    ],
+    "correctIndex": 1,
+    "explanation": "`sfc /scannow` (System File Checker) eksik veya bozuk Windows sistem dosyalarını denetleyip onarır."
+  },
+  {
+    "id": "sw24",
+    "category": "İşletim Sistemleri",
+    "text": "Komut satırı arayüzü (CLI) ile Grafiksel Kullanıcı Arayüzü (GUI) arasındaki temel fark nedir?",
+    "options": [
+      "GUI yalnızca sunucularda çalışır.",
+      "CLI internetsiz çalışmaz.",
+      "GUI'de dosya kopyalanamaz.",
+      "CLI metin tabanlı komutlarla çalışırken, GUI pencere, simge, menü ve fare etkileşimiyle çalışır."
+    ],
+    "correctIndex": 3,
+    "explanation": "GUI görsel kullanım kolaylığı sunarken CLI özellikle otomasyon ve sistem yönetiminde hız sağlar."
+  },
+  {
+    "id": "sw25",
+    "category": "İşletim Sistemleri",
+    "text": "Bir yazılımın yeni hatalarının giderilmesi ve güvenlik açıklarının kapatılması için yayımlanan güncelleme paketlerine ne ad verilir?",
+    "options": [
+      "Piksel",
+      "Çerez (Cookie)",
+      "Sürücü Harfi",
+      "Yama (Patch / Güvenlik Güncellemesi)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yazılım yamaları (patch), keşfedilen güvenlik açıklarını ve program hatalarını kapatmak için uygulanır."
+  },
+  {
+    "id": "sw26",
+    "category": "Algoritma ve Programlama",
+    "text": "Bir problemin çözümü için izlenmesi gereken sonlu, açık ve sıralı işlem adımlarının bütününe ne ad verilir?",
+    "options": [
+      "Önbellek",
+      "Algoritma",
+      "Donanım",
+      "Veritabanı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Algoritma, başlangıcı ve sonu belli, net ve sıralı problem çözme adımlarıdır."
+  },
+  {
+    "id": "sw27",
+    "category": "Algoritma ve Programlama",
+    "text": "Bir algoritmanın adımlarını standart geometrik şekiller ve yön okları kullanarak görsel olarak ifade eden diyagrama ne ad verilir?",
+    "options": [
+      "Akış Şeması (Flowchart)",
+      "Anakart Şeması",
+      "Gantt Şeması",
+      "Ağ Topolojisi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Akış şeması, algoritmanın mantığını görselleştirerek anlaşılmasını ve hataların bulunmasını kolaylaştırır."
+  },
+  {
+    "id": "sw28",
+    "category": "Algoritma ve Programlama",
+    "text": "Akış şemalarında (Flowchart) koşul / karar verme (Evet-Hayır / Doğru-Yanlış) aşaması hangi geometrik şekille gösterilir?",
+    "options": [
+      "Elips (Oval)",
+      "Eşkenar Dörtgen (Baklava Dilimi)",
+      "Dikdörtgen",
+      "Paralelkenar"
+    ],
+    "correctIndex": 1,
+    "explanation": "Akış şemasında Elips Başla/Bitir, Dikdörtgen işlem, Paralelkenar giriş/çıkış, Eşkenar Dörtgen ise karar/koşul gösterir."
+  },
+  {
+    "id": "sw29",
+    "category": "Algoritma ve Programlama",
+    "text": "Akış şemalarında 'Başla' ve 'Bitir' adımları hangi şekille gösterilir?",
+    "options": [
+      "Eşkenar Dörtgen",
+      "Altıgen",
+      "Elips (Yuvarlatılmış Oval)",
+      "Üçgen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Elips (oval) şekli akış şemasının başlangıç ve bitiş noktalarını belirtir."
+  },
+  {
+    "id": "sw30",
+    "category": "Algoritma ve Programlama",
+    "text": "Program çalışırken bellekte değer tutan ve içeriği program akışı boyunca değiştirilebilen isimlendirilmiş bellek alanına ne ad verilir?",
+    "options": [
+      "Değişken (Variable)",
+      "Sözdizimi Hatası",
+      "Yorum Satırı (Comment)",
+      "Anahtar Kelime"
+    ],
+    "correctIndex": 0,
+    "explanation": "Değişkenler programda işlenecek verileri (sayı, metin, mantıksal değer vb.) bellekte tutar."
+  },
+  {
+    "id": "sw31",
+    "category": "Algoritma ve Programlama",
+    "text": "Yalnızca 'Doğru (true)' veya 'Yanlış (false)' değerlerinden birini alabilen temel veri tipi hangisidir?",
+    "options": [
+      "Float (Ondalıklı Sayı)",
+      "Boolean (Mantıksal)",
+      "String (Metin)",
+      "Integer (Tam Sayı)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Boolean veri tipi koşullu ifadelerde ve mantıksal kontrollerde kullanılır."
+  },
+  {
+    "id": "sw32",
+    "category": "Algoritma ve Programlama",
+    "text": "Bir koşul sağlandığı sürece veya belirli bir sayıda aynı kod bloğunu tekrar tekrar çalıştıran programlama yapısına ne ad verilir?",
+    "options": [
+      "Döngü (for / while / do-while)",
+      "Yorum Satırı",
+      "Değişken Tanımlama",
+      "Sabit (Constant)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Döngüler tekrar eden işlemleri tek tek yazmadan verimli şekilde gerçekleştirmeyi sağlar."
+  },
+  {
+    "id": "sw33",
+    "category": "Algoritma ve Programlama",
+    "text": "Döngünün koşulu henüz ilk adımda yanlış olsa bile döngü gövdesinin en az 1 kez çalıştırıldığı döngü yapısı hangisidir?",
+    "options": [
+      "while döngüsü",
+      "if-else yapısı",
+      "for döngüsü",
+      "do-while döngüsü"
+    ],
+    "correctIndex": 3,
+    "explanation": "do-while döngüsünde koşul kontrolü bloğun sonunda yapıldığı için gövde en az bir kez yürütülür."
+  },
+  {
+    "id": "sw34",
+    "category": "Algoritma ve Programlama",
+    "text": "Bir döngüyü koşulun bitmesini beklemeden anında sonlandırıp döngü dışına çıkmak için kullanılan anahtar kelime hangisidir?",
+    "options": [
+      "continue",
+      "break",
+      "switch",
+      "import"
+    ],
+    "correctIndex": 1,
+    "explanation": "`break` döngüyü tamamen sonlandırır; `continue` ise yalnızca o adımı atlayıp sonraki tura geçer."
+  },
+  {
+    "id": "sw35",
+    "category": "Algoritma ve Programlama",
+    "text": "Yüksek seviyeli bir programlama dilinde yazılan kaynak kodun tamamını makine diline çevirip çalıştırılabilir dosya üreten yazılıma ne ad verilir?",
+    "options": [
+      "Derleyici (Compiler)",
+      "Tarayıcı",
+      "Veritabanı Sunucusu",
+      "Metin Düzenleyici"
+    ],
+    "correctIndex": 0,
+    "explanation": "Derleyici (C, C++, Go vb.) tüm kodu önceden makine diline çevirir; yorumlayıcı (Interpreter) ise satır satır yürütür."
+  },
+  {
+    "id": "sw36",
+    "category": "Algoritma ve Programlama",
+    "text": "Kaynak kodu önceden tek bir makine kodu dosyasına dönüştürmeden satır satır okuyup anında çalıştıran sistem hangisidir?",
+    "options": [
+      "Yorumlayıcı (Interpreter)",
+      "Disk Yöneticisi",
+      "Sürücü (Driver)",
+      "Bağlayıcı (Linker)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Python ve JavaScript gibi diller yorumlayıcı / JIT motorları aracılığıyla çalıştırılır."
+  },
+  {
+    "id": "sw37",
+    "category": "Algoritma ve Programlama",
+    "text": "Program kodundaki mantıksal veya çalışma zamanı hatalarını adım adım izleyerek (breakpoint koyarak) bulma ve düzeltme sürecine ne ad verilir?",
+    "options": [
+      "Yayınlama (Deployment)",
+      "Biçimlendirme (Formatting)",
+      "Hata Ayıklama (Debugging)",
+      "Şifreleme (Encryption)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Debugging, kesme noktaları ve değişken inceleme araçlarıyla yazılımdaki bug'ları tespit edip giderme işlemidir."
+  },
+  {
+    "id": "sw38",
+    "category": "Algoritma ve Programlama",
+    "text": "Belirli bir görevi yerine getirmek üzere gruplanmış, gerektiğinde farklı yerlerden tekrar çağrılabilen alt program bloğuna ne ad verilir?",
+    "options": [
+      "Fonksiyon / Metot (Function / Method)",
+      "Operatör",
+      "Yorum Satırı",
+      "Dizi İndeksi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fonksiyonlar kod tekrarını önler, okunabilirliği ve bakımı kolaylaştırır."
+  },
+  {
+    "id": "sw39",
+    "category": "Algoritma ve Programlama",
+    "text": "Kendi kendini çağırarak bir problemi daha küçük alt problemlere bölen fonksiyon türüne ne ad verilir?",
+    "options": [
+      "Özyinelemeli Fonksiyon (Recursive Function)",
+      "Sabit İfade",
+      "Statik Dizi",
+      "Anonim Değişken"
+    ],
+    "correctIndex": 0,
+    "explanation": "Özyinelemeli (recursive) fonksiyonlar mutlaka bir durma koşuluna (base case) sahip olmalıdır."
+  },
+  {
+    "id": "sw40",
+    "category": "Algoritma ve Programlama",
+    "text": "Aynı türden (veya sıralı) birden fazla veriyi indeks numarasıyla (genellikle 0'dan başlayarak) tek bir isim altında tutan veri yapısı hangisidir?",
+    "options": [
+      "Operatör",
+      "Dizi / Liste (Array / List)",
+      "Char",
+      "Boolean"
+    ],
+    "correctIndex": 1,
+    "explanation": "Diziler ve listeler elemanlara indeks (0, 1, 2...) üzerinden hızlı erişim sağlar."
+  },
+  {
+    "id": "sw41",
+    "category": "Algoritma ve Programlama",
+    "text": "'Son Giren İlk Çıkar (LIFO — Last In, First Out)' prensibiyle çalışan temel veri yapısı hangisidir?",
+    "options": [
+      "Bağlı Liste",
+      "Yığın (Stack)",
+      "Kuyruk (Queue)",
+      "Hash Tablosu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Stack (yığın) üst üste dizilmiş tabaklar gibidir; en son eklenen eleman ilk çıkar (ör. tarayıcı Geri geçmişi, çağrı yığını)."
+  },
+  {
+    "id": "sw42",
+    "category": "Algoritma ve Programlama",
+    "text": "'İlk Giren İlk Çıkar (FIFO — First In, First Out)' prensibiyle çalışan veri yapısı hangisidir?",
+    "options": [
+      "Graf",
+      "Kuyruk (Queue)",
+      "Yığın (Stack)",
+      "İkili Ağaç"
+    ],
+    "correctIndex": 1,
+    "explanation": "Queue (kuyruk) yazıcı sırası veya banka gişe sırası gibi ilk gelenin ilk işlendiği yapılarda kullanılır."
+  },
+  {
+    "id": "sw43",
+    "category": "Algoritma ve Programlama",
+    "text": "Nesne Yönelimli Programlamada (OOP) bir sınıfın özelliklerini ve metotlarını başka bir alt sınıfa aktarmasına ne ad verilir?",
+    "options": [
+      "Sıkıştırma",
+      "Döngü",
+      "Derleme",
+      "Kalıtım / Miras Alma (Inheritance)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kalıtım (Inheritance), ortak özelliklerin üst sınıfta tanımlanıp alt sınıflarca yeniden kullanılmasını sağlar."
+  },
+  {
+    "id": "sw44",
+    "category": "Algoritma ve Programlama",
+    "text": "Nesne Yönelimli Programlamada (OOP) sınıf içindeki verilerin dışarıdan doğrudan erişime kapatılıp kontrollü metotlarla yönetilmesi ilkesine ne ad verilir?",
+    "options": [
+      "Özyineleme",
+      "Kapsülleme (Encapsulation)",
+      "İndeksleme",
+      "Sıralama"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kapsülleme (private/public erişim belirleyicileri), veri bütünlüğünü ve güvenliğini korur."
+  },
+  {
+    "id": "sw45",
+    "category": "Algoritma ve Programlama",
+    "text": "Mantıksal VE (`&&` / `AND`) operatörünün sonucunun 'Doğru (true)' olması için hangi şart gereklidir?",
+    "options": [
+      "Koşullardan yalnızca birinin Doğru olması",
+      "Her iki koşulun da Yanlış olması",
+      "Her iki koşulun da aynı anda Doğru (true) olması",
+      "Koşullardan ilkinin Yanlış olması"
+    ],
+    "correctIndex": 2,
+    "explanation": "VE (AND) operatörü yalnızca tüm girdiler doğru olduğunda doğru sonuç üretir."
+  },
+  {
+    "id": "sw46",
+    "category": "Algoritma ve Programlama",
+    "text": "Mantıksal VEYA (`||` / `OR`) operatörünün sonucunun 'Yanlış (false)' olması için hangi şart gereklidir?",
+    "options": [
+      "Koşullardan birinin Doğru olması",
+      "Her iki koşulun da Yanlış (false) olması",
+      "İlk koşulun Doğru, ikincisinin Yanlış olması",
+      "Her iki koşulun da Doğru olması"
+    ],
+    "correctIndex": 1,
+    "explanation": "VEYA (OR) operatörü koşullardan en az biri doğruysa doğru, yalnızca hepsi yanlışsa yanlış döner."
+  },
+  {
+    "id": "sw47",
+    "category": "Algoritma ve Programlama",
+    "text": "Bir sayının başka bir sayıya bölümünden kalanı (örneğin sayının tek mi çift mi olduğunu) bulan aritmetik operatör hangisidir?",
+    "options": [
+      "Toplama (`+`)",
+      "Modül Operatörü (`%`)",
+      "Üs Alma (`**`)",
+      "Atama (`=`)"
+    ],
+    "correctIndex": 1,
+    "explanation": "`sayi % 2 == 0` kontrolü modül operatörü ile sayının çift olup olmadığını belirler."
+  },
+  {
+    "id": "sw48",
+    "category": "Algoritma ve Programlama",
+    "text": "Yazılım geliştirme projelerinde kod değişikliklerini takip etmek, eski sürümlere dönebilmek ve ekip çalışmasını yönetmek için en yaygın kullanılan sürüm kontrol sistemi hangisidir?",
+    "options": [
+      "Paint",
+      "Git",
+      "BIOS",
+      "Excel"
+    ],
+    "correctIndex": 1,
+    "explanation": "Git dağıtık sürüm kontrol sistemidir; GitHub ve GitLab gibi platformlarla ekip içi kod yönetimini sağlar."
+  },
+  {
+    "id": "sw49",
+    "category": "Algoritma ve Programlama",
+    "text": "Program yazarken kod düzenleme, otomatik tamamlama, derleme ve hata ayıklama araçlarını tek çatı altında sunan geliştirme ortamına ne ad verilir?",
+    "options": [
+      "IDE (Tümleşik Geliştirme Ortamı — ör. VS Code, Visual Studio, PyCharm)",
+      "DNS Sunucusu",
+      "BIOS Kurulumu",
+      "Sürücü Paketi"
+    ],
+    "correctIndex": 0,
+    "explanation": "IDE (Integrated Development Environment) geliştiricinin üretkenliğini artıran bütünleşik araç setidir."
+  },
+  {
+    "id": "sw50",
+    "category": "Algoritma ve Programlama",
+    "text": "Sıralı bir dizide ortadaki elemana bakarak arama alanını her adımda yarıya indiren çok hızlı arama algoritması hangisidir?",
+    "options": [
+      "Kabarcık Sıralama",
+      "İkili Arama (Binary Search)",
+      "Doğrusal Arama (Linear Search)",
+      "Rastgele Arama"
+    ],
+    "correctIndex": 1,
+    "explanation": "İkili arama (Binary Search) sıralı dizilerde O(log n) karmaşıklığıyla çok hızlı sonuç verir."
+  },
+  {
+    "id": "sw51",
+    "category": "Veritabanı ve Web",
+    "text": "İlişkisel veritabanlarında (RDBMS) verilerin satır (kayıt) ve sütun (alan) şeklinde düzenli olarak saklandığı yapıya ne ad verilir?",
+    "options": [
+      "Stil Sayfası",
+      "Döngü",
+      "Tablo (Table)",
+      "Yönlendirici"
+    ],
+    "correctIndex": 2,
+    "explanation": "İlişkisel veritabanları verileri birbiriyle ilişkili tablolar hâlinde saklar."
+  },
+  {
+    "id": "sw52",
+    "category": "Veritabanı ve Web",
+    "text": "Bir veritabanı tablosundaki her bir satırı (kaydı) benzersiz olarak tanımlayan ve boş (NULL) değer alamayan anahtar alan hangisidir?",
+    "options": [
+      "Birincil Anahtar (Primary Key)",
+      "Yorum Alanı",
+      "Varsayılan Değer",
+      "Geçici Sütun"
+    ],
+    "correctIndex": 0,
+    "explanation": "Primary Key her kaydı tekil olarak ayırt eder (ör. Öğrenci No, T.C. Kimlik No, ID)."
+  },
+  {
+    "id": "sw53",
+    "category": "Veritabanı ve Web",
+    "text": "İki veritabanı tablosu arasında ilişki kurmak için bir tabloda başka bir tablonun birincil anahtarını referans gösteren alana ne ad verilir?",
+    "options": [
+      "Kayıt Anahtarı",
+      "Yabancı Anahtar (Foreign Key)",
+      "Şifreleme Anahtarı",
+      "Sıralama Anahtarı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Foreign Key, tablolar arasında referans bütünlüğünü (ör. Öğrenci ↔ Ders Kaydı) sağlar."
+  },
+  {
+    "id": "sw54",
+    "category": "Veritabanı ve Web",
+    "text": "SQL dilinde bir tablodan veri sorgulamak ve listelemek için kullanılan temel komut hangisidir?",
+    "options": [
+      "SELECT",
+      "INSERT",
+      "DELETE",
+      "DROP"
+    ],
+    "correctIndex": 0,
+    "explanation": "`SELECT` komutu veritabanındaki tablolardan belirli sütun ve koşullara göre veri çeker."
+  },
+  {
+    "id": "sw55",
+    "category": "Veritabanı ve Web",
+    "text": "SQL sorgusunda yalnızca belirli bir koşulu sağlayan kayıtları filtrelemek için hangi ifade kullanılır?",
+    "options": [
+      "CREATE",
+      "ORDER BY",
+      "ALTER",
+      "WHERE"
+    ],
+    "correctIndex": 3,
+    "explanation": "`WHERE` koşul belirterek istenen satırları filtreler; `ORDER BY` ise sonuçları sıralar."
+  },
+  {
+    "id": "sw56",
+    "category": "Veritabanı ve Web",
+    "text": "SQL dilinde bir tabloya yeni bir kayıt (satır) eklemek için kullanılan komut hangisidir?",
+    "options": [
+      "UPDATE",
+      "SELECT",
+      "INSERT INTO",
+      "TRUNCATE"
+    ],
+    "correctIndex": 2,
+    "explanation": "`INSERT INTO` yeni kayıt ekler, `UPDATE` mevcut kaydı günceller, `DELETE` kayıt siler."
+  },
+  {
+    "id": "sw57",
+    "category": "Veritabanı ve Web",
+    "text": "SQL dilinde mevcut kayıtların değerlerini değiştirmek için kullanılan komut hangisidir?",
+    "options": [
+      "SELECT",
+      "CREATE DATABASE",
+      "DROP TABLE",
+      "UPDATE"
+    ],
+    "correctIndex": 3,
+    "explanation": "`UPDATE tablo SET sütun = değer WHERE koşul` yapısıyla mevcut kayıtlar güncellenir."
+  },
+  {
+    "id": "sw58",
+    "category": "Veritabanı ve Web",
+    "text": "SQL dilinde iki veya daha fazla tablodaki ilişkili verileri ortak sütunları üzerinden birleştirerek sorgulamak için hangi yapı kullanılır?",
+    "options": [
+      "JOIN (INNER JOIN / LEFT JOIN vb.)",
+      "STYLE",
+      "PING",
+      "BREAK"
+    ],
+    "correctIndex": 0,
+    "explanation": "JOIN ifadeleri ilişkisel tablolardaki verileri tek bir sorgu sonucunda birleştirir."
+  },
+  {
+    "id": "sw59",
+    "category": "Veritabanı ve Web",
+    "text": "Veritabanında veri tekrarını önlemek ve tutarlılığı artırmak için tabloların belirli kurallara göre düzenlenmesi işlemine ne ad verilir?",
+    "options": [
+      "Normalizasyon (1NF, 2NF, 3NF)",
+      "Derleme",
+      "Hız Aşırtma",
+      "Sanallaştırma"
+    ],
+    "correctIndex": 0,
+    "explanation": "Normalizasyon, gereksiz veri tekrarını azaltarak ekleme, silme ve güncelleme anomalilerini engeller."
+  },
+  {
+    "id": "sw60",
+    "category": "Veritabanı ve Web",
+    "text": "Aşağıdakilerden hangisi açık kaynaklı ve yaygın olarak kullanılan ilişkisel veritabanı yönetim sistemlerinden (RDBMS) biridir?",
+    "options": [
+      "WinRAR",
+      "PostgreSQL / MySQL",
+      "Photoshop",
+      "VLC Media Player"
+    ],
+    "correctIndex": 1,
+    "explanation": "PostgreSQL, MySQL, MariaDB ve SQLite yaygın ilişkisel veritabanı yönetim sistemleridir."
+  },
+  {
+    "id": "sw61",
+    "category": "Veritabanı ve Web",
+    "text": "Web sayfalarının iskeletini ve içerik yapısını (başlıklar, paragraflar, bağlantılar, formlar) oluşturan işaretleme dili hangisidir?",
+    "options": [
+      "Assembly",
+      "HTML (HyperText Markup Language)",
+      "SQL",
+      "Bash"
+    ],
+    "correctIndex": 1,
+    "explanation": "HTML, web tarayıcılarının görüntülediği belgelerin yapısal temelini oluşturur."
+  },
+  {
+    "id": "sw62",
+    "category": "Veritabanı ve Web",
+    "text": "HTML ile oluşturulan web sayfalarının renk, yazı tipi, yerleşim ve görsel tasarımını düzenlemek için kullanılan stil dili hangisidir?",
+    "options": [
+      "SQL",
+      "FTP",
+      "CSS (Cascading Style Sheets)",
+      "C++"
+    ],
+    "correctIndex": 2,
+    "explanation": "CSS, HTML öğelerinin görünümünü ve farklı ekran boyutlarına (responsive) uyumunu yönetir."
+  },
+  {
+    "id": "sw63",
+    "category": "Veritabanı ve Web",
+    "text": "Web sayfalarına etkileşim, dinamik içerik güncelleme ve tarayıcı içi programlama yeteneği kazandıran dil hangisidir?",
+    "options": [
+      "HTML",
+      "YAML",
+      "JavaScript",
+      "Markdown"
+    ],
+    "correctIndex": 2,
+    "explanation": "JavaScript, web tarayıcılarında (ve Node.js ile sunucuda) çalışan dinamik programlama dilidir."
+  },
+  {
+    "id": "sw64",
+    "category": "Veritabanı ve Web",
+    "text": "HTML belgesinde başka bir sayfaya veya adrese tıklanabilir köprü (link) oluşturmak için hangi etiket kullanılır?",
+    "options": [
+      "<br>",
+      "<img>",
+      "<a> (href özniteliği ile)",
+      "<table>"
+    ],
+    "correctIndex": 2,
+    "explanation": "`<a href='...'>Bağlantı</a>` etiketi web sayfaları arasında köprü kurar."
+  },
+  {
+    "id": "sw65",
+    "category": "Veritabanı ve Web",
+    "text": "HTML'de bir web sayfasına görsel (resim) eklemek için kullanılan etiket ve kaynak yolu özniteliği hangisidir?",
+    "options": [
+      "<link video='...'>",
+      "<p link='...'>",
+      "<img src='...' alt='...'>",
+      "<div href='...'>"
+    ],
+    "correctIndex": 2,
+    "explanation": "`<img>` etiketi `src` ile görsel adresini, `alt` ile erişilebilirlik açıklamasını tanımlar."
+  },
+  {
+    "id": "sw66",
+    "category": "Veritabanı ve Web",
+    "text": "Web uygulamalarında istemci ile sunucu arasında veri alışverişi için günümüzde en yaygın kullanılan hafif veri biçimi hangisidir?",
+    "options": [
+      "JSON (JavaScript Object Notation)",
+      "BMP",
+      "WAV",
+      "DOCX"
+    ],
+    "correctIndex": 0,
+    "explanation": "JSON, insan tarafından kolay okunan anahtar-değer yapısıyla REST API'lerde standart veri biçimidir."
+  },
+  {
+    "id": "sw67",
+    "category": "Veritabanı ve Web",
+    "text": "Bir web tarayıcısı sunucudan var olmayan bir sayfayı istediğinde sunucunun döndürdüğü standart HTTP durum kodu hangisidir?",
+    "options": [
+      "301 Moved Permanently",
+      "201 Created",
+      "200 OK",
+      "404 Not Found"
+    ],
+    "correctIndex": 3,
+    "explanation": "HTTP 200 başarılı isteği, 404 kaynağın bulunamadığını, 500 ise sunucu içi hatayı belirtir."
+  },
+  {
+    "id": "sw68",
+    "category": "Veritabanı ve Web",
+    "text": "HTTP istek metotları arasında sunucudan veri okumak için kullanılan standart metot hangisidir?",
+    "options": [
+      "GET",
+      "DELETE",
+      "DROP",
+      "PATCH"
+    ],
+    "correctIndex": 0,
+    "explanation": "GET veri okumak, POST yeni kayıt/işlem göndermek, PUT/PATCH güncellemek, DELETE silmek için kullanılır."
+  },
+  {
+    "id": "sw69",
+    "category": "Veritabanı ve Web",
+    "text": "Bir web sitesinin bilgisayar, tablet ve cep telefonu gibi farklı ekran boyutlarına otomatik uyum sağlaması tasarım yaklaşımına ne ad verilir?",
+    "options": [
+      "Duyarlı Tasarım (Responsive Design)",
+      "Tek Renk Tasarım",
+      "Çevrimdışı Tasarım",
+      "Sabit Piksel Tasarım"
+    ],
+    "correctIndex": 0,
+    "explanation": "Responsive tasarım CSS Flexbox, Grid ve Media Queries kullanarak her cihazda okunabilir arayüz sunar."
+  },
+  {
+    "id": "sw70",
+    "category": "Veritabanı ve Web",
+    "text": "Web tarayıcısında bir siteye ait oturum veya tercih bilgilerini küçük metin parçaları hâlinde saklayan mekanizmaya ne ad verilir?",
+    "options": [
+      "Lazer Toner",
+      "BIOS ROM",
+      "Çerez (Cookie) / localStorage",
+      "İşlemci Kaydedicisi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Çerezler (Cookies) ve Web Storage (localStorage/sessionStorage) tarayıcıda durum ve oturum bilgisi tutar."
+  },
+  {
+    "id": "sw71",
+    "category": "Veritabanı ve Web",
+    "text": "İki yazılım uygulamasının belirli kurallar ve uç noktalar üzerinden birbiriyle veri alışverişi yapmasını sağlayan arayüze ne ad verilir?",
+    "options": [
+      "GPU",
+      "API (Uygulama Programlama Arayüzü)",
+      "CPU",
+      "PSU"
+    ],
+    "correctIndex": 1,
+    "explanation": "API (Application Programming Interface), farklı sistemlerin güvenli ve standart biçimde haberleşmesini sağlar."
+  },
+  {
+    "id": "sw72",
+    "category": "Veritabanı ve Web",
+    "text": "Web geliştirmede kullanıcının tarayıcıda görüp etkileşime girdiği kısma 'Frontend', sunucu ve veritabanı tarafındaki mantığa ne ad verilir?",
+    "options": [
+      "Hardware",
+      "Firmware",
+      "Desktop",
+      "Backend (Arka Uç)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Backend sunucu tarafı iş mantığını, kimlik doğrulamayı ve veritabanı işlemlerini yönetir."
+  },
+  {
+    "id": "sw73",
+    "category": "Veritabanı ve Web",
+    "text": "HTML'de tarayıcı penceresinin sekmesinde görünen sayfa başlığı hangi etiket içine yazılır?",
+    "options": [
+      "<title> (head bölümü içinde)",
+      "<td>",
+      "<hr>",
+      "<footer>"
+    ],
+    "correctIndex": 0,
+    "explanation": "`<head>` bölümündeki `<title>` etiketi sekme başlığını ve arama motoru başlığını belirler."
+  },
+  {
+    "id": "sw74",
+    "category": "Veritabanı ve Web",
+    "text": "CSS'te bir HTML öğesinin iç kenar boşluğunu ayarlayan özellik hangisidir?",
+    "options": [
+      "z-index",
+      "border-radius",
+      "margin",
+      "padding"
+    ],
+    "correctIndex": 3,
+    "explanation": "`padding` öğenin içeriği ile kenarlığı arasındaki iç boşluğu, `margin` ise dış boşluğu ayarlar."
+  },
+  {
+    "id": "sw75",
+    "category": "Veritabanı ve Web",
+    "text": "Bir veritabanı tablosundaki toplam kayıt sayısını hesaplayan SQL toplama (aggregate) fonksiyonu hangisidir?",
+    "options": [
+      "NOW()",
+      "LENGTH()",
+      "COUNT()",
+      "UPPER()"
+    ],
+    "correctIndex": 2,
+    "explanation": "`COUNT()` satır sayısını, `SUM()` toplamı, `AVG()` ortalamayı, `MAX()/MIN()` en büyük ve en küçük değeri bulur."
+  },
+  {
+    "id": "sw76",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "İnternet üzerinde alan adlarını (ör. meb.gov.tr) bilgisayarların anlayacağı IP adreslerine çeviren sistem hangisidir?",
+    "options": [
+      "SMTP",
+      "USB",
+      "DNS (Alan Adı Sistemi)",
+      "DHCP"
+    ],
+    "correctIndex": 2,
+    "explanation": "DNS, telefon rehberi gibi çalışarak alan adlarını sayısal IP adreslerine dönüştürür."
+  },
+  {
+    "id": "sw77",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Bir yerel ağa bağlanan cihazlara otomatik olarak IP adresi, alt ağ maskesi ve ağ geçidi dağıtan protokol hangisidir?",
+    "options": [
+      "DHCP (Dynamic Host Configuration Protocol)",
+      "FTP",
+      "HTTP",
+      "POP3"
+    ],
+    "correctIndex": 0,
+    "explanation": "DHCP sunucusu her bilgisayara elle IP yazma zahmetini ortadan kaldırıp otomatik IP ataması yapar."
+  },
+  {
+    "id": "sw78",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Web tarayıcısı ile sunucu arasındaki tüm veri trafiğini TLS/SSL ile şifreleyerek güvenli iletişim sağlayan protokol hangisidir?",
+    "options": [
+      "HTTPS",
+      "Telnet",
+      "HTTP",
+      "FTP"
+    ],
+    "correctIndex": 0,
+    "explanation": "HTTPS, şifre ve kişisel verilerin ağ üzerinde dinlenmesini ve değiştirilmesini önleyen şifreli web protokolüdür."
+  },
+  {
+    "id": "sw79",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Ağ üzerindeki bir hedef bilgisayarın veya sunucunun erişilebilir olup olmadığını ve gecikme süresini test eden komut hangisidir?",
+    "options": [
+      "mkdir",
+      "ping",
+      "rename",
+      "format"
+    ],
+    "correctIndex": 1,
+    "explanation": "`ping` komutu ICMP yankı paketleri göndererek hedefle bağlantı durumunu ve milisaniye gecikmesini ölçer."
+  },
+  {
+    "id": "sw80",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Bilgi güvenliğinin temel üçlüsü (CIA Triad) aşağıdakilerden hangisidir?",
+    "options": [
+      "Hız, Renk, Boyut",
+      "Donanım, Kablo, Priz",
+      "Kopyalama, Yapıştırma, Silme",
+      "Gizlilik (Confidentiality), Bütünlük (Integrity), Erişilebilirlik (Availability)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bilgi güvenliği verinin yetkisiz kişilere kapalı olmasını, bozulmamasını ve yetkili kişilere her zaman açık olmasını hedefler."
+  },
+  {
+    "id": "sw81",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Sahte e-posta, SMS veya taklit web siteleri aracılığıyla kullanıcıların parola ve banka bilgilerini çalmaya çalışan sosyal mühendislik saldırısı hangisidir?",
+    "options": [
+      "Oltalama (Phishing)",
+      "Sıkıştırma",
+      "Disk Birleştirme",
+      "Önbellekleme"
+    ],
+    "correctIndex": 0,
+    "explanation": "Phishing saldırılarında güvenilir bir kurum taklit edilerek kullanıcıdan gizli bilgilerini girmesi istenir."
+  },
+  {
+    "id": "sw82",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Bilgisayardaki tüm kişisel ve kurumsal dosyaları şifreleyip açmak için kullanıcıdan para (fidye) talep eden zararlı yazılım türü hangisidir?",
+    "options": [
+      "Aygıt Sürücüsü",
+      "Açık Kaynak Ofis",
+      "Derleyici",
+      "Fidye Yazılımı (Ransomware)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ransomware dosyaları kilitler; en etkili korunma yolu güncel sistem, dikkatli kullanım ve çevrimdışı düzenli yedeklemedir."
+  },
+  {
+    "id": "sw83",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Kendini faydalı veya zararsız bir program (ör. ücretsiz oyun/korsan yazılım) gibi gizleyerek sisteme sızan zararlı yazılım türü hangisidir?",
+    "options": [
+      "Truva Atı (Trojan)",
+      "Antivirüs",
+      "Yedekleme Yazılımı",
+      "Güvenlik Duvarı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Truva atı kullanıcıyı kandırarak kurulur ve arka planda sisteme uzaktan yetkisiz erişim açabilir."
+  },
+  {
+    "id": "sw84",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Gelen ve giden ağ trafiğini belirlenen güvenlik kurallarına göre denetleyip yetkisiz bağlantıları engelleyen sistem hangisidir?",
+    "options": [
+      "Tarayıcı Yer İmi",
+      "Metin Editörü",
+      "Hesap Tablosu",
+      "Güvenlik Duvarı (Firewall)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Firewall (donanımsal veya yazılımsal), ağı ve bilgisayarı izinsiz erişim girişimlerine karşı korur."
+  },
+  {
+    "id": "sw85",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Bir hesabın yalnızca şifre ile değil, ek olarak telefon SMS/doğrulama uygulaması kodu gibi ikinci bir kanıtla korunmasına ne ad verilir?",
+    "options": [
+      "İki Aşamalı Doğrulama (2FA / MFA)",
+      "Otomatik Tamamlama",
+      "Misafir Oturumu",
+      "Tek Tıkla Giriş"
+    ],
+    "correctIndex": 0,
+    "explanation": "2FA/MFA, parolanız ele geçirilse bile ikinci doğrulama adımı olmadan hesabınıza girilmesini engeller."
+  },
+  {
+    "id": "sw86",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Aşağıdakilerden hangisi güçlü ve güvenli bir parola oluşturma ilkesine uygundur?",
+    "options": [
+      "12345678 veya qwerty gibi sıralı tuşlar",
+      "Doğum tarihi ve ad-soyad birleşimi (ör. ahmet1999)",
+      "En az 12 karakterli, büyük/küçük harf, rakam ve özel sembol içeren, tahmin edilemez ve her hesapta benzersiz parola",
+      "Tüm hesaplarda aynı kısa parolayı kullanmak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Uzun, karmaşık ve her platform için farklı parolalar kaba kuvvet ve veri sızıntısı saldırılarına karşı korur."
+  },
+  {
+    "id": "sw87",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Halka açık (kafe, havaalanı vb.) güvensiz Wi-Fi ağlarında internet trafiğini şifreli bir tünel üzerinden güvenle iletmek için ne kullanılır?",
+    "options": [
+      "Yerel Yazıcı Paylaşımı",
+      "HDMI",
+      "VPN (Sanal Özel Ağ)",
+      "Bluetooth"
+    ],
+    "correctIndex": 2,
+    "explanation": "VPN, cihaz ile uzak sunucu arasında şifreli tünel kurarak ortak ağlarda veri dinlenmesini önler."
+  },
+  {
+    "id": "sw88",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Bir web sitesine veya sunucuya aynı anda çok sayıda sahte istek göndererek gerçek kullanıcıların erişimini engellemeye yönelik saldırı türü hangisidir?",
+    "options": [
+      "Hız Aşırtma",
+      "DDoS (Dağıtık Hizmet Engelleme Saldırısı)",
+      "Normalizasyon",
+      "Yedekleme"
+    ],
+    "correctIndex": 1,
+    "explanation": "DDoS saldırıları hedef sistemin bant genişliğini ve kaynaklarını tüketerek hizmeti erişilemez kılar."
+  },
+  {
+    "id": "sw89",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Web formlarına veya adres çubuğuna kötü niyetli SQL kodları yazarak veritabanına yetkisiz erişim sağlamaya çalışan güvenlik açığı hangisidir?",
+    "options": [
+      "SQL Enjeksiyonu (SQL Injection)",
+      "DNS Önbelleği",
+      "BIOS Sıfırlama",
+      "CSS Taşması"
+    ],
+    "correctIndex": 0,
+    "explanation": "SQL Injection saldırılarını önlemek için mutlaka parametreli sorgular (Prepared Statements) kullanılmalıdır."
+  },
+  {
+    "id": "sw90",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Klavyede basılan tüm tuşları kullanıcının haberi olmadan kaydedip saldırgana gönderen casus yazılım türü hangisidir?",
+    "options": [
+      "Ekran Koruyucu",
+      "Keylogger (Tuş Kaydedici)",
+      "Derleyici",
+      "Sürücü Yöneticisi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Keylogger yazılımları parola ve kart bilgilerini çalmak için kullanılır; güncel antivirüs ve 2FA riski azaltır."
+  },
+  {
+    "id": "sw91",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Aşağıdaki IPv4 adreslerinden hangisi yalnızca yerel ağ (LAN) içinde kullanılan özel (private) IP adresidir?",
+    "options": [
+      "8.8.8.8",
+      "172.217.16.14",
+      "192.168.1.14",
+      "1.1.1.1"
+    ],
+    "correctIndex": 2,
+    "explanation": "192.168.x.x, 10.x.x.x ve 172.16.x.x–172.31.x.x aralıkları yerel ağlar (LAN) için ayrılmış özel IP adresleridir."
+  },
+  {
+    "id": "sw92",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Bilgisayarın kendi kendisine ağ bağlantısı kurmasını sağlayan yerel geri döngü (Loopback / localhost) IPv4 adresi hangisidir?",
+    "options": [
+      "8.8.4.4",
+      "127.0.0.1",
+      "192.168.0.1",
+      "255.255.255.255"
+    ],
+    "correctIndex": 1,
+    "explanation": "127.0.0.1 (localhost), ağ yazılımı testlerinde bilgisayarın kendisini işaret eden loopback adresidir."
+  },
+  {
+    "id": "sw93",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "İnternet üzerinden güvenli ve şifreli uzaktan terminal bağlantısı kurmak için kullanılan standart protokol hangisidir?",
+    "options": [
+      "SSH (Secure Shell — Port 22)",
+      "Telnet (Şifresiz)",
+      "HTTP (Port 80)",
+      "FTP (Şifresiz)"
+    ],
+    "correctIndex": 0,
+    "explanation": "SSH, ağ üzerindeki uzaktan sunucu yönetimini uçtan uca şifreleyerek güvenli hâle getirir."
+  },
+  {
+    "id": "sw94",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Bir bilgisayar korsanının parola tahmin etmek için olası tüm karakter kombinasyonlarını otomatik olarak sırayla denemesi saldırısına ne ad verilir?",
+    "options": [
+      "Sanal Bellek",
+      "Sosyal Mühendislik",
+      "Kaba Kuvvet Saldırısı (Brute Force)",
+      "Ağ Paylaşımı"
+    ],
+    "correctIndex": 2,
+    "explanation": "Brute Force saldırılarına karşı uzun parola, deneme sınırı (rate limit) ve hesap kilitleme uygulanır."
+  },
+  {
+    "id": "sw95",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Kişisel verilerin korunması, izinsiz paylaşılmaması ve güvenli işlenmesi konusunda Türkiye'de yürürlükte olan temel kanun hangisidir?",
+    "options": [
+      "İmar Kanunu",
+      "KVKK (6698 Sayılı Kişisel Verilerin Korunması Kanunu)",
+      "Orman Kanunu",
+      "Karayolları Trafik Kanunu"
+    ],
+    "correctIndex": 1,
+    "explanation": "KVKK, bireylerin kişisel verilerinin hukuka uygun işlenmesini ve mahremiyetinin korunmasını güvence altına alır."
+  },
+  {
+    "id": "sw96",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "E-posta gönderiminde kullanılan standart ağ protokolü hangisidir?",
+    "options": [
+      "VGA",
+      "SMTP (Simple Mail Transfer Protocol)",
+      "HTML",
+      "USB"
+    ],
+    "correctIndex": 1,
+    "explanation": "SMTP e-posta göndermek için, IMAP ve POP3 ise sunucudan e-posta almak için kullanılır."
+  },
+  {
+    "id": "sw97",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Bir dosyanın veya verinin aktarım sırasında değiştirilip değiştirilmediğini doğrulamak için üretilen benzersiz dijital özet değerine ne ad verilir?",
+    "options": [
+      "Saat Frekansı",
+      "Özet / Hash Değeri (SHA-256 vb.)",
+      "Ekran Çözünürlüğü",
+      "Piksel Yoğunluğu"
+    ],
+    "correctIndex": 1,
+    "explanation": "SHA-256 gibi kriptografik hash fonksiyonları dosyadaki tek bir bit değişse bile tamamen farklı özet üreterek bütünlüğü doğrular."
+  },
+  {
+    "id": "sw98",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Veri kaybına karşı uluslararası alanda önerilen '3-2-1 Yedekleme Kuralı' neyi ifade eder?",
+    "options": [
+      "Verinin 3 kopyası, 2 farklı depolama ortamında ve bunlardan en az 1'i fiziksel olarak ayrı/çevrimdışı konumda saklanmalıdır.",
+      "3 farklı tarayıcıda 2 sekme ve 1 şifre kullanmak",
+      "Yalnızca 1 flash bellekte 3 klasör tutmak",
+      "3 günde bir 2 dosya silip 1 klasör açmak"
+    ],
+    "correctIndex": 0,
+    "explanation": "3-2-1 kuralı yangın, disk arızası ve fidye yazılımı gibi felaketlerde verilerin güvenle kurtarılmasını sağlar."
+  },
+  {
+    "id": "sw99",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Modern kablosuz ağlarda (Wi-Fi) en yüksek şifreleme güvenliğini sunan güncel standart hangisidir?",
+    "options": [
+      "WPA3 (veya WPA2-AES)",
+      "WEP (Eski ve kırılmış)",
+      "Şifresiz Açık Ağ",
+      "MAC Gizleme Tek Başına"
+    ],
+    "correctIndex": 0,
+    "explanation": "WEP kolayca kırılabildiği için güvensizdir; kablosuz ağlarda WPA3 veya en az WPA2-AES kullanılmalıdır."
+  },
+  {
+    "id": "sw100",
+    "category": "Ağ ve Bilgi Güvenliği",
+    "text": "Yazılım güvenliğinde henüz üretici tarafından bilinmeyen ve yaması yayımlanmamış güvenlik açığına ne ad verilir?",
+    "options": [
+      "Beta Sürüm",
+      "Sıfırıncı Gün Açığı (Zero-Day Vulnerability)",
+      "Önbellek Temizliği",
+      "Açık Kaynak Lisansı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zero-Day açıkları henüz yamalanmadığı için son derece kritiktir; hızlı yama ve derinlemesine savunma gerektirir."
+  }
+]

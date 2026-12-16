@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "mg1",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "İş Sağlığı ve Güvenliği (İSG) uygulamalarının temel amacı aşağıdakilerden hangisidir?",
+    "options": [
+      "Sadece yöneticilerin çalışma alanını düzenlemek",
+      "Çalışanları iş kazaları ve meslek hastalıklarından koruyarak güvenli ve sağlıklı çalışma ortamı oluşturmak",
+      "Üretim hızını artırmak için güvenlik kurallarını esnetmek",
+      "Yalnızca kaza olduktan sonra tutanak tutmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "İSG'nin önceliği kaza olduktan sonra müdahale değil, riskleri kaynağında önleyerek çalışan sağlığını korumaktır."
+  },
+  {
+    "id": "mg2",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Türkiye'de çalışma hayatında iş sağlığı ve güvenliği esaslarını düzenleyen temel yasa hangisidir?",
+    "options": [
+      "2918 Sayılı Karayolları Trafik Kanunu",
+      "6331 Sayılı İş Sağlığı ve Güvenliği Kanunu",
+      "6502 Sayılı Tüketici Kanunu",
+      "5846 Sayılı Fikir ve Sanat Eserleri Kanunu"
+    ],
+    "correctIndex": 1,
+    "explanation": "6331 Sayılı Kanun, kamu ve özel sektördeki tüm iş yerlerinde İSG yükümlülüklerini düzenler."
+  },
+  {
+    "id": "mg3",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "İş yerinde mevcut olan ya da dışarıdan gelebilecek, çalışanı veya iş yerini etkileyebilecek zarar veya hasar verme potansiyeline ne ad verilir?",
+    "options": [
+      "Verimlilik",
+      "Kâr Marjı",
+      "Tehlike",
+      "Ergonomi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tehlike zarar verme potansiyelidir; 'Risk' ise tehlikeden kaynaklanacak kayıp/yaralanma olasılığı ile şiddetinin bileşimidir."
+  },
+  {
+    "id": "mg4",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Tehlikeden kaynaklanacak kayıp, yaralanma ya da başka zararlı sonuç meydana gelme ihtimali ile şiddetinin birleşimine ne ad verilir?",
+    "options": [
+      "Risk",
+      "Ahilik",
+      "Kalite Belgesi",
+      "Ergonomi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Risk değerlendirmesi, iş yerindeki tehlikelerin olasılık ve şiddetini analiz ederek önlem almayı sağlar."
+  },
+  {
+    "id": "mg5",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "İş yerinde tehlikeleri kontrol altına alırken öncelik sırasına göre en son başvurulması gereken koruma yöntemi hangisidir?",
+    "options": [
+      "Toplu koruma ve mühendislik önlemleri",
+      "Daha az tehlikeli olanla değiştirme (İkame)",
+      "Kişisel Koruyucu Donanım (KKD) kullanımı",
+      "Tehlikeyi kaynağında yok etme (Bertaraf)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Öncelik her zaman tehlikeyi yok etme, ikame ve toplu korumadır; KKD (baret, eldiven, gözlük) son savunma hattıdır."
+  },
+  {
+    "id": "mg6",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Çalışma ortamının, makine ve donanımların insanın fiziksel ve psikolojik yapısına uygun olarak tasarlanmasını inceleyen bilim dalı hangisidir?",
+    "options": [
+      "Ergonomi",
+      "Astronomi",
+      "Jeoloji",
+      "Botanik"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ergonomi, doğru oturma duruşu, aydınlatma ve ekipman tasarımıyla meslek hastalıklarını önler ve verimi artırır."
+  },
+  {
+    "id": "mg7",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Bilgisayar başında uzun süre çalışan bir kişinin ergonomik oturma düzeni nasıl olmalıdır?",
+    "options": [
+      "Sırt dik ve bel destekli, ayaklar yere tam basar, monitörün üst kenarı göz hizasında ve bilekler düz konumda olmalıdır.",
+      "Monitör tamamen aşağıda, boyun sürekli öne eğik olmalıdır.",
+      "Koltuk mümkün olduğunca alçak, ayaklar havada olmalıdır.",
+      "Loş karanlık ortamda ekrana 15 cm mesafeden bakılmalıdır."
+    ],
+    "correctIndex": 0,
+    "explanation": "Doğru ergonomik duruş boyun, bel, bilek (karpal tünel) ve göz yorgunluğu rahatsızlıklarını önler."
+  },
+  {
+    "id": "mg8",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "İş güvenliği işaretlerinde 'Kırmızı Daire ve Çapraz Çizgi' neyi ifade eder?",
+    "options": [
+      "Yasaklayıcı işareti (ör. Sigara içilmez, Ateşle yaklaşma)",
+      "Acil çıkış yönünü",
+      "İlk yardım noktasını",
+      "Zorunluluk işaretini"
+    ],
+    "correctIndex": 0,
+    "explanation": "İSG işaret renkleri: Kırmızı = Yasak/Yangın, Sarı = Uyarı, Mavi = Zorunluluk, Yeşil = Acil Çıkış/İlk Yardım."
+  },
+  {
+    "id": "mg9",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "İş güvenliği işaretlerinde 'Mavi Daire' üzerine beyaz piktogram (ör. baret tak, koruyucu gözlük tak) ne anlama gelir?",
+    "options": [
+      "Genel bilgi tabelası",
+      "Yasak işareti",
+      "Yangın söndürme ekipmanı",
+      "Emredici / Zorunluluk işareti"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mavi daire şeklindeki işaretler mutlaka uyulması gereken zorunlu güvenlik kurallarını ve KKD kullanımını bildirir."
+  },
+  {
+    "id": "mg10",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "İş güvenliği işaretlerinde 'Sarı Üçgen' (siyah çerçeveli) neyi bildirir?",
+    "options": [
+      "Giriş yasağını",
+      "Uyarı işaretini (ör. Elektrik tehlikesi, Kaygan zemin, Parlayıcı madde)",
+      "Acil toplanma alanını",
+      "Zorunlu eldiven kullanımını"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sarı zeminli üçgen levhalar ortamda dikkat edilmesi gereken bir tehlike bulunduğunu uyarır."
+  },
+  {
+    "id": "mg11",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "İş güvenliği işaretlerinde 'Yeşil Kare veya Dikdörtgen' neyi gösterir?",
+    "options": [
+      "Baret takma zorunluluğunu",
+      "Acil çıkış yolları, kaçış kapıları ve ilk yardım istasyonlarını",
+      "Giriş yasağını",
+      "Yüksek voltaj tehlikesini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yeşil güvenlik işaretleri tehlike anında güvenli kaçış yönünü ve ilk yardım noktalarını gösterir."
+  },
+  {
+    "id": "mg12",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "İş yerinde meydana gelen ancak herhangi bir yaralanma veya mal kaybına yol açmadan ucuz atlatılan tehlikeli olaylara ne ad verilir?",
+    "options": [
+      "Ramak Kala Olay",
+      "Meslek Hastalığı",
+      "Periyodik Bakım",
+      "Kalite Denetimi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ramak kala olayların kaydedilip analiz edilmesi, gelecekte yaşanabilecek ciddi iş kazalarını önler."
+  },
+  {
+    "id": "mg13",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Çalışanın yaptığı işin niteliği veya iş yeri şartları nedeniyle tekrarlanan sebeplerle zaman içinde yakalandığı sağlık sorununa ne denir?",
+    "options": [
+      "Meslek Hastalığı",
+      "Genetik Özellik",
+      "Mevsimsel Grip",
+      "Günlük Yorgunluk"
+    ],
+    "correctIndex": 0,
+    "explanation": "Meslek hastalığı, çalışma koşullarındaki fiziksel, kimyasal veya ergonomik etkenlere uzun süreli maruziyetle oluşur."
+  },
+  {
+    "id": "mg14",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Elektrik kaynaklı bir yangına (örneğin bilgisayar/pano yangını) müdahale ederken aşağıdakilerden hangisi KESİNLİKLE KULLANILMAZ?",
+    "options": [
+      "Önce ana elektrik şalterini kesmek",
+      "Karbondioksitli (CO2) yangın söndürücü",
+      "Kuru kimyevi tozlu (KKT) söndürücü",
+      "Su (elektriği ilettiği için çarpılma riski oluşturur)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Elektrik yangınlarında su kullanılmaz; önce elektrik kesilir ve CO2 veya KKT tüpüyle müdahale edilir."
+  },
+  {
+    "id": "mg15",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Yangın oluşması için bir arada bulunması gereken üç temel unsur (Yangın Üçgeni) hangisidir?",
+    "options": [
+      "Su, Toprak ve Rüzgâr",
+      "Baret, Eldiven ve Gözlük",
+      "Kablo, Priz ve Masa",
+      "Yanıcı madde, Oksijen (hava) ve Isı (tutuşturma kaynağı)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yangını söndürmek için bu üç unsurdan en az birinin (soğutma, boğma veya yakıtı kesme) ortadan kaldırılması gerekir."
+  },
+  {
+    "id": "mg16",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Katı madde yangınları (kâğıt, ahşap, kumaş, plastik) hangi yangın sınıfına girer?",
+    "options": [
+      "D Sınıfı (Metal)",
+      "A Sınıfı Yangın",
+      "C Sınıfı (Gaz)",
+      "B Sınıfı (Sıvı)"
+    ],
+    "correctIndex": 1,
+    "explanation": "A sınıfı katı, B sınıfı yanıcı sıvı (benzin/yağ), C sınıfı gaz (LPG/doğalgaz), D sınıfı hafif metal yangınlarıdır."
+  },
+  {
+    "id": "mg17",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Benzin, tiner, boya ve motor yağı gibi yanıcı sıvı yangınları hangi sınıfta yer alır?",
+    "options": [
+      "A Sınıfı",
+      "D Sınıfı",
+      "B Sınıfı Yangın",
+      "F Sınıfı"
+    ],
+    "correctIndex": 2,
+    "explanation": "B sınıfı sıvı yangınlarında su kullanmak alevi yayar; köpük, KKT veya CO2 ile oksijen kesilmelidir."
+  },
+  {
+    "id": "mg18",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Atölye ve laboratuvarlarda deprem anında yapılması gereken en doğru davranış hangisidir?",
+    "options": [
+      "Elektrik panolarının altına saklanmak",
+      "Paniğe kapılmadan sağlam bir sıranın/masanın yanında 'Çök - Kapan - Tutun' pozisyonu almak, sarsıntı bitince güvenli tahliye etmek",
+      "Pencere camlarının hemen önünde beklemek",
+      "Sarsıntı sırasında hemen merdivenlere ve asansöre koşmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deprem sırasında asansör ve merdivenler en riskli yerlerdir; sarsıntı geçene kadar Çök-Kapan-Tutun uygulanır."
+  },
+  {
+    "id": "mg19",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Atölyede ağır bir kutuyu veya cihazı yerden kaldırırken bel sağlığını korumak için nasıl hareket edilmelidir?",
+    "options": [
+      "Dizler düz tutulup belden öne eğilerek hızla çekilmelidir.",
+      "Dizler bükülüp sırt dik tutularak, yük vücuda yakın biçimde bacak kaslarıyla kaldırılmalıdır.",
+      "Yük vücuttan mümkün olduğunca uzakta tutulmalıdır.",
+      "Tek elle ve ani dönme hareketiyle kaldırılmalıdır."
+    ],
+    "correctIndex": 1,
+    "explanation": "Doğru kaldırma tekniği bel fıtığı ve kas-iskelet sistemi yaralanmalarını önler."
+  },
+  {
+    "id": "mg20",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "İş yerinde elektrik kaçaklarına karşı insan hayatını korumak için elektrik panosunda mutlaka bulunması gereken koruma elemanı hangisidir?",
+    "options": [
+      "Aydınlatma Anahtarı",
+      "Zil Transformatörü",
+      "Kaçak Akım Rölesi (30 mA)",
+      "Uzatma Kablosu"
+    ],
+    "correctIndex": 2,
+    "explanation": "30 mA kaçak akım rölesi, insan vücudundan akım geçtiği milisaniyede devreyi keserek hayat kurtarır."
+  },
+  {
+    "id": "mg21",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Atölye ortamında düzenli, temiz ve güvenli çalışma disiplini sağlayan Japon kökenli '5S' yönteminin ilk adımı hangisidir?",
+    "options": [
+      "Işıkları kapatma",
+      "Sadece duvarları boyama",
+      "Makineleri hızlandırma",
+      "Ayıklama (Seiri — gereksiz eşyaları çalışma alanından uzaklaştırma)"
+    ],
+    "correctIndex": 3,
+    "explanation": "5S adımları: Ayıklama (Seiri), Düzenleme (Seiton), Temizlik (Seiso), Standartlaştırma (Seiketsu), Disiplin (Shitsuke)."
+  },
+  {
+    "id": "mg22",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Ciddi ve yakın bir tehlike ile karşı karşıya kalan çalışanın 6331 Sayılı Kanuna göre hangi hakkı vardır?",
+    "options": [
+      "Güvenlik levhalarını sökme hakkı",
+      "Tehlikeyi gizleyip kimseye söylememe hakkı",
+      "Gerekli önlemler alınıncaya kadar çalışmaktan kaçınma hakkı",
+      "KKD kullanmama hakkı"
+    ],
+    "correctIndex": 2,
+    "explanation": "Çalışanlar ciddi ve yakın tehlike durumunda İSG kuruluna/işverene başvurarak önlem alınana kadar çalışmaktan kaçınabilir."
+  },
+  {
+    "id": "mg23",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Atölye ve iş yerlerinde acil durumlarda çalışanların güvenli şekilde toplanacağı önceden belirlenmiş açık alana ne ad verilir?",
+    "options": [
+      "Depo Sevkiyat Rampası",
+      "Arşiv Odası",
+      "Acil Durum Toplanma Alanı",
+      "Makine Bakım Odası"
+    ],
+    "correctIndex": 2,
+    "explanation": "Acil durum tahliyesinde herkes toplanma alanında yoklama vererek güvenliğin teyit edilmesini sağlar."
+  },
+  {
+    "id": "mg24",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Yangın söndürme cihazı kullanılırken uyulması gereken temel kural aşağıdakilerden hangisidir?",
+    "options": [
+      "Alevin en üst duman kısmına doğru sıkmak",
+      "Rüzgârı arkaya alarak pimi çekmek, hortumu alevin tabanına yöneltip süpürme hareketiyle sıkmak",
+      "Pimi çekmeden tüpü ateşe atmak",
+      "Rüzgâra karşı durarak sıkmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Alevin kaynağı tabandadır; rüzgâr arkaya alınarak tabana süpürme hareketiyle söndürme yapılır."
+  },
+  {
+    "id": "mg25",
+    "category": "İş Sağlığı ve Güvenliği",
+    "text": "Bilgisayar laboratuvarında uzun süre ekrana bakanların göz sağlığını korumak için önerilen '20-20-20 Kuralı' nedir?",
+    "options": [
+      "Ekrana 20 cm yaklaşarak çalışmak",
+      "20 saat aralıksız ekrana bakmak",
+      "Ekran parlaklığını 20 kez açıp kapatmak",
+      "Her 20 dakikada bir, 20 saniye boyunca yaklaşık 6 metre (20 feet) uzağa bakarak göz kaslarını dinlendirmek"
+    ],
+    "correctIndex": 3,
+    "explanation": "20-20-20 kuralı göz kuruluğu, baş ağrısı ve odaklanma yorgunluğunu önemli ölçüde azaltır."
+  },
+  {
+    "id": "mg26",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Anadolu'da 13. yüzyılda Ahi Evran tarafından kurulan, mesleki eğitimi, dürüstlüğü, kaliteyi ve dayanışmayı esas alan esnaf ve sanatkâr teşkilatı hangisidir?",
+    "options": [
+      "Ahilik Teşkilatı",
+      "Sanayi Devrimi",
+      "Teknoloji Transfer Ofisi",
+      "Borsa Birliği"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ahilik; çırak, kalfa, usta hiyerarşisiyle meslek ahlakı, kaliteli üretim ve toplumsal dayanışmayı birleştirmiştir."
+  },
+  {
+    "id": "mg27",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Ahilik kültüründe mesleki eğitim basamaklarının doğru sıralaması hangisidir?",
+    "options": [
+      "Usta → Çırak → Kalfa → Yamak",
+      "Kalfa → Yamak → Usta → Çırak",
+      "Yamak → Çırak → Kalfa → Usta",
+      "Çırak → Usta → Yamak → Kalfa"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ahilikte meslek öğrenimi yamaklıktan başlayıp çıraklık, kalfalık ve şed kuşanma ile ustalığa ulaşır."
+  },
+  {
+    "id": "mg28",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Ahilik geleneğinde mesleğinde yetkinliğe ulaşan kalfanın ustalığa geçiş törenine ne ad verilir?",
+    "options": [
+      "Şed Kuşanma Töreni",
+      "Fuar Açılışı",
+      "Diploma Teslimi",
+      "Sertifika İmzası"
+    ],
+    "correctIndex": 0,
+    "explanation": "Şed kuşanma, ustalık belgesi niteliğinde olup meslek ahlakına bağlılık yemini içeren geleneksel törendir."
+  },
+  {
+    "id": "mg29",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Ahilik ahlakının temelini oluşturan 'Eline, beline, diline sahip ol' ilkesi iş hayatında neyi öğütler?",
+    "options": [
+      "Rakipler hakkında dedikodu yapmayı",
+      "Müşteriyle hiç konuşmamayı",
+      "Sadece hızlı para kazanmayı",
+      "Haramdan ve hileden uzak durmayı, güvenilir olmayı, yalan ve kırıcı sözden kaçınmayı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bu ilke dürüstlük, namuslu kazanç, güvenilirlik ve saygılı iletişimin özetidir."
+  },
+  {
+    "id": "mg30",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Ahilikte bozuk, kusurlu veya standart dışı mal üreten esnafa uygulanan 'Pabucu dama atılmak' deyimi hangi anlamı taşır?",
+    "options": [
+      "Kalitesiz üretim yapan esnafın itibarını kaybetmesi ve meslekten/piyasadan dışlanması",
+      "Yeni bir dükkân açılması",
+      "Esnafın ödüllendirilmesi",
+      "Ürünün fiyatının iki katına çıkarılması"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ahilikte tüketiciyi korumak ve kalite standardını yaşatmak için kusurlu mal üretenler denetlenir ve uyarılırdı."
+  },
+  {
+    "id": "mg31",
+    "category": "İş Etiği ve Ahilik",
+    "text": "İş etiği (meslek ahlakı) kavramı en doğru şekilde aşağıdakilerden hangisini ifade eder?",
+    "options": [
+      "Sadece mesai saatlerinde kurallara uymayı",
+      "Yalnızca yasal ceza almamak için gizlice kural esnetmeyi",
+      "Mesleği icra ederken dürüstlük, adalet, gizlilik, sorumluluk ve topluma saygı ilkelerine uygun davranmayı",
+      "Müşteriden bilgi saklayarak yüksek kâr etmeyi"
+    ],
+    "correctIndex": 2,
+    "explanation": "İş etiği, meslek mensuplarının doğru, şeffaf, sorumlu ve güvenilir davranış standartlarıdır."
+  },
+  {
+    "id": "mg32",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Bir bilişim teknisyeninin bakım için kendisine emanet edilen müşteri bilgisayarındaki kişisel fotoğraf ve belgeleri kopyalaması veya incelemesi hangi ilkenin ağır ihlalidir?",
+    "options": [
+      "Gizlilik ve Veri Mahremiyeti İlkesi",
+      "Tasarruf İlkesi",
+      "Zaman Yönetimi İlkesi",
+      "Ergonomi İlkesi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Müşteri ve kurum verilerinin mahremiyetini korumak iş etiğinin ve KVKK'nın en temel gereğidir."
+  },
+  {
+    "id": "mg33",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Lisanslı bir yazılımı izinsiz kopyalamak, kırmak (crack) veya başkasının özgün kodunu/tasarımını kaynak göstermeden kendi ürünü gibi sunmak hangi hakkın ihlalidir?",
+    "options": [
+      "Fikri Mülkiyet ve Telif Hakkı İhlali",
+      "İş Güvenliği Hakkı",
+      "Dinlenme Hakkı",
+      "Sendika Hakkı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fikir ve Sanat Eserleri Kanunu kapsamında yazılımlar, tasarımlar ve dijital eserler telif hakkıyla korunur."
+  },
+  {
+    "id": "mg34",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Mesleki sorumluluk bilincine sahip bir çalışan yaptığı bir hatayı fark ettiğinde nasıl davranmalıdır?",
+    "options": [
+      "Hatanın suçunu çalışma arkadaşına atmalıdır.",
+      "İş yerini haber vermeden terk etmelidir.",
+      "Hatayı gizlemeden sorumluluğunu üstlenmeli, ilgili kişilere bildirip en doğru şekilde düzeltmelidir.",
+      "Kimse fark etmesin diye kusurlu işi teslim etmelidir."
+    ],
+    "correctIndex": 2,
+    "explanation": "Şeffaflık ve hatayı sahiplenip düzeltmek mesleki güvenilirliği ve kurumsal kaliteyi güçlendirir."
+  },
+  {
+    "id": "mg35",
+    "category": "İş Etiği ve Ahilik",
+    "text": "İş yerinde çıkar çatışması (Conflict of Interest) aşağıdakilerden hangisine örnektir?",
+    "options": [
+      "Ekip üyelerinin proje hakkında fikir alışverişi yapması",
+      "Çalışanın işini zamanında bitirmesi",
+      "Satın alma yetkisi olan bir çalışanın kurum menfaati yerine kişisel komisyon/hediye aldığı firmayı tercih etmesi",
+      "Çalışanın mesleki eğitim kursuna katılması"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kişisel çıkarın kurumsal görev ve tarafsızlığın önüne geçmesi etik dışı çıkar çatışmasıdır."
+  },
+  {
+    "id": "mg36",
+    "category": "İş Etiği ve Ahilik",
+    "text": "İş hayatında 'Mobbing' (psikolojik taciz) ne anlama gelir?",
+    "options": [
+      "Çalışanlara düzenli maaş ödenmesi",
+      "İş yerinde bir çalışana yönelik sistematik, kasıtlı ve süreklilik gösteren yıldırma, dışlama ve küçük düşürme davranışları",
+      "Ekip içi görev dağılımı yapılması",
+      "Başarılı çalışanın takdir edilmesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mobbing çalışan sağlığını ve iş barışını bozan etik ve hukuk dışı bir davranıştır."
+  },
+  {
+    "id": "mg37",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Müşteriye bozuk olmayan bir parçayı arızalı gibi gösterip fazladan ücret talep etmek hangi değerle doğrudan çelişir?",
+    "options": [
+      "Takım Çalışması",
+      "Hızlı Okuma",
+      "Dürüstlük ve Mesleki Güvenilirlik",
+      "Görsel Tasarım"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dürüst hizmet anlayışı uzun vadeli müşteri güveninin ve mesleki saygınlığın temelidir."
+  },
+  {
+    "id": "mg38",
+    "category": "İş Etiği ve Ahilik",
+    "text": "4857 Sayılı İş Kanununa göre işçinin işverene karşı temel borçlarından biri aşağıdakilerden hangisidir?",
+    "options": [
+      "İşverenin kişisel işlerini yapma",
+      "Yalnızca canı istediğinde işe gelme",
+      "İş yerinin elektrik faturasını ödeme",
+      "İşini özenle yerine getirme, iş güvenliği kurallarına uyma ve iş yeri sırlarını saklama (sadakat borcu)"
+    ],
+    "correctIndex": 3,
+    "explanation": "İş sözleşmesi taraflara karşılıklı hak ve yükümlülükler getirir; özen ve sadakat işçinin temel borcudur."
+  },
+  {
+    "id": "mg39",
+    "category": "İş Etiği ve Ahilik",
+    "text": "İşverenin çalışanlarına karşı temel yasal ve etik sorumluluklarından biri aşağıdakilerden hangisidir?",
+    "options": [
+      "Ücreti zamanında ödemek, güvenli çalışma ortamı sağlamak ve çalışanlar arasında eşit davranmak",
+      "Sigortasız işçi çalıştırmak",
+      "Çalışanların yıllık izin hakkını engellemek",
+      "KKD malzemelerini çalışanın kendi cebinden aldırmak"
+    ],
+    "correctIndex": 0,
+    "explanation": "İşveren; İSG tedbirlerini almak, sigorta ve ücret haklarını tam sağlamak ve ayrımcılık yapmamakla yükümlüdür."
+  },
+  {
+    "id": "mg40",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Mesleki eğitimde 'Staj / İşletmede Beceri Eğitimi' uygulamasının öğrenciye sağladığı en önemli katkı nedir?",
+    "options": [
+      "Sadece teorik sınavlara hazırlanmak",
+      "Ders çalışmayı tamamen bırakmak",
+      "Meslek kurallarından muaf olmak",
+      "Okulda öğrenilen teorik bilgiyi gerçek iş ortamında uygulayarak mesleki deneyim ve iş kültürü kazanmak"
+    ],
+    "correctIndex": 3,
+    "explanation": "İşletmede beceri eğitimi öğrencinin gerçek iş süreçlerini, ekip çalışmasını ve sektör beklentilerini tanımasını sağlar."
+  },
+  {
+    "id": "mg41",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Ahilik teşkilatında esnaf arasında yardımlaşma ve zor durumda kalan üyelere destek sağlamak için kurulan ortak fona ne ad verilirdi?",
+    "options": [
+      "Gümrük Vergisi",
+      "Orta Sandığı (Esnaf Sandığı)",
+      "Kira Defteri",
+      "Merkez Bankası"
+    ],
+    "correctIndex": 1,
+    "explanation": "Orta Sandığı, sosyal güvenlik ve dayanışma işlevi görerek hasta, yaşlı veya sermaye ihtiyacı olan esnafa destek olurdu."
+  },
+  {
+    "id": "mg42",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Bir çalışanın iş yerindeki bilgisayar, internet ve sarf malzemelerini mesai saatlerinde tamamen kişisel amaçla israf etmesi neye aykırıdır?",
+    "options": [
+      "Müşteri segmentasyonuna",
+      "Kurum kaynaklarını koruma ve iş etiği sorumluluğuna",
+      "Dijital okuryazarlığa",
+      "Trafik kurallarına"
+    ],
+    "correctIndex": 1,
+    "explanation": "İş yeri kaynaklarını verimli ve amacına uygun kullanmak temel iş ahlakı gereğidir."
+  },
+  {
+    "id": "mg43",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Mesleki yeterliliklerin uluslararası standartlarda belgelenmesi ve nitelikli iş gücünün desteklenmesi amacıyla Türkiye'de faaliyet gösteren kurum hangisidir?",
+    "options": [
+      "Karayolları Genel Müdürlüğü",
+      "Meteoroloji Genel Müdürlüğü",
+      "MYK (Mesleki Yeterlilik Kurumu)",
+      "Devlet Su İşleri"
+    ],
+    "correctIndex": 2,
+    "explanation": "MYK, ulusal meslek standartlarını belirler ve sınav/belgelendirme sistemini yürütür."
+  },
+  {
+    "id": "mg44",
+    "category": "İş Etiği ve Ahilik",
+    "text": "İş yerinde farklı yaş, cinsiyet, inanç veya engellilik durumuna sahip bireylere adil ve saygılı davranılması hangi etik ilkeyi yansıtır?",
+    "options": [
+      "Gizli Pazarlama",
+      "Eşitlik ve Ayrımcılık Yapmama İlkesi",
+      "Tekelcilik",
+      "Rekabet Yasağı"
+    ],
+    "correctIndex": 1,
+    "explanation": "İş ortamında fırsat eşitliği ve kapsayıcılık hem insan haklarının hem de yüksek ekip motivasyonunun gereğidir."
+  },
+  {
+    "id": "mg45",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Bir ürünü veya hizmeti zamanında, söz verilen nitelikte ve şeffaf fiyatla teslim etmek hangi mesleki değeri güçlendirir?",
+    "options": [
+      "Sözüne sadakat ve kurumsal itibar",
+      "Gereksiz bürokrasi",
+      "Kısa vadeli gizlilik",
+      "Maliyet artışı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Verilen sözü tutmak müşteriler ve iş ortakları nezdinde sürdürülebilir güven oluşturur."
+  },
+  {
+    "id": "mg46",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Ahilikte 'Kanaat ve helal kazanç' anlayışı günümüz iş dünyasında neyi ifade eder?",
+    "options": [
+      "Teknoloji kullanmamayı",
+      "Sadece küçük ölçekli kalmayı",
+      "Haksız kazanç, stokçuluk ve aldatma olmadan emek ve kalite karşılığı adil gelir elde etmeyi",
+      "Hiç kâr etmeden zarar etmeyi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Helal ve adil kazanç, ticarette aldatmadan değer üreterek sürdürülebilir başarı sağlamayı anlatır."
+  },
+  {
+    "id": "mg47",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Ömür boyu öğrenme (Yaşam Boyu Öğrenme) bilincine sahip bir meslek elemanı nasıl davranır?",
+    "options": [
+      "Eğitim ve seminerlere katılmaktan kaçınır.",
+      "Sadece eski yöntemlerde ısrar eder.",
+      "Teknolojik ve mesleki yenilikleri sürekli takip ederek bilgi ve becerilerini düzenli olarak geliştirir.",
+      "Mezun olduktan sonra yeni bilgi öğrenmeye gerek duymaz."
+    ],
+    "correctIndex": 2,
+    "explanation": "Özellikle bilişim ve teknik alanlarda sürekli gelişim mesleki rekabet gücünü korumanın anahtarıdır."
+  },
+  {
+    "id": "mg48",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Mesleki bir sorunda etik karar verirken sorulması gereken en temel vicdani ve profesyonel soru hangisidir?",
+    "options": [
+      "Sadece bana en fazla kişisel çıkarı sağlar mı?",
+      "Bu karar yasalara, meslek ilkelerine uygun mu ve kamuoyu/müşteri öğrendiğinde savunabileceğim kadar şeffaf mı?",
+      "Bunu kimsenin fark etmemesi mümkün mü?",
+      "En kolayı ve en hızlısı hangisi?"
+    ],
+    "correctIndex": 1,
+    "explanation": "Şeffaflık, yasallık ve adalet testi etik karar vermenin en güçlü ölçütleridir."
+  },
+  {
+    "id": "mg49",
+    "category": "İş Etiği ve Ahilik",
+    "text": "İş yerinde çalışma arkadaşının fikrini veya projesini kendi fikri gibi yöneticiye sunmak ne tür bir davranıştır?",
+    "options": [
+      "Yaratıcı problem çözme",
+      "Girişimcilik başarısı",
+      "Etkili liderlik",
+      "Emek hırsızlığı ve iş etiğine aykırı davranış"
+    ],
+    "correctIndex": 3,
+    "explanation": "Başkalarının emeğine saygı göstermek ve katkıları açıkça belirtmek sağlıklı ekip kültürünün temelidir."
+  },
+  {
+    "id": "mg50",
+    "category": "İş Etiği ve Ahilik",
+    "text": "Kayıt dışı (sigortasız) çalışmanın hem çalışan hem de devlet açısından yol açtığı en önemli olumsuzluk nedir?",
+    "options": [
+      "Üretim kalitesinin yükselmesi",
+      "İş güvenliğinin otomatik artması",
+      "Çalışanın daha fazla yasal izin kazanması",
+      "Çalışanın emeklilik, sağlık ve iş kazası güvencesinden mahrum kalması ve kamu vergi/prim kaybı oluşması"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sigortalı ve kayıtlı çalışma, sosyal güvenlik haklarının ve adil rekabetin temel güvencesidir."
+  },
+  {
+    "id": "mg51",
+    "category": "İletişim ve Girişimcilik",
+    "text": "İletişim sürecinin beş temel öğesi aşağıdakilerden hangisinde doğru sıralanmıştır?",
+    "options": [
+      "Plan - Bütçe - Vergi - Banka - Kredi",
+      "Satıcı - Kargo - Fatura - Depo - Raf",
+      "Kaynak (Gönderici) - Mesaj (İleti) - Kanal - Alıcı - Geri Bildirim (Dönüt)",
+      "Donanım - Kablo - Priz - Ekran - Yazıcı"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sağlıklı iletişim, göndericinin mesajı uygun kanalla alıcıya iletmesi ve alıcıdan geri bildirim almasıyla tamamlanır."
+  },
+  {
+    "id": "mg52",
+    "category": "İletişim ve Girişimcilik",
+    "text": "İletişimde karşıdaki kişinin sözünü kesmeden, göz teması kurarak ve söylediklerini anlamaya odaklanarak dinleme becerisine ne ad verilir?",
+    "options": [
+      "Seçici Duymazdan Gelme",
+      "Yargılayıcı Dinleme",
+      "Tek Taraflı Emir",
+      "Etkin (Aktif) Dinleme"
+    ],
+    "correctIndex": 3,
+    "explanation": "Etkin dinleme yanlış anlamaları azaltır, güven oluşturur ve iş yerinde sağlıklı iş birliği sağlar."
+  },
+  {
+    "id": "mg53",
+    "category": "İletişim ve Girişimcilik",
+    "text": "İş ortamında eleştiri veya sorun bildirirken suçlayıcı 'Sen dili' yerine yapıcı 'Ben dili' kullanmanın faydası nedir?",
+    "options": [
+      "Karşı tarafı savunmaya itmeden duygu ve beklentiyi açıkça ifade ederek çözüm odaklı iletişim kurması",
+      "Sorunu tamamen görmezden gelmesi",
+      "Karşı tarafı sertçe azarlaması",
+      "İletişimi tamamen kesmesi"
+    ],
+    "correctIndex": 0,
+    "explanation": "'Sürekli geç kalıyorsun' (Sen dili) yerine 'Toplantıya geç başlandığında planımız aksıyor' (Ben dili) yapıcıdır."
+  },
+  {
+    "id": "mg54",
+    "category": "İletişim ve Girişimcilik",
+    "text": "İletişimde jest, mimik, duruş, göz teması ve ses tonunu kapsayan iletişim türü hangisidir?",
+    "options": [
+      "Yazılı İletişim",
+      "Dijital Kodlama",
+      "Sözsüz İletişim (Beden Dili)",
+      "Resmi Yazışma"
+    ],
+    "correctIndex": 2,
+    "explanation": "Beden dili, yüz yüze iletişimde mesajın duygusal etkisinin büyük bölümünü oluşturur."
+  },
+  {
+    "id": "mg55",
+    "category": "İletişim ve Girişimcilik",
+    "text": "İş yerinde bir çatışma (anlaşmazlık) ortaya çıktığında en sağlıklı çözüm yaklaşımı hangisidir?",
+    "options": [
+      "İşi bırakıp iletişimi tamamen kesmek",
+      "Sorunu büyütüp gruplaşma oluşturmak",
+      "Kişilere değil soruna odaklanmak, her iki tarafı dinlemek ve ortak kazanç (kazan-kazan) çözümü aramak",
+      "Yüksek sesle baskı kurarak karşı tarafı susturmak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yapıcı çatışma yönetimi ekip verimliliğini korur ve farklı bakış açılarından daha iyi çözümler üretir."
+  },
+  {
+    "id": "mg56",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Mevcut fırsatları görerek yenilikçi bir fikir geliştiren, gerekli kaynakları bir araya getirip hesaplı risk alarak değer üreten kişiye ne ad verilir?",
+    "options": [
+      "Girişimci",
+      "Tüketici",
+      "Aracı",
+      "İzleyici"
+    ],
+    "correctIndex": 0,
+    "explanation": "Girişimcilik, yenilikçilik, risk yönetimi ve problem çözme becerisiyle ekonomik veya sosyal değer üretmektir."
+  },
+  {
+    "id": "mg57",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Yeni bir iş fikrinin hedeflerini, pazar analizini, pazarlama stratejisini, operasyonunu ve finansal öngörülerini içeren yazılı yol haritasına ne ad verilir?",
+    "options": [
+      "Garanti Belgesi",
+      "İş Planı (Business Plan)",
+      "Kullanım Kılavuzu",
+      "Stok Sayım Fişi"
+    ],
+    "correctIndex": 1,
+    "explanation": "İş planı, girişimin sürdürülebilirliğini test etmek ve yatırımcı/destek başvurusu yapmak için hazırlanır."
+  },
+  {
+    "id": "mg58",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Bir işletmenin veya projenin Güçlü Yönler, Zayıf Yönler, Fırsatlar ve Tehditlerini analiz eden stratejik yöntem hangisidir?",
+    "options": [
+      "SWOT (GZFT) Analizi",
+      "RAID Analizi",
+      "BIOS Analizi",
+      "SQL Analizi"
+    ],
+    "correctIndex": 0,
+    "explanation": "SWOT analizi iç faktörleri (Güçlü/Zayıf) ve dış faktörleri (Fırsat/Tehdit) değerlendirerek strateji belirler."
+  },
+  {
+    "id": "mg59",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Bir işletmenin ürün veya hizmetini kurmadan önce o ürünün teknik, ekonomik ve yasal olarak yapılabilir olup olmadığını araştırma çalışmasına ne denir?",
+    "options": [
+      "Fizibilite (Yapılabilirlik) Çalışması",
+      "Envanter Tasfiyesi",
+      "Fatura Kesimi",
+      "Reklam Kampanyası"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fizibilite etüdü, yatırım yapmadan önce kârlılık, pazar talebi ve teknik uygunluğu ölçerek zararı önler."
+  },
+  {
+    "id": "mg60",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Türkiye'de küçük ve orta ölçekli işletmeleri (KOBİ) ve yeni girişimcileri hibe, kredi ve eğitimlerle destekleyen kamu kurumu hangisidir?",
+    "options": [
+      "RTÜK",
+      "KOSGEB",
+      "TÜVTÜRK",
+      "AFAD"
+    ],
+    "correctIndex": 1,
+    "explanation": "KOSGEB, girişimcilik eğitimleri ve iş kurma/geliştirme destekleriyle KOBİ'lerin büyümesine katkı sunar."
+  },
+  {
+    "id": "mg61",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Bir girişimin veya ürünün hedef kitlesine odaklanarak yeni, özgün ve değer katan bir çözüm, yöntem veya ürün ortaya koymasına ne ad verilir?",
+    "options": [
+      "Arşivleme",
+      "İnovasyon (Yenilikçilik)",
+      "Taklitçilik",
+      "Bürokrasi"
+    ],
+    "correctIndex": 1,
+    "explanation": "İnovasyon yalnızca buluş yapmak değil, o yeniliği toplumsal veya ekonomik değere dönüştürmektir."
+  },
+  {
+    "id": "mg62",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Yeni bir buluşun üretme, kullanma ve satma hakkını belirli süreyle yalnızca buluş sahibine tanıyan resmi belge hangisidir?",
+    "options": [
+      "Patent (veya Faydalı Model)",
+      "Sürücü Belgesi",
+      "İkametgâh Belgesi",
+      "Vergi Levhası"
+    ],
+    "correctIndex": 0,
+    "explanation": "Patent, buluş sahiplerinin haklarını Türk Patent ve Marka Kurumu (TÜRKPATENT) aracılığıyla korur."
+  },
+  {
+    "id": "mg63",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Bir işletmenin ürün ve hizmetlerini diğer işletmelerinkinden ayırt etmeye yarayan isim, logo veya işaretin yasal olarak koruma altına alınmasına ne denir?",
+    "options": [
+      "Kira Sözleşmesi",
+      "Domain Silme",
+      "Stok Devri",
+      "Marka Tescili"
+    ],
+    "correctIndex": 3,
+    "explanation": "Marka tescili, ticari kimliğin taklit edilmesini önleyerek marka değerini yasal güvenceye alır."
+  },
+  {
+    "id": "mg64",
+    "category": "İletişim ve Girişimcilik",
+    "text": "İş başvurusunda adayın eğitim, deneyim, yetkinlik ve iletişim bilgilerini düzenli ve öz biçimde sunduğu belgeye ne ad verilir?",
+    "options": [
+      "Dekont",
+      "Özgeçmiş (CV)",
+      "İrsaliye",
+      "Vekâletname"
+    ],
+    "correctIndex": 1,
+    "explanation": "İyi hazırlanmış bir CV açık, dürüst, imla hatasız ve başvurulan pozisyona uygun yetkinlikleri öne çıkarır."
+  },
+  {
+    "id": "mg65",
+    "category": "İletişim ve Girişimcilik",
+    "text": "İş görüşmesine (mülakata) hazırlanan bir adayın yapması gereken en doğru davranış hangisidir?",
+    "options": [
+      "Görüşme boyunca telefonla ilgilenmek",
+      "Başvurulan kurum hakkında ön araştırma yapmak, görüşmeye zamanında ve özenli gitmek, soruları açık ve dürüst yanıtlamak",
+      "Özgeçmişinde sahip olmadığı becerileri varmış gibi yazmak",
+      "Görüşmeye geç gidip kurumu hiç araştırmamak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hazırlıklı, samimi ve profesyonel tutum iş görüşmelerinde olumlu izlenim oluşturur."
+  },
+  {
+    "id": "mg66",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Bir ekipte ortak bir hedefe ulaşmak için görevlerin yeteneklere göre paylaşılması ve üyelerin birbirini desteklemesine ne ad verilir?",
+    "options": [
+      "Bireysel Rekabet",
+      "İzolasyon",
+      "Tekelleşme",
+      "Takım Çalışması (Ekip Ruhu)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Takım çalışması sinerji oluşturarak bireylerin tek başına ulaşabileceğinden daha yüksek başarı sağlar."
+  },
+  {
+    "id": "mg67",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Ekip içinde yeni fikirler üretmek için herkesin eleştirilme korkusu olmadan aklına gelen fikirleri serbestçe söylediği yaratıcı düşünme tekniği hangisidir?",
+    "options": [
+      "Beyin Fırtınası (Brainstorming)",
+      "Tekdüze Anlatım",
+      "Sorgulama",
+      "Denetim"
+    ],
+    "correctIndex": 0,
+    "explanation": "Beyin fırtınasında önce çok sayıda fikir toplanır, değerlendirme ve eleme aşaması daha sonra yapılır."
+  },
+  {
+    "id": "mg68",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Kurumsal bir e-posta yazarken dikkat edilmesi gereken nezaket ve profesyonellik kuralı hangisidir?",
+    "options": [
+      "Argo ifadeler ve kısaltmalar kullanmak",
+      "Tüm metni BÜYÜK HARFLE ve konu başlığı boş bırakarak göndermek",
+      "Anlaşılır bir konu başlığı yazmak, uygun hitapla başlamak, mesajı kısa-net tutmak ve ad-iletişim bilgisiyle imzalamak",
+      "Ek dosyayı eklemeyi unutup açıklama yazmamak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tamamı büyük harf yazmak dijital iletişimde bağırma anlamına gelir; açık ve saygılı üslup esastır."
+  },
+  {
+    "id": "mg69",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Girişimcilikte bir ürünün temel özellikleriyle en hızlı ve düşük maliyetle test edilmek üzere hazırlanan ilk çalışan örneğine ne ad verilir?",
+    "options": [
+      "Kapanış Bilançosu",
+      "Prototip / MVP (Minimum Uygulanabilir Ürün)",
+      "Seri Üretim Bandı",
+      "Hurda Ürün"
+    ],
+    "correctIndex": 1,
+    "explanation": "Prototip ve MVP, büyük yatırım yapmadan önce müşteri geri bildirimi alarak ürünü iyileştirmeyi sağlar."
+  },
+  {
+    "id": "mg70",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Müşteri memnuniyeti yüksek bir işletmede şikâyet bildiren bir müşteriye nasıl yaklaşılmalıdır?",
+    "options": [
+      "Müşteri sakinlikle ve empatiyle dinlenmeli, sorun kayıt altına alınıp en kısa sürede yapıcı çözüm sunulmalıdır.",
+      "Şikâyet görmezden gelinmelidir.",
+      "Müşteriyle tartışılıp hatalı olduğu iddia edilmelidir.",
+      "Müşterinin telefonu yüzüne kapatılmalıdır."
+    ],
+    "correctIndex": 0,
+    "explanation": "Şikâyetler, ürün ve hizmet kalitesini geliştirmek için değerli birer geri bildirim fırsatıdır."
+  },
+  {
+    "id": "mg71",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Problem çözme sürecinin ilk ve en önemli adımı aşağıdakilerden hangisidir?",
+    "options": [
+      "Sorunu ertelemek",
+      "Sorumluyu cezalandırmak",
+      "Problemi doğru ve net bir şekilde tanımlamak",
+      "Rastgele bir çözümü hemen uygulamak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Doğru tanımlanmamış bir problem için üretilen çözümler kalıcı sonuç vermez."
+  },
+  {
+    "id": "mg72",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Kâr amacı gütmekten ziyade toplumsal, çevresel veya eğitsel bir sorunu yenilikçi ve sürdürülebilir yöntemlerle çözmeyi hedefleyen girişimcilik türü hangisidir?",
+    "options": [
+      "Döviz Alım Satımı",
+      "Borsa Spekülasyonu",
+      "Toptan Ticaret",
+      "Sosyal Girişimcilik"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sosyal girişimciler toplumsal fayda ve sürdürülebilir etki üretmeyi merkeze alır."
+  },
+  {
+    "id": "mg73",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Bir sunum yaparken dinleyicilerin ilgisini canlı tutmak için aşağıdakilerden hangisi DOĞRUDUR?",
+    "options": [
+      "Çok küçük okunaksız yazı tipleri seçmek",
+      "Slaytlarda kısa anahtar noktalar ve görseller kullanmak, göz teması kurarak kendi cümleleriyle anlatmak",
+      "Süreyi kontrol etmeden konudan uzaklaşmak",
+      "Slaytları uzun paragraflarla doldurup ekrana dönerek baştan sona okumak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Etkili sunum sade görseller, güçlü göz teması, doğru ses tonu ve iyi zaman yönetimiyle yapılır."
+  },
+  {
+    "id": "mg74",
+    "category": "İletişim ve Girişimcilik",
+    "text": "Girişimcilikte 'Pazar Araştırması' yapılmasının temel sebebi nedir?",
+    "options": [
+      "Müşteri ihtiyaçlarını, hedef kitleyi, rakipleri ve fiyat beklentisini bilimsel verilerle öğrenmek",
+      "Vergi ödememek için yol aramak",
+      "Yalnızca logo rengini belirlemek",
+      "Çalışan sayısını gizlemek"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pazar araştırması doğru ürünü doğru hedef kitleye ve doğru fiyatla sunmayı sağlar."
+  },
+  {
+    "id": "mg75",
+    "category": "İletişim ve Girişimcilik",
+    "text": "İletişimde 'Ön Yargı'nın yarattığı en büyük engel nedir?",
+    "options": [
+      "Geri bildirimi artırması",
+      "Empatiyi güçlendirmesi",
+      "Karşıdaki kişiyi dinlemeden kalıp yargılarla değerlendirerek doğru anlaşılmayı ve iş birliğini bozması",
+      "İletişimi hızlandırması"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ön yargılar objektif dinlemeyi engeller ve ekip içi güveni zedeler."
+  },
+  {
+    "id": "mg76",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Doğal kaynakları gelecek nesillerin ihtiyaçlarını tehlikeye atmadan dengeli ve bilinçli kullanma anlayışına ne ad verilir?",
+    "options": [
+      "Sürdürülebilirlik (Sürdürülebilir Kalkınma)",
+      "Plansız Büyüme",
+      "Tek Kullanımlık Üretim",
+      "Hızlı Tüketim"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sürdürülebilirlik; ekonomik kalkınma, toplumsal refah ve çevre korumanın dengeli biçimde yürütülmesidir."
+  },
+  {
+    "id": "mg77",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Sıfır Atık yaklaşımında atık yönetiminin en öncelikli adımı hangisidir?",
+    "options": [
+      "Atıkları doğaya rastgele bırakmak",
+      "Yalnızca depolama alanını büyütmek",
+      "Tüm atıkları tek poşette yakmak",
+      "Atığın oluşmasını kaynağında önlemek ve azaltmak"
+    ],
+    "correctIndex": 3,
+    "explanation": "Atık hiyerarşisinde ilk adım önleme/azaltma, ardından yeniden kullanım ve geri dönüşümdür."
+  },
+  {
+    "id": "mg78",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Ömrünü tamamlamış bilgisayar, monitör, akü, pil ve anakart gibi atıklara ne ad verilir ve nasıl bertaraf edilmelidir?",
+    "options": [
+      "Normal evsel çöp; yakılarak yok edilmelidir.",
+      "Organik atık; toprağa gömülmelidir.",
+      "Elektronik Atık (E-Atık); ağır metal içerdiği için evsel çöpe atılmamalı, lisanslı e-atık geri dönüşüm noktalarına teslim edilmelidir.",
+      "Kâğıt atığı; mavi kutuya atılmalıdır."
+    ],
+    "correctIndex": 2,
+    "explanation": "E-atıklar kurşun, cıva ve kadmiyum gibi zehirli maddeler içerir; kontrollü geri dönüşümle doğaya zarar vermesi önlenir."
+  },
+  {
+    "id": "mg79",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Sıfır Atık renk kodlamasında 'Mavi' geri dönüşüm kutusuna hangi atıklar atılır?",
+    "options": [
+      "Cam şişeler",
+      "Kâğıt ve karton atıklar",
+      "Organik yemek artıkları",
+      "Atık piller"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sıfır Atık sisteminde Mavi = Kâğıt, Sarı = Plastik, Yeşil = Cam, Gri = Metal, Kahverengi = Organik atıktır."
+  },
+  {
+    "id": "mg80",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Sıfır Atık renk kodlamasında 'Sarı' geri dönüşüm kutusu hangi atık türü için ayrılmıştır?",
+    "options": [
+      "Plastik atıklar",
+      "Cam atıklar",
+      "Ağaç dalları",
+      "Tıbbi atıklar"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sarı kutular plastik şişe, ambalaj ve benzeri geri dönüştürülebilir plastik atıklar için kullanılır."
+  },
+  {
+    "id": "mg81",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Bir bireyin veya kurumun enerji tüketimi, ulaşım ve üretim faaliyetleri sonucu atmosfere saldığı toplam sera gazı miktarını ifade eden kavram hangisidir?",
+    "options": [
+      "Verimlilik Oranı",
+      "Karbon Ayak İzi",
+      "Bant Genişliği",
+      "Dijital İmza"
+    ],
+    "correctIndex": 1,
+    "explanation": "Enerji tasarrufu, toplu taşıma ve yenilenebilir enerji kullanımı karbon ayak izini azaltır."
+  },
+  {
+    "id": "mg82",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Aşağıdakilerden hangisi yenilenebilir (temiz) enerji kaynaklarına örnektir?",
+    "options": [
+      "Kömür ve Linyit",
+      "Petrol ve Motorin",
+      "Güneş, Rüzgâr, Hidroelektrik ve Jeotermal enerji",
+      "Doğal Gaz"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fosil yakıtlar tükenir ve karbon salımı yüksektir; güneş ve rüzgâr yenilenebilir temiz enerji kaynaklarıdır."
+  },
+  {
+    "id": "mg83",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Bilgisayar laboratuvarında enerji tasarrufu (Yeşil Bilişim) sağlamak için yapılabilecek en etkili uygulama hangisidir?",
+    "options": [
+      "Her belgeyi gereksiz yere kâğıda basmak",
+      "Kullanılmayan bilgisayar ve monitörleri kapatmak, güç tasarrufu (uyku) modunu etkinleştirmek ve çift taraflı baskı almak",
+      "Tüm bilgisayarları gece gündüz tam güçte açık bırakmak",
+      "Ekran parlaklığını sürekli %100'de tutmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yeşil Bilişim uygulamaları hem elektrik maliyetini düşürür hem de çevreye verilen zararı azaltır."
+  },
+  {
+    "id": "mg84",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Kalite yönetiminde sürekli iyileştirme döngüsü olarak bilinen 'PUKÖ (PDCA)' adımlarının doğru açılımı hangisidir?",
+    "options": [
+      "Pazarla - Ulaş - Kazan - Öde",
+      "Paylaş - Unut - Kapat - Ötele",
+      "Parçala - Uzat - Kes - Ölç",
+      "Planla - Uygula - Kontrol Et - Önlem Al"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deming döngüsü (PUKÖ/PDCA), süreçlerin sistematik olarak sürekli iyileştirilmesini sağlar."
+  },
+  {
+    "id": "mg85",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Bir ürün veya hizmetin belirlenen ihtiyaç ve beklentileri karşılama derecesine ne ad verilir?",
+    "options": [
+      "Kalite",
+      "Maliyet",
+      "Stok",
+      "Ağırlık"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kalite, ürün veya hizmetin standartlara ve müşteri beklentilerine uygunluk düzeyidir."
+  },
+  {
+    "id": "mg86",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Uluslararası Kalite Yönetim Sistemi standardı olarak tüm dünyada kabul gören ISO belgesi hangisidir?",
+    "options": [
+      "ISO 9001",
+      "ISO 45001 (İSG)",
+      "ISO 27001 (Bilgi Güvenliği)",
+      "ISO 14001 (Çevre)"
+    ],
+    "correctIndex": 0,
+    "explanation": "ISO 9001 Kalite, ISO 14001 Çevre, ISO 45001 İSG, ISO 27001 ise Bilgi Güvenliği Yönetim Sistemi standardıdır."
+  },
+  {
+    "id": "mg87",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Bilgi Güvenliği Yönetim Sistemi için uluslararası standart hangisidir?",
+    "options": [
+      "CE Oyuncak",
+      "ISO 9001",
+      "TSE Gıda",
+      "ISO/IEC 27001"
+    ],
+    "correctIndex": 3,
+    "explanation": "ISO/IEC 27001, kurumların bilgi varlıklarını sistematik risk yönetimiyle korumasını standartlaştırır."
+  },
+  {
+    "id": "mg88",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Türkiye'de ürün ve hizmetlerin ulusal standartlara uygunluğunu belirleyip belgelendiren kuruluş hangisidir?",
+    "options": [
+      "TÜİK",
+      "BDDK",
+      "RTÜK",
+      "TSE (Türk Standardları Enstitüsü)"
+    ],
+    "correctIndex": 3,
+    "explanation": "TSE, üretim ve hizmet sektöründe standartların hazırlanması ve uygunluk belgelendirmesinden sorumludur."
+  },
+  {
+    "id": "mg89",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Ürünlerin Avrupa Birliği teknik mevzuatına, sağlık, güvenlik ve çevre koruma şartlarına uygun olduğunu gösteren işaret hangisidir?",
+    "options": [
+      "QR Kod",
+      "Barkod",
+      "TM İşareti",
+      "CE İşareti"
+    ],
+    "correctIndex": 3,
+    "explanation": "CE işareti ürünün temel güvenlik ve çevre gereksinimlerini karşıladığını ve serbest dolaşıma uygun olduğunu bildirir."
+  },
+  {
+    "id": "mg90",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Verimlilik (Productivity) kavramı en basit hâliyle hangi oranla ifade edilir?",
+    "options": [
+      "Çalışma Saati / Tatil Günü",
+      "Toplam Zarar / Toplam Gider",
+      "Hata Sayısı / Ürün Sayısı",
+      "Elde Edilen Çıktı / Kullanılan Girdi (Emek, zaman, malzeme)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Verimlilik, aynı kaynakla daha fazla ve kaliteli çıktı üretmek ya da aynı çıktıyı daha az kaynakla elde etmektir."
+  },
+  {
+    "id": "mg91",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Zaman yönetiminde görevleri 'Acil ve Önemli' kriterlerine göre 4 bölgeye ayırarak önceliklendiren yöntem hangisidir?",
+    "options": [
+      "Periyodik Tablo",
+      "Eisenhower Matrisi (Önemli-Acil Matrisi)",
+      "Ohm Yasası",
+      "Pisagor Teoremi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Eisenhower Matrisi önce 'Acil ve Önemli' işleri yapmayı, 'Önemli ama Acil Olmayan' işleri ise planlamayı önerir."
+  },
+  {
+    "id": "mg92",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Proje yönetiminde iş paketlerini, başlangıç-bitiş tarihlerini ve sürelerini yatay çubuklar hâlinde zaman çizelgesinde gösteren araç hangisidir?",
+    "options": [
+      "Akış Şeması",
+      "Gantt Şeması",
+      "Elektrik Devre Şeması",
+      "Pasta Grafiği"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gantt şeması bir projenin hangi aşamada olduğunu ve görevlerin takvimini görsel olarak takip etmeyi sağlar."
+  },
+  {
+    "id": "mg93",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Hedef belirlemede kullanılan 'SMART' kriterleri bir hedefin hangi özelliklere sahip olmasını ister?",
+    "options": [
+      "Belirli, Ölçülebilir, Ulaşılabilir, Gerçekçi (İlgili) ve Zaman Sınırlı",
+      "Yalnızca sözlü ve tarihsiz",
+      "Belirsiz, Sınırsız, Gizli ve Rastgele",
+      "Ölçülemez ve çok karmaşık"
+    ],
+    "correctIndex": 0,
+    "explanation": "SMART hedefler (Specific, Measurable, Achievable, Relevant, Time-bound) planlama ve başarı takibini somutlaştırır."
+  },
+  {
+    "id": "mg94",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Bir işletmede üretilen veya satılan ham madde, yarı mamul ve ürünlerin mevcut miktarlarının düzenli takibine ne ad verilir?",
+    "options": [
+      "Sunum Tasarımı",
+      "Stok / Envanter Yönetimi",
+      "Ağ Yönetimi",
+      "Halkla İlişkiler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Etkin stok yönetimi hem malzeme tükenmesini hem de gereksiz depolama maliyetini önler."
+  },
+  {
+    "id": "mg95",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Üretimde sıfır hata ve israfı (zaman, malzeme, hareket israfı) ortadan kaldırmayı hedefleyen yönetim yaklaşımı hangisidir?",
+    "options": [
+      "Aşırı Stoklama",
+      "Plansız Üretim",
+      "Rastgele Denetim",
+      "Yalın Üretim (Lean Manufacturing)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yalın üretim, müşteriye değer katmayan her türlü israfı ayıklayarak kalite ve hızı artırır."
+  },
+  {
+    "id": "mg96",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Toplam Kalite Yönetiminin (TKY) temel felsefesi aşağıdakilerden hangisidir?",
+    "options": [
+      "Müşteri geri bildirimlerinin dikkate alınmaması",
+      "Kalitenin yalnızca denetim biriminin değil, üst yönetimden en alt kademeye tüm çalışanların ortak sorumluluğu olması",
+      "Sadece en ucuz malzemenin kullanılması",
+      "Kalitenin sadece son kontrolde kusurlu ürünleri ayırmakla sınırlı olması"
+    ],
+    "correctIndex": 1,
+    "explanation": "Toplam Kalite Yönetimi, tüm çalışanların katılımıyla süreç odaklı sürekli iyileştirmeyi esas alır."
+  },
+  {
+    "id": "mg97",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Atık pillerin normal çöp kutularına atılmayıp ayrı toplanmasının çevre açısından en kritik sebebi nedir?",
+    "options": [
+      "Pillerin kağıt gibi erimesi",
+      "Pillerin çok ağır olması",
+      "Pillerin kötü kokması",
+      "İçerdikleri cıva, kurşun ve kadmiyum gibi ağır metallerin toprağa ve yeraltı sularına karışarak canlıları zehirlemesini önlemek"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tek bir atık pil bile metrekarelerce toprağı ve binlerce litre suyu kirletebilir; mutlaka pil kutusuna atılmalıdır."
+  },
+  {
+    "id": "mg98",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Kısa ve odaklanmış çalışma bloklarıyla (ör. 25 dakika çalışma + 5 dakika mola) dikkati koruyan zaman yönetimi tekniği hangisidir?",
+    "options": [
+      "Pomodoro Tekniği",
+      "SWOT Analizi",
+      "Kapsülleme",
+      "RAID Tekniği"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pomodoro tekniği zihinsel yorgunluğu azaltarak odaklanma ve verimli çalışma alışkanlığı kazandırır."
+  },
+  {
+    "id": "mg99",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Bir iş planında projenin gelir-gider dengesini ve kaynakların nasıl harcanacağını önceden belirleyen finansal tabloya ne ad verilir?",
+    "options": [
+      "Kullanıcı Sözleşmesi",
+      "İş Güvenliği Talimatı",
+      "Bütçe Planı",
+      "Hata Günlüğü"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bütçe planlaması harcamaların kontrol altında tutulmasını ve projenin mali sürdürülebilirliğini sağlar."
+  },
+  {
+    "id": "mg100",
+    "category": "Çevre, Kalite ve Planlama",
+    "text": "Bir arıza veya kalite sorununun yalnızca yüzeysel belirtisini değil, asıl kaynağını bulmak için art arda 'Neden?' sorusunu sorma yöntemine ne ad verilir?",
+    "options": [
+      "Kaba Kuvvet",
+      "Göz Ardı Etme",
+      "Kök Neden Analizi (5 Neden / Balık Kılçığı Tekniği)",
+      "Rastgele Tahmin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kök neden analizi sorunun tekrar etmesini önleyecek kalıcı çözümler geliştirilmesini sağlar."
+  }
+]

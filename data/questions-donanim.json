@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "hd1",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Bilgisayarda aritmetik ve mantıksal işlemleri gerçekleştirerek tüm donanım birimlerini yöneten ana bileşen aşağıdakilerden hangisidir?",
+    "options": [
+      "Merkezi İşlem Birimi (CPU)",
+      "Güç Kaynağı (PSU)",
+      "Optik Sürücü",
+      "Sabit Disk (HDD)"
+    ],
+    "correctIndex": 0,
+    "explanation": "CPU (Merkezi İşlem Birimi), bilgisayardaki hesaplama, karar verme ve kontrol işlemlerini yürüten temel bileşendir."
+  },
+  {
+    "id": "hd2",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "İşlemci (CPU) içinde toplama, çıkarma, çarpma ve karşılaştırma gibi işlemleri yürüten birim aşağıdakilerden hangisidir?",
+    "options": [
+      "ALU (Aritmetik Mantık Birimi)",
+      "BIOS Yöneticisi",
+      "VRM Devresi",
+      "CMOS Pili"
+    ],
+    "correctIndex": 0,
+    "explanation": "ALU (Arithmetic Logic Unit), işlemcinin aritmetik ve mantıksal işlemleri gerçekleştiren alt birimidir."
+  },
+  {
+    "id": "hd3",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "İşlemcinin sık kullandığı komut ve verilere RAM'den çok daha hızlı erişmesini sağlayan, işlemci içinde yer alan yüksek hızlı bellek türü hangisidir?",
+    "options": [
+      "Önbellek (Cache — L1/L2/L3)",
+      "Sanal Bellek (Pagefile)",
+      "DVD-ROM Bellek",
+      "Manyetik Şerit Bellek"
+    ],
+    "correctIndex": 0,
+    "explanation": "L1, L2 ve L3 önbellekler (Cache) SRAM yapısındadır ve işlemcinin bekleme süresini azaltır."
+  },
+  {
+    "id": "hd4",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Bilgisayarın tüm dahili bileşenlerinin (CPU, RAM, ekran kartı, depolama) üzerine takıldığı ve aralarında veri iletişimi sağladığı ana devre kartı hangisidir?",
+    "options": [
+      "Ağ Kartı (NIC)",
+      "Anakart (Motherboard)",
+      "TV Kartı",
+      "Ses Kartı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Anakart, işlemci, bellek, genişleme yuvaları ve veri yollarını birleştiren temel baskılı devre kartıdır."
+  },
+  {
+    "id": "hd5",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Anakart üzerinde işlemcinin fiziksel olarak yerleştirildiği bağlantı yuvasına ne ad verilir?",
+    "options": [
+      "DIMM Yuvası",
+      "RJ-45 Jakı",
+      "SATA Portu",
+      "CPU Soketi (LGA / AM4 / AM5 vb.)"
+    ],
+    "correctIndex": 3,
+    "explanation": "İşlemciler anakarta kendi mimarisine uygun soket (LGA, PGA/AM4 vb.) üzerinden takılır."
+  },
+  {
+    "id": "hd6",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "LGA (Land Grid Array) işlemci soketi yapısının temel özelliği aşağıdakilerden hangisidir?",
+    "options": [
+      "İşlemci anakarta lehimlidir ve sökülemez.",
+      "Sadece kablosuz bağlantı ile veri aktarır.",
+      "Pinler yalnızca bellek modüllerinde bulunur.",
+      "Bağlantı pinleri işlemcinin altında değil anakart soketi üzerinde bulunur."
+    ],
+    "correctIndex": 3,
+    "explanation": "LGA yapısında pinler anakart soketindedir; işlemci altında düz bakır temas noktaları yer alır."
+  },
+  {
+    "id": "hd7",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "İşlemci ile soğutucu blok arasına sürülen termal macunun temel görevi nedir?",
+    "options": [
+      "İşlemcinin saat hızını doğrudan iki katına çıkarmak",
+      "Elektrik akımını soğutucu fana aktarmak",
+      "Yüzeyler arasındaki mikroskobik hava boşluklarını doldurarak ısı iletimini artırmak",
+      "İşlemciyi anakarta kalıcı olarak yapıştırmak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Termal macun, metal yüzeylerdeki hava boşluklarını kapatıp işlemci ısısının soğutucuya verimli aktarılmasını sağlar."
+  },
+  {
+    "id": "hd8",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Anakart form faktörleri arasında masaüstü bilgisayarlarda en yaygın kullanılan tam boyutlu standart hangisidir?",
+    "options": [
+      "SATA",
+      "HDMI",
+      "USB-C",
+      "ATX (Advanced Technology eXtended)"
+    ],
+    "correctIndex": 3,
+    "explanation": "ATX, masaüstü anakart ve kasalarda en yaygın standarttır; Micro-ATX ve Mini-ITX daha kompakt türevleridir."
+  },
+  {
+    "id": "hd9",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Mini-ITX anakart form faktörünün standart ATX anakarta göre temel farkı nedir?",
+    "options": [
+      "İşlemci kullanmadan çalışabilmesi",
+      "Yalnızca sunucu raflarında kullanılabilmesi",
+      "Güç kaynağına ihtiyaç duymaması",
+      "Çok daha küçük boyutlu olup daha az genişleme (PCIe/RAM) yuvası barındırması"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mini-ITX (170x170 mm) kompakt kasalar için tasarlanmıştır ve genelde 1 PCIe ile 2 RAM yuvasına sahiptir."
+  },
+  {
+    "id": "hd10",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Anakart üzerinde ekran kartlarının takıldığı yüksek bant genişlikli genişleme yuvası hangisidir?",
+    "options": [
+      "PCI Express (PCIe) x16",
+      "PS/2",
+      "IDE / PATA",
+      "AGP 1x"
+    ],
+    "correctIndex": 0,
+    "explanation": "Modern ekran kartları yüksek veri aktarım hızı sunan PCIe x16 yuvasına takılır."
+  },
+  {
+    "id": "hd11",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Anakart üzerindeki yonga setinin (Chipset) temel görevi aşağıdakilerden hangisidir?",
+    "options": [
+      "Monitör parlaklığını mekanik olarak ayarlamak",
+      "Kasadaki tozları filtrelemek",
+      "İşlemci ile bellek, depolama, PCIe ve çevre birimleri arasındaki veri trafiğini yönetmek",
+      "Yalnızca ses sinyallerini yükseltmek"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yonga seti, anakarttaki bileşenlerin birbiriyle uyumlu ve hızlı haberleşmesini sağlayan kontrol merkezidir."
+  },
+  {
+    "id": "hd12",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "İşlemcinin saniyede gerçekleştirebildiği saat döngüsü sayısını ifade eden ölçü birimi hangisidir?",
+    "options": [
+      "Desibel (dB)",
+      "Lümen (lm)",
+      "Watt (W)",
+      "Hertz (GHz — Gigahertz)"
+    ],
+    "correctIndex": 3,
+    "explanation": "İşlemci saat frekansı GHz cinsinden ölçülür; 1 GHz saniyede 1 milyar saat döngüsünü ifade eder."
+  },
+  {
+    "id": "hd13",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Çok çekirdekli (Multi-Core) bir işlemcinin tek çekirdekli işlemciye göre en büyük avantajı nedir?",
+    "options": [
+      "Anakart olmadan çalışabilmesi",
+      "Birden fazla iş parçacığını ve görevi aynı anda paralel olarak işleyebilmesi",
+      "Elektrik kesildiğinde verileri kalıcı saklaması",
+      "RAM ihtiyacını tamamen ortadan kaldırması"
+    ],
+    "correctIndex": 1,
+    "explanation": "Çok çekirdekli işlemciler paralel işlem yeteneği sayesinde çoklu görev ve ağır uygulamalarda yüksek performans sunar."
+  },
+  {
+    "id": "hd14",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "İşlemcinin bir fiziksel çekirdeğinin işletim sistemine iki mantıksal iş parçacığı gibi görünerek paralel verimliliği artırması teknolojisine ne ad verilir?",
+    "options": [
+      "RAID 0",
+      "SMT / Hyper-Threading",
+      "BIOS Flashback",
+      "DHCP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hyper-Threading (Intel) / SMT (AMD), tek fiziksel çekirdeğin boş kaynaklarını ikinci bir iş parçacığı için değerlendirir."
+  },
+  {
+    "id": "hd15",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "İşlemcinin içinde yer alan ve anlık olarak işlenen komut ile verileri geçici tutan en hızlı küçük bellek hücrelerine ne ad verilir?",
+    "options": [
+      "Sabit Disk Plakaları",
+      "Optik Sektörler",
+      "Harici Flash Bellek",
+      "Kaydediciler (Registers)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kaydediciler (Registers) CPU çekirdeğinin içindedir ve L1 önbellekten bile daha hızlı erişim süresine sahiptir."
+  },
+  {
+    "id": "hd16",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Anakart üzerindeki VRM (Voltage Regulator Module) devresinin görevi nedir?",
+    "options": [
+      "Kablosuz ağ sinyali yaymak",
+      "Ses çıkışını optik sinyale çevirmek",
+      "Sabit diskteki dosyaları şifrelemek",
+      "Güç kaynağından gelen 12V gerilimi işlemcinin ihtiyaç duyduğu düşük ve kararlı gerilime dönüştürmek"
+    ],
+    "correctIndex": 3,
+    "explanation": "VRM fazları, işlemciye hassas ve temiz voltaj sağlayarak sistem kararlılığını korur."
+  },
+  {
+    "id": "hd17",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "3D grafik işleme, oyunlar ve yapay zekâ hesaplamalarında binlerce paralel çekirdeğiyle yüksek performans sunan donanım hangisidir?",
+    "options": [
+      "Modem",
+      "GPU (Grafik İşlem Birimi / Ekran Kartı)",
+      "Faks Kartı",
+      "Ses Kartı"
+    ],
+    "correctIndex": 1,
+    "explanation": "GPU, paralel matematiksel işlemleri aynı anda yürüterek görüntü işleme ve yapay zekâ yüklerini hızlandırır."
+  },
+  {
+    "id": "hd18",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "İşlemci içerisine dahili olarak yerleştirilmiş ve ayrı bir ekran kartı olmadan görüntü alınmasını sağlayan grafik birimine ne ad verilir?",
+    "options": [
+      "Entegre GPU (iGPU / APU)",
+      "Harici RAID Denetleyici",
+      "CMOS Yonga",
+      "Northbridge Fanı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Entegre GPU (iGPU), işlemci yongasında bulunur ve anakartın görüntü çıkışlarından monitöre sinyal verir."
+  },
+  {
+    "id": "hd19",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "TDP (Thermal Design Power) değeri bir işlemci veya ekran kartı hakkında hangi bilgiyi verir?",
+    "options": [
+      "Bileşenin yük altında üreteceği ısı miktarını ve soğutma sisteminin dağıtması gereken ısı kapasitesini (Watt)",
+      "Bileşenin garanti süresini",
+      "Bileşenin toplam depolama kapasitesini",
+      "İşlemcinin desteklediği maksimum ekran çözünürlüğünü"
+    ],
+    "correctIndex": 0,
+    "explanation": "TDP, soğutucu seçimi için kritik olan ve bileşenin yaydığı termal gücü Watt cinsinden gösteren değerdir."
+  },
+  {
+    "id": "hd20",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Anakart üzerinde kasa ön panelindeki güç düğmesi, reset düğmesi ve HDD LED kablolarının bağlandığı pin grubuna ne ad verilir?",
+    "options": [
+      "CPU_FAN",
+      "PCIe_x1",
+      "F_PANEL (Ön Panel Bağlantı Pinleri)",
+      "SATA_0"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kasa ön panelindeki POWER SW, RESET SW ve LED kabloları anakartın F_PANEL başlığına takılır."
+  },
+  {
+    "id": "hd21",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "İşlemci soğutucu fanının kablosu anakart üzerinde öncelikle hangi başlığa takılmalıdır?",
+    "options": [
+      "CPU_FAN",
+      "SYS_LED",
+      "USB_20",
+      "AUDIO_FP"
+    ],
+    "correctIndex": 0,
+    "explanation": "CPU_FAN başlığı işlemci sıcaklığına göre fan hızını (PWM) otomatik ayarlar ve fan durduğunda uyarı verir."
+  },
+  {
+    "id": "hd22",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Bilgisayarda 'Veri Yolu (Bus)' kavramı aşağıdakilerden hangisini ifade eder?",
+    "options": [
+      "Monitörün ayak standını",
+      "Kasanın metal dış çerçevesini",
+      "Güç kablosunun priz ucunu",
+      "Anakart bileşenleri arasında veri, adres ve kontrol sinyallerini taşıyan elektriksel iletim hatlarını"
+    ],
+    "correctIndex": 3,
+    "explanation": "Veri, adres ve kontrol yolları (Bus), CPU, bellek ve giriş/çıkış birimleri arasında iletişimi sağlar."
+  },
+  {
+    "id": "hd23",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Anakartın kasa metaline doğrudan temas ederek kısa devre yapmasını önlemek için montajda kullanılan ara parçalara ne ad verilir?",
+    "options": [
+      "Kablo kelepçeleri",
+      "SATA kilitleri",
+      "Yükseltme vidaları (Standoff)",
+      "Termal pedler"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pirinç/metal yükseltme vidaları anakartı kasa sacından ayırarak lehim noktalarının kısa devre olmasını engeller."
+  },
+  {
+    "id": "hd24",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "İşlemcinin fabrika çıkışı belirlenen saat hızının üzerinde çalıştırılması işlemine ne ad verilir?",
+    "options": [
+      "Disk Birleştirme (Defrag)",
+      "Biçimlendirme (Format)",
+      "Hız Aşırtma (Overclocking)",
+      "Bölümleme (Partitioning)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Overclocking, uygun soğutma ve anakart desteğiyle bileşeni standart frekansının üzerinde çalıştırmaktır."
+  },
+  {
+    "id": "hd25",
+    "category": "Temel Bileşenler (CPU/Anakart)",
+    "text": "Anakart üzerindeki PCIe x1 yuvalarına genellikle hangi tür genişleme kartları takılır?",
+    "options": [
+      "Güç kaynağı üniteleri",
+      "Ses kartı, ağ kartı (Wi-Fi/Ethernet) veya USB genişleme kartları",
+      "Yalnızca işlemciler",
+      "DDR5 RAM modülleri"
+    ],
+    "correctIndex": 1,
+    "explanation": "PCIe x1 yuvaları orta düzey bant genişliği gerektiren ağ, ses ve yakalama kartları için kullanılır."
+  },
+  {
+    "id": "hd26",
+    "category": "Bellek ve Depolama",
+    "text": "Elektrik kesildiğinde içindeki verilerin silindiği, çalışan program ve verilerin geçici olarak tutulduğu bellek türü hangisidir?",
+    "options": [
+      "ROM",
+      "Blu-ray Disk",
+      "SSD",
+      "RAM (Rastgele Erişimli Bellek)"
+    ],
+    "correctIndex": 3,
+    "explanation": "RAM uçucu (volatile) bellektir; güç kesildiğinde içeriği silinir ancak işlemciye çok hızlı erişim sunar."
+  },
+  {
+    "id": "hd27",
+    "category": "Bellek ve Depolama",
+    "text": "Bilgisayar kapalıyken bile içindeki temel başlangıç yazılımlarını saklayan salt okunur/kalıcı bellek türü hangisidir?",
+    "options": [
+      "SRAM Register",
+      "DRAM",
+      "ROM (Salt Okunur Bellek / Flash ROM)",
+      "L1 Önbellek"
+    ],
+    "correctIndex": 2,
+    "explanation": "ROM, güç kesildiğinde verilerini kaybetmeyen kalıcı bellektir; BIOS/UEFI yazılımı bu bellek yongasında saklanır."
+  },
+  {
+    "id": "hd28",
+    "category": "Bellek ve Depolama",
+    "text": "Masaüstü bilgisayarlarda kullanılan standart RAM modülü fiziksel form faktörü hangisidir?",
+    "options": [
+      "SO-DIMM",
+      "2.5 inç SATA",
+      "M.2 2280",
+      "DIMM"
+    ],
+    "correctIndex": 3,
+    "explanation": "Masaüstü bilgisayarlarda uzun yapılı DIMM, dizüstü bilgisayarlarda ise daha kompakt SO-DIMM modülleri kullanılır."
+  },
+  {
+    "id": "hd29",
+    "category": "Bellek ve Depolama",
+    "text": "Dizüstü (laptop) bilgisayarlarda ve mini PC'lerde kullanılan kompakt RAM modülü türü hangisidir?",
+    "options": [
+      "DIMM",
+      "SO-DIMM",
+      "PCIe x16",
+      "E-ATX"
+    ],
+    "correctIndex": 1,
+    "explanation": "SO-DIMM (Small Outline DIMM), taşınabilir cihazlardaki dar alanlar için küçültülmüş bellek modülüdür."
+  },
+  {
+    "id": "hd30",
+    "category": "Bellek ve Depolama",
+    "text": "İki özdeş RAM modülünün anakarttaki uyumlu yuvalara (örneğin A2 ve B2) takılarak bellek bant genişliğinin artırılmasına ne ad verilir?",
+    "options": [
+      "Disk Yansıtma",
+      "Sıcak Değişim (Hot Swap)",
+      "Çift Kanal (Dual Channel)",
+      "Tek Yönlü Veri (Simplex)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dual Channel yapılandırması bellek denetleyicisinin iki modüle paralel erişmesini sağlayarak performansı artırır."
+  },
+  {
+    "id": "hd31",
+    "category": "Bellek ve Depolama",
+    "text": "DDR4 ve DDR5 bellek modülleri hakkında aşağıdakilerden hangisi doğrudur?",
+    "options": [
+      "DDR5 bellek her DDR4 anakarta doğrudan takılabilir.",
+      "DDR4 bellekler elektrik kesilince verileri kalıcı saklar.",
+      "DDR5 bellekler yalnızca mekanik disklerde kullanılır.",
+      "Çentik konumları ve elektriksel yapıları farklı olduğundan aynı anakart yuvasına takılamazlar."
+    ],
+    "correctIndex": 3,
+    "explanation": "Her DDR neslinin pin düzeni, çentik yeri ve voltaj gereksinimi farklıdır; anakartla tam uyumlu olmalıdır."
+  },
+  {
+    "id": "hd32",
+    "category": "Bellek ve Depolama",
+    "text": "RAM teknik özelliklerinde geçen CL (CAS Latency — örneğin CL16) değeri neyi ifade eder?",
+    "options": [
+      "RAM modülünün gram cinsinden ağırlığını",
+      "RAM üzerindeki LED sayısını",
+      "RAM'in toplam terabayt kapasitesini",
+      "Belleğin gelen veri isteğine yanıt verme gecikme süresini (düşük olması daha iyidir)"
+    ],
+    "correctIndex": 3,
+    "explanation": "CAS Latency (CL), bellek hücresinden verinin okunmaya başlanmasına kadar geçen saat döngüsü gecikmesidir."
+  },
+  {
+    "id": "hd33",
+    "category": "Bellek ve Depolama",
+    "text": "Sunucu ve iş istasyonlarında bellek hatalarını anlık tespit edip düzelterek sistem çökmesini önleyen RAM türü hangisidir?",
+    "options": [
+      "ECC RAM (Error-Correcting Code)",
+      "EEPROM",
+      "VRAM",
+      "GDDR6"
+    ],
+    "correctIndex": 0,
+    "explanation": "ECC RAM, tek bitlik bellek hatalarını otomatik düzelterek kritik sunucularda veri bütünlüğünü korur."
+  },
+  {
+    "id": "hd34",
+    "category": "Bellek ve Depolama",
+    "text": "Anakart BIOS ayarlarından RAM modüllerinin üretici tarafından test edilmiş yüksek frekans profillerini tek tıkla etkinleştiren özellik hangisidir?",
+    "options": [
+      "XMP (Intel) / EXPO (AMD)",
+      "TPM 2.0",
+      "Wake-on-LAN",
+      "PXE Boot"
+    ],
+    "correctIndex": 0,
+    "explanation": "XMP/EXPO profilleri belleklerin standart JEDEC hızı yerine yüksek frekans ve optimize gecikmeyle çalışmasını sağlar."
+  },
+  {
+    "id": "hd35",
+    "category": "Bellek ve Depolama",
+    "text": "SSD (Katı Hal Sürücüsü) birimlerinin mekanik sabit disklere (HDD) göre en büyük avantajı nedir?",
+    "options": [
+      "Sadece 100 MB'a kadar veri saklayabilmesi",
+      "Elektrik bağlantısına gerek duymaması",
+      "Hareketli mekanik parça içermediği için çok daha yüksek okuma/yazma hızı, sessizlik ve darbe dayanımı sunması",
+      "Yalnızca CD/DVD okuyabilmesi"
+    ],
+    "correctIndex": 2,
+    "explanation": "SSD'ler NAND flash bellek yongaları kullandığı için mekanik okuma kafası gecikmesi olmadan çok hızlı çalışır."
+  },
+  {
+    "id": "hd36",
+    "category": "Bellek ve Depolama",
+    "text": "M.2 yuvasına takılan ve doğrudan PCIe veri yolunu kullanarak SATA SSD'lerden çok daha yüksek hızlara ulaşan depolama protokolü hangisidir?",
+    "options": [
+      "NVMe (Non-Volatile Memory Express)",
+      "IDE / PATA",
+      "VGA",
+      "Bluetooth"
+    ],
+    "correctIndex": 0,
+    "explanation": "NVMe protokolü PCIe şeritlerini doğrudan kullanarak 3500 MB/s ile 14000+ MB/s arası hızlara ulaşabilir."
+  },
+  {
+    "id": "hd37",
+    "category": "Bellek ve Depolama",
+    "text": "SATA III (6 Gbps) arayüzünün teorik maksimum veri aktarım hızı yaklaşık ne kadardır?",
+    "options": [
+      "Yaklaşık 64 KB/s",
+      "Yaklaşık 10 MB/s",
+      "Yaklaşık 600 MB/s",
+      "Yaklaşık 15.000 MB/s"
+    ],
+    "correctIndex": 2,
+    "explanation": "SATA III 6 Gbps bant genişliğine sahiptir ve kodlama ek yüküyle gerçekte ~550-600 MB/s hız sunar."
+  },
+  {
+    "id": "hd38",
+    "category": "Bellek ve Depolama",
+    "text": "Mekanik sabit disklerde (HDD) disk plakalarının dakikadaki dönüş hızını ifade eden birim hangisidir?",
+    "options": [
+      "DPI",
+      "FPS",
+      "Hz",
+      "RPM (Revolutions Per Minute — ör. 5400 / 7200 RPM)"
+    ],
+    "correctIndex": 3,
+    "explanation": "RPM, sabit disk plakalarının dakikadaki tur sayısıdır; 7200 RPM diskler 5400 RPM disklere göre daha hızlı erişim sunar."
+  },
+  {
+    "id": "hd39",
+    "category": "Bellek ve Depolama",
+    "text": "Verileri iki veya daha fazla diske aynı anda kopyalayarak disklerden biri arızalansa bile veri kaybını önleyen RAID seviyesi hangisidir?",
+    "options": [
+      "RAID 1 (Yansıtma / Mirroring)",
+      "FAT32",
+      "NTFS",
+      "RAID 0 (Şeritleme)"
+    ],
+    "correctIndex": 0,
+    "explanation": "RAID 1 aynı veriyi iki diske birebir yazar; disklerden biri bozulsa bile sistem veri kaybı olmadan çalışır."
+  },
+  {
+    "id": "hd40",
+    "category": "Bellek ve Depolama",
+    "text": "Verileri iki diske bölerek yazıp okuma/yazma hızını artıran ancak disklerden biri bozulduğunda tüm verinin kaybolduğu RAID seviyesi hangisidir?",
+    "options": [
+      "RAID 5",
+      "RAID 10",
+      "RAID 1",
+      "RAID 0 (Şeritleme / Striping)"
+    ],
+    "correctIndex": 3,
+    "explanation": "RAID 0 yedeklilik sağlamaz, yalnızca hız ve toplam kapasite birleştirmesi sunar."
+  },
+  {
+    "id": "hd41",
+    "category": "Bellek ve Depolama",
+    "text": "En az 3 disk gerektiren, hem performans hem de eşlik (parity) bilgisi sayesinde 1 disk arızasına karşı veri koruması sağlayan RAID seviyesi hangisidir?",
+    "options": [
+      "RAID 5",
+      "JBOD",
+      "RAID 0",
+      "AHCI"
+    ],
+    "correctIndex": 0,
+    "explanation": "RAID 5 veriyi ve eşlik (parity) bilgisini tüm disklere dağıtır; 1 disk bozulsa bile veriler yeniden oluşturulabilir."
+  },
+  {
+    "id": "hd42",
+    "category": "Bellek ve Depolama",
+    "text": "Sabit disk ve SSD'lerin sağlık durumunu, sıcaklığını ve bozuk sektör (bad sector) sayısını önceden raporlayan dahili izleme teknolojisi hangisidir?",
+    "options": [
+      "DLSS",
+      "HDMI-CEC",
+      "NFC",
+      "S.M.A.R.T."
+    ],
+    "correctIndex": 3,
+    "explanation": "S.M.A.R.T. (Self-Monitoring, Analysis and Reporting Technology) disk arızalarını önceden tahmin etmeye yardımcı olur."
+  },
+  {
+    "id": "hd43",
+    "category": "Bellek ve Depolama",
+    "text": "SSD'lerde silinen veri bloklarını önceden temizleyerek yazma performansının zamanla düşmesini önleyen komut hangisidir?",
+    "options": [
+      "CHKDSK",
+      "FORMAT /Q",
+      "TRIM",
+      "PING"
+    ],
+    "correctIndex": 2,
+    "explanation": "TRIM komutu işletim sisteminin kullanılmayan blokları SSD denetleyicisine bildirmesini sağlayarak performansı korur."
+  },
+  {
+    "id": "hd44",
+    "category": "Bellek ve Depolama",
+    "text": "Ekran kartı üzerinde yüksek çözünürlüklü dokuları ve görüntü karelerini saklamak için kullanılan özel grafik belleğine ne ad verilir?",
+    "options": [
+      "VRAM (GDDR6 / GDDR6X / HBM)",
+      "EPROM",
+      "SD Kart",
+      "CMOS"
+    ],
+    "correctIndex": 0,
+    "explanation": "VRAM, GPU'nun görüntü işleme verilerine çok yüksek bant genişliğiyle erişmesini sağlayan video belleğidir."
+  },
+  {
+    "id": "hd45",
+    "category": "Bellek ve Depolama",
+    "text": "M.2 SSD boyut kodlamasında en yaygın masaüstü ölçüsü olan '2280' ifadesi neyi belirtir?",
+    "options": [
+      "2280 yıl çalışma ömrü",
+      "2280 MB/s okuma hızı",
+      "2280 GB depolama kapasitesi",
+      "22 mm genişlik ve 80 mm uzunluk"
+    ],
+    "correctIndex": 3,
+    "explanation": "M.2 2280 standardında ilk iki rakam genişliği (22 mm), son iki rakam uzunluğu (80 mm) milimetre cinsinden gösterir."
+  },
+  {
+    "id": "hd46",
+    "category": "Bellek ve Depolama",
+    "text": "Bir sabit diskte 1 TB (Terabayt) yaklaşık olarak kaç GB (Gigabayt) büyüklüğündedir?",
+    "options": [
+      "100 GB",
+      "10.000 GB",
+      "1000 GB (ikili sistemde 1024 GiB)",
+      "64 GB"
+    ],
+    "correctIndex": 2,
+    "explanation": "Depolama birimlerinde 1 TB ondalık sistemde 1000 GB, ikili (binary) sistemde 1024 GiB'ye karşılık gelir."
+  },
+  {
+    "id": "hd47",
+    "category": "Bellek ve Depolama",
+    "text": "RAM kapasitesi dolduğunda işletim sisteminin sabit disk veya SSD üzerinde geçici bellek alanı olarak kullandığı yapıya ne ad verilir?",
+    "options": [
+      "L1 Önbellek",
+      "Firmware",
+      "Sanal Bellek (Virtual Memory / Pagefile / Swap)",
+      "Önyükleme Sektörü (MBR)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sanal bellek, fiziksel RAM yetersiz kaldığında disk alanını ek bellek gibi kullanarak uygulamaların çalışmasını sürdürür."
+  },
+  {
+    "id": "hd48",
+    "category": "Bellek ve Depolama",
+    "text": "2 TB'tan büyük disk kapasitelerini ve 4'ten fazla birincil bölümü destekleyen modern disk bölümleme tablosu standardı hangisidir?",
+    "options": [
+      "MBR (Master Boot Record)",
+      "GPT (GUID Partition Table)",
+      "BIOS Legacy",
+      "FAT12"
+    ],
+    "correctIndex": 1,
+    "explanation": "GPT, UEFI sistemlerle tam uyumludur, 2 TB sınırını aşar ve yedekli bölüm tablosuyla daha güvenlidir."
+  },
+  {
+    "id": "hd49",
+    "category": "Bellek ve Depolama",
+    "text": "Standart bir optik diskin (tek katmanlı DVD) yaklaşık veri depolama kapasitesi ne kadardır?",
+    "options": [
+      "512 GB",
+      "700 MB",
+      "4,7 GB",
+      "1,44 MB"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tek katmanlı standart bir DVD yaklaşık 4,7 GB, standart CD 700 MB, tek katmanlı Blu-ray ise 25 GB veri saklar."
+  },
+  {
+    "id": "hd50",
+    "category": "Bellek ve Depolama",
+    "text": "SSD'lerin ömrünü ifade etmek için üreticilerin belirttiği 'TBW' (Terabytes Written) değeri neyi gösterir?",
+    "options": [
+      "SSD'nin elektrik tüketimini",
+      "SSD'nin garanti kapsamında toplamda kaç terabayt veri yazımına dayanabileceğini",
+      "SSD'nin santigrat cinsinden sıcaklığını",
+      "SSD'nin ağırlığını"
+    ],
+    "correctIndex": 1,
+    "explanation": "TBW, NAND flash hücrelerinin toplam yazma dayanıklılığını terabayt cinsinden gösteren ömür ölçütüdür."
+  },
+  {
+    "id": "hd51",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Aşağıdakilerden hangisi yalnızca bir 'Giriş (Input)' birimidir?",
+    "options": [
+      "Lazer Yazıcı",
+      "Monitör",
+      "Hoparlör",
+      "Klavye ve Barkod Okuyucu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Klavye, fare, tarayıcı, mikrofon ve barkod okuyucu bilgisayara veri aktaran giriş birimleridir."
+  },
+  {
+    "id": "hd52",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Hem veri girişi hem de veri çıkışı yapabilen (Giriş/Çıkış) donanım birimine en doğru örnek hangisidir?",
+    "options": [
+      "Dokunmatik Ekran (Touchscreen)",
+      "Mikrofon",
+      "Standart Fare",
+      "Sadece Okunur CD-ROM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dokunmatik ekran görüntüyü kullanıcıya sunar (çıkış) ve dokunma komutlarını sisteme iletir (giriş)."
+  },
+  {
+    "id": "hd53",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Hem yüksek çözünürlüklü dijital görüntü hem de dijital ses sinyalini tek kablo üzerinden iletebilen yaygın bağlantı standardı hangisidir?",
+    "options": [
+      "LPT Paralel Port",
+      "VGA (D-Sub)",
+      "PS/2",
+      "HDMI"
+    ],
+    "correctIndex": 3,
+    "explanation": "HDMI ve DisplayPort, hem ses hem de yüksek çözünürlüklü dijital görüntüyü tek kablodan aktarır."
+  },
+  {
+    "id": "hd54",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Yalnızca analog görüntü sinyali taşıyan, 15 pinli ve genellikle mavi renkli eski nesil monitör bağlantı portu hangisidir?",
+    "options": [
+      "DisplayPort",
+      "Thunderbolt 4",
+      "Toslink Optik",
+      "VGA (D-Sub)"
+    ],
+    "correctIndex": 3,
+    "explanation": "VGA analog bir görüntü arabirimidir, ses taşımaz ve yüksek çözünürlüklerde dijital portlara göre kalite kaybı yaşar."
+  },
+  {
+    "id": "hd55",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Yüksek yenileme hızları (144Hz/240Hz), çoklu monitör (daisy-chain) ve G-Sync/FreeSync teknolojilerinde bilgisayar monitörlerinde en çok tercih edilen dijital görüntü portu hangisidir?",
+    "options": [
+      "RS-232 Seri Port",
+      "RCA Kompozit",
+      "PS/2",
+      "DisplayPort (DP)"
+    ],
+    "correctIndex": 3,
+    "explanation": "DisplayPort yüksek bant genişliği ve adaptif senkronizasyon desteğiyle özellikle PC monitörlerinde öne çıkar."
+  },
+  {
+    "id": "hd56",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Ters-düz ayrımı olmadan her iki yönde de takılabilen, veri aktarımı, görüntü çıkışı ve hızlı şarj (PD) destekleyebilen modern USB konnektör tipi hangisidir?",
+    "options": [
+      "USB Type-C",
+      "PS/2",
+      "USB Type-B",
+      "Mini-USB"
+    ],
+    "correctIndex": 0,
+    "explanation": "USB Type-C simetrik yapısıyla her iki yönde takılabilir ve USB4/Thunderbolt/Power Delivery destekleyebilir."
+  },
+  {
+    "id": "hd57",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Kablolu yerel ağ (Ethernet / LAN) bağlantısında kullanılan standart 8 pinli konnektör hangisidir?",
+    "options": [
+      "RJ-11",
+      "TRS 3.5 mm",
+      "Molex 4-pin",
+      "RJ-45"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ethernet ağ kablolarının (Cat5e, Cat6, Cat6a) ucunda 8 kontaklı RJ-45 konnektör bulunur."
+  },
+  {
+    "id": "hd58",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Bir monitörün saniyede ekran görüntüsünü kaç kez yenilediğini ifade eden özellik ve birimi nedir?",
+    "options": [
+      "Kontrast — Megabayt",
+      "Parlaklık — Ohm",
+      "Tepki Süresi — Watt",
+      "Yenileme Hızı — Hertz (Hz, ör. 60Hz, 144Hz)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yenileme hızı (Hz), ekranın 1 saniyede gösterebildiği maksimum kare sayısını belirler."
+  },
+  {
+    "id": "hd59",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Monitör panel türleri arasında geniş görüş açısı ve yüksek renk doğruluğu ile grafik tasarım için en çok tercih edilen LCD panel teknolojisi hangisidir?",
+    "options": [
+      "Termal Kağıt",
+      "Nokta Vuruşlu",
+      "IPS (In-Plane Switching)",
+      "CRT Tüplü"
+    ],
+    "correctIndex": 2,
+    "explanation": "IPS paneller canlı renk üretimi ve 178 dereceye varan geniş görüş açısıyla öne çıkar."
+  },
+  {
+    "id": "hd60",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Her pikselin kendi ışığını ürettiği, siyah renklerde pikselin tamamen kapanarak sonsuz kontrast sunduğu ekran teknolojisi hangisidir?",
+    "options": [
+      "Monokrom CRT",
+      "VGA Panel",
+      "TN LCD",
+      "OLED"
+    ],
+    "correctIndex": 3,
+    "explanation": "OLED ekranlarda arka aydınlatma yoktur; her piksel bağımsız ışık yayar ve gerçek siyah üretir."
+  },
+  {
+    "id": "hd61",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Bir yazıcının veya tarayıcının baskı/tarama keskinliğini (inç başına düşen nokta sayısını) ifade eden ölçü birimi hangisidir?",
+    "options": [
+      "RPM",
+      "GHz",
+      "DPI (Dots Per Inch)",
+      "Mbps"
+    ],
+    "correctIndex": 2,
+    "explanation": "DPI değeri yükseldikçe baskı ve tarama görüntüsündeki detay ve netlik artar."
+  },
+  {
+    "id": "hd62",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Toz hâlindeki toneri lazer ışığı ve ısı (fuser) yardımıyla kâğıda sabitleyerek hızlı ve ekonomik metin baskısı yapan yazıcı türü hangisidir?",
+    "options": [
+      "3B Filament Yazıcı",
+      "Mürekkep Püskürtmeli Yazıcı",
+      "Lazer Yazıcı",
+      "Nokta Vuruşlu Yazıcı"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lazer yazıcılar toner tozu ve elektrostatik tambur kullanarak yüksek hızda net çıktılar alır."
+  },
+  {
+    "id": "hd63",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Fatura ve irsaliye gibi çok nüshalı karbon kâğıtlarına mekanik iğne vuruşuyla baskı yapabilen yazıcı türü hangisidir?",
+    "options": [
+      "Mürekkep Püskürtmeli Yazıcı",
+      "Lazer Yazıcı",
+      "Termal Fiş Yazıcı",
+      "Nokta Vuruşlu (Dot Matrix) Yazıcı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nokta vuruşlu yazıcılar şeride iğnelerle vurarak baskı yaptığı için çok nüshalı sürekli formlara yazabilir."
+  },
+  {
+    "id": "hd64",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Market fişi ve pos makinesi çıktılarında mürekkep veya toner kullanmadan ısıya duyarlı özel kâğıt üzerine baskı yapan yazıcı türü hangisidir?",
+    "options": [
+      "Termal Yazıcı",
+      "Lazer Yazıcı",
+      "3B Yazıcı",
+      "Çizici (Plotter)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Termal yazıcılar ısıtıcı kafa ile termal kaplamalı kâğıdı karartarak hızlı ve sessiz baskı yapar."
+  },
+  {
+    "id": "hd65",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Bilgisayara yeni bir USB donanım takıldığında işletim sisteminin cihazı otomatik algılayıp kullanıma hazır hâle getirmesi özelliğine ne ad verilir?",
+    "options": [
+      "Sanallaştırma",
+      "Tak ve Çalıştır (Plug and Play — PnP)",
+      "Çift Önyükleme",
+      "Hız Aşırtma"
+    ],
+    "correctIndex": 1,
+    "explanation": "Plug and Play teknolojisi donanımın sistem tarafından otomatik tanınmasını ve sürücüsünün yüklenmesini sağlar."
+  },
+  {
+    "id": "hd66",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Bilgisayar çalışırken güç kapatılmadan bir USB aygıtının veya destekleyen bir diskin takılıp çıkarılabilmesi özelliğine ne ad verilir?",
+    "options": [
+      "Overvolting",
+      "POST",
+      "Hot-Swap / Hot-Plug",
+      "Cold Boot"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hot-Swap özelliği sistem kapatılmadan donanım bağlanıp çıkarılmasına izin verir."
+  },
+  {
+    "id": "hd67",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Ses kartı arka panelinde standart olarak 'Açık Yeşil' renkli 3,5 mm jak girişi hangi aygıt için kullanılır?",
+    "options": [
+      "Hoparlör veya Kulaklık çıkışı (Line-Out)",
+      "Mikrofon girişi",
+      "Klavye bağlantısı",
+      "Optik ağ bağlantısı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Standart PC ses renk kodlamasında yeşil hoparlör/kulaklık çıkışı, pembe mikrofon girişi, mavi hat girişidir."
+  },
+  {
+    "id": "hd68",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Ses kartı arka panelinde standart olarak 'Pembe' renkli 3,5 mm jak yuvasına hangi donanım bağlanır?",
+    "options": [
+      "Mikrofon (Mic-In)",
+      "Yazıcı",
+      "Ethernet kablosu",
+      "Monitör"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pembe 3,5 mm ses portu standart mikrofon girişi olarak kullanılır."
+  },
+  {
+    "id": "hd69",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "USB 3.0 / USB 3.2 Gen 1 portlarını klasik USB 2.0 portlarından fiziksel olarak ayırmak için genellikle port içi hangi renkte üretilir?",
+    "options": [
+      "Yalnızca siyah",
+      "Yalnızca mor",
+      "Mavi (veya Turkuaz/Kırmızı)",
+      "Yalnızca beyaz"
+    ],
+    "correctIndex": 2,
+    "explanation": "USB 2.0 portları genelde siyah/beyaz olurken, yüksek hızlı USB 3.x portları çoğunlukla mavi iç dille işaretlenir."
+  },
+  {
+    "id": "hd70",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Bilgisayarın kablolu ağa bağlanmasını sağlayan donanımın üzerinde fabrikada kalıcı olarak tanımlanmış 48 bitlik benzersiz fiziksel adrese ne ad verilir?",
+    "options": [
+      "URL Adresi",
+      "POST Kodu",
+      "MAC Adresi",
+      "DNS Adresi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Her ağ kartının (NIC) üretici tarafından atanmış benzersiz bir MAC (Media Access Control) adresi vardır."
+  },
+  {
+    "id": "hd71",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Kısa mesafede düşük güç tüketimiyle kablosuz kulaklık, klavye ve fare bağlantısı için kullanılan standart hangisidir?",
+    "options": [
+      "Fiber Optik",
+      "DisplayPort",
+      "Bluetooth",
+      "SATA"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bluetooth, kişisel alan ağlarında (PAN) çevre birimlerinin kablosuz bağlantısı için kullanılır."
+  },
+  {
+    "id": "hd72",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Çok sayıda bilgisayarın kablo ile tek bir yerel ağda (LAN) birbirine bağlanarak veri paketlerini yalnızca ilgili hedef porta ileten ağ donanımı hangisidir?",
+    "options": [
+      "Hub (Göbek)",
+      "Switch (Anahtar)",
+      "Tarayıcı",
+      "Projeksiyon"
+    ],
+    "correctIndex": 1,
+    "explanation": "Switch, MAC adres tablosunu kullanarak veriyi tüm portlara değil sadece hedef cihaza gönderir."
+  },
+  {
+    "id": "hd73",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "İnternet servis sağlayıcısından gelen sinyali yerel ağdaki cihazların anlayacağı veri paketlerine dönüştüren ve ağlar arası yönlendirme yapan cihaz hangisidir?",
+    "options": [
+      "Modem / Router (Yönlendirici)",
+      "UPS",
+      "KVM Anahtarı",
+      "Güç Kaynağı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Modem hattaki sinyali modüle/demodüle eder, router ise IP paketlerini ağlar arasında yönlendirir."
+  },
+  {
+    "id": "hd74",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Tek bir klavye, monitör ve fare seti ile birden fazla bilgisayarı (veya sunucuyu) geçiş yaparak kontrol etmeyi sağlayan donanım hangisidir?",
+    "options": [
+      "Termal Kamera",
+      "KVM Switch (Keyboard-Video-Mouse)",
+      "PCIe Yükseltici",
+      "SATA Kontrolcü"
+    ],
+    "correctIndex": 1,
+    "explanation": "KVM anahtarı, özellikle sunucu odalarında tek bir ekran/klavye/fare ile çok sayıda bilgisayarı yönetmeyi sağlar."
+  },
+  {
+    "id": "hd75",
+    "category": "Giriş/Çıkış ve Bağlantılar",
+    "text": "Mimari çizimler, haritalar ve büyük boyutlu mühendislik projelerini geniş kâğıtlara hassas olarak basan çıkış birimi hangisidir?",
+    "options": [
+      "Çizici (Plotter)",
+      "Optik Fare",
+      "Webcam",
+      "Barkod Okuyucu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Plotter (çizici), A0/A1 gibi büyük formatlı teknik çizim ve afişlerin basımında kullanılır."
+  },
+  {
+    "id": "hd76",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Bilgisayarın güç düğmesine basıldığında işletim sistemi açılmadan önce tüm temel donanımları (CPU, RAM, GPU) test eden işleme ne ad verilir?",
+    "options": [
+      "DHCP Keşfi",
+      "POST (Power-On Self-Test)",
+      "Defragmentasyon",
+      "Derleme (Compile)"
+    ],
+    "correctIndex": 1,
+    "explanation": "POST, bilgisayar açılışında BIOS/UEFI tarafından yapılan otomatik donanım öz-denetimidir."
+  },
+  {
+    "id": "hd77",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Klasik BIOS'un yerini alan, fare destekli grafik arayüz, hızlı açılış, Secure Boot ve 2 TB üzeri GPT disk desteği sunan modern ürün yazılımı hangisidir?",
+    "options": [
+      "VGA BIOS",
+      "UEFI (Unified Extensible Firmware Interface)",
+      "MS-DOS",
+      "AGP"
+    ],
+    "correctIndex": 1,
+    "explanation": "UEFI, klasik BIOS'a göre modern güvenlik (Secure Boot), GPT desteği ve hızlı başlatma avantajları sunar."
+  },
+  {
+    "id": "hd78",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Anakart üzerinde bulunan CR2032 model yuvarlak pilin (CMOS pili) temel görevi nedir?",
+    "options": [
+      "İşlemci fanını döndürmek",
+      "Sabit disk verilerini silmek",
+      "Elektrik kesildiğinde bilgisayarı 2 saat çalıştırmak",
+      "Bilgisayar kapalıyken sistem saat/tarihini ve BIOS ayarlarını korumak"
+    ],
+    "correctIndex": 3,
+    "explanation": "CMOS pili biterse bilgisayar her açılışta saat/tarih bilgisini ve özel BIOS ayarlarını sıfırlar."
+  },
+  {
+    "id": "hd79",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Güç Kaynağının (PSU) bilgisayar bileşenleri için temel görevi nedir?",
+    "options": [
+      "Doğru akımı yüksek voltajlı alternatif akıma çevirmek",
+      "İnternet hızını artırmak",
+      "İşlemci komutlarını yorumlamak",
+      "Prizden gelen alternatif akımı (AC) bileşenlerin kullanabileceği doğru akıma (DC: 12V, 5V, 3.3V) dönüştürmek"
+    ],
+    "correctIndex": 3,
+    "explanation": "PSU, şebekedeki 220V AC elektriği anakart ve donanımlar için güvenli 12V, 5V ve 3.3V DC gerilimlere dönüştürür."
+  },
+  {
+    "id": "hd80",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Güç kaynaklarında (PSU) yer alan '80 PLUS Bronze / Gold / Platinum' sertifikası neyi ifade eder?",
+    "options": [
+      "Güç kaynağının 80 derece sıcaklıkta çalışması gerektiğini",
+      "Güç kaynağının şebekeden çektiği elektriği en az %80 ve üzeri enerji verimliliğiyle DC güce çevirdiğini",
+      "Güç kaynağında 80 adet kablo bulunduğunu",
+      "Güç kaynağının en fazla 80 Watt güç ürettiğini"
+    ],
+    "correctIndex": 1,
+    "explanation": "80 PLUS sertifikası PSU'nun enerji verimliliğini gösterir; yüksek verimlilik daha az ısınma ve düşük elektrik faturası demektir."
+  },
+  {
+    "id": "hd81",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Anakartın ana güç beslemesi için güç kaynağından (PSU) anakarta takılan en geniş güç konnektörü kaç pinlidir?",
+    "options": [
+      "2 Pin Fan Konnektörü",
+      "6 Pin Ses Konnektörü",
+      "24 Pin ATX Anakart Güç Konnektörü",
+      "15 Pin VGA Konnektörü"
+    ],
+    "correctIndex": 2,
+    "explanation": "Modern ATX anakartlar ana güç beslemesini 24 pin (20+4 pin) ATX kablosundan alır."
+  },
+  {
+    "id": "hd82",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Elektrik kesintisi veya ani voltaj dalgalanması durumunda bilgisayarın zarar görmesini önleyip verileri kaydetmeye zaman tanıyan cihaz hangisidir?",
+    "options": [
+      "KVM Switch",
+      "Modem",
+      "USB Çoklayıcı",
+      "UPS (Kesintisiz Güç Kaynağı)"
+    ],
+    "correctIndex": 3,
+    "explanation": "UPS (Uninterruptible Power Supply), dahili aküsü sayesinde elektrik kesildiğinde sistemi bir süre açık tutar."
+  },
+  {
+    "id": "hd83",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Bilgisayar donanımlarına montaj veya bakım yaparken insan vücudundaki statik elektriğin devrelere zarar vermesini (ESD) önlemek için ne kullanılmalıdır?",
+    "options": [
+      "Antistatik bileklik (ESD bilekliği) ve topraklama",
+      "Yün kazak ve plastik eldiven",
+      "Islak bezle devreleri silmek",
+      "Bilgisayar prize takılıyken çalışmak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Elektrostatik deşarj (ESD) hassas mikroçiplerde görünmez arızalara yol açar; antistatik bileklik ve fişi çekmek şarttır."
+  },
+  {
+    "id": "hd84",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Bilgisayar kasasının içini temizlerken veya parça söküp takarken alınması gereken İLK güvenlik önlemi nedir?",
+    "options": [
+      "Bilgisayarı kapatıp güç kablosunu prizden çekmek ve güç düğmesine birkaç saniye basarak kalan yükü boşaltmak",
+      "Sadece fareyi çıkarmak",
+      "Yalnızca monitörü kapatmak",
+      "Kasa çalışırken fanları elle durdurmak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Elektrik bağlantısı tamamen kesilmeden kasa içine müdahale etmek hem çarpılma hem de donanım yanma riski taşır."
+  },
+  {
+    "id": "hd85",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Bilgisayar açılışta POST aşamasında ekrana görüntü vermeyip sürekli uzun/kısa bip sesleri (beep codes) çıkarıyorsa bunun en yaygın nedeni nedir?",
+    "options": [
+      "Masaüstü duvar kâğıdının silinmiş olması",
+      "İnternet kablosunun takılı olmaması",
+      "Klavyede Caps Lock tuşunun açık olması",
+      "RAM modülünün tam oturmamış/arızalı olması veya ekran kartı/donanım hatası"
+    ],
+    "correctIndex": 3,
+    "explanation": "BIOS bip kodları temel donanım arızalarını (özellikle RAM ve ekran kartı hatalarını) bildirmek için kullanılır."
+  },
+  {
+    "id": "hd86",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "İşlemci sıcaklığı aşırı yükseldiğinde (örneğin fan arızasında) bilgisayarın kendini korumak için yaptığı davranış nedir?",
+    "options": [
+      "İşlemci hızını iki katına çıkarır.",
+      "Ekran çözünürlüğünü 4K'ya yükseltir.",
+      "Önce işlemci hızını düşürür (Thermal Throttling), sıcaklık kritik eşiği aşarsa sistemi otomatik kapatır.",
+      "Sabit diski otomatik olarak biçimlendirir."
+    ],
+    "correctIndex": 2,
+    "explanation": "Modern işlemciler termal koruma mekanizmasıyla aşırı ısınmada frekans kısar veya kendini kapatarak yanmayı önler."
+  },
+  {
+    "id": "hd87",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Kasa içi hava akışının (Airflow) doğru olması için fan yerleşimi genellikle nasıl planlanır?",
+    "options": [
+      "Ön/alt fanlar dışarıdan serin havayı içeri almalı, arka/üst fanlar ısınan havayı dışarı atmalıdır (egzoz).",
+      "Fanlar sadece yaz aylarında takılmalıdır.",
+      "Tüm fanlar kasa kapağı kapalıyken ters takılmalıdır.",
+      "Tüm fanlar havayı yalnızca içeri üflemelidir."
+    ],
+    "correctIndex": 0,
+    "explanation": "Isınan hava yükseldiği için önden serin hava alıp arka ve üstten sıcak havayı atmak en verimli soğutmayı sağlar."
+  },
+  {
+    "id": "hd88",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "BIOS/UEFI ayarlarında 'Boot Order (Önyükleme Sırası)' ayarı ne işe yarar?",
+    "options": [
+      "Yazıcıdan çıkacak sayfa sırasını belirler.",
+      "Monitörün parlaklık derecesini belirler.",
+      "Hoparlör ses seviyesini belirler.",
+      "Bilgisayar açılırken işletim sisteminin hangi sürücüden (SSD, USB, DVD, Ağ) aranacağını belirler."
+    ],
+    "correctIndex": 3,
+    "explanation": "Format veya işletim sistemi kurulumu sırasında USB belleği ilk sıraya almak için Boot Order ayarlanır."
+  },
+  {
+    "id": "hd89",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "UEFI güvenlik özelliği olan 'Secure Boot' neyi amaçlar?",
+    "options": [
+      "Yalnızca dijital olarak imzalanmış güvenilir önyükleyicilerin ve işletim sistemlerinin açılmasına izin vererek zararlı yazılımları engellemek",
+      "Kasa fanlarını tamamen kapatmak",
+      "RAM kapasitesini yazılımla artırmak",
+      "Bilgisayarın internet bağlantısını hızlandırmak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Secure Boot, sistem açılışında rootkit ve yetkisiz önyükleme yazılımlarının çalışmasını önler."
+  },
+  {
+    "id": "hd90",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Windows 11 gibi modern işletim sistemlerinin donanımsal şifreleme anahtarlarını güvenle saklamak için kullandığı güvenlik yongası/modülü hangisidir?",
+    "options": [
+      "IDE Denetleyici",
+      "VGA Modülü",
+      "TPM 2.0 (Trusted Platform Module)",
+      "SATA Köprüsü"
+    ],
+    "correctIndex": 2,
+    "explanation": "TPM 2.0, BitLocker disk şifreleme ve kimlik doğrulama anahtarlarını donanım düzeyinde korur."
+  },
+  {
+    "id": "hd91",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Kasa içi toz temizliğinde elektrikli süpürge ucu yerine basınçlı hava (hava spreyi / kompresör) tercih edilmesinin ve fanların elle sabitlenmesinin sebebi nedir?",
+    "options": [
+      "Süpürge statik elektrik üretebilir; fanların basınçlı havayla kontrolsüz hızlı dönmesi rulmana zarar verip anakarta ters akım gönderebilir.",
+      "Elektrikli süpürge toz çekemez.",
+      "Fanlar yalnızca ters yönde temizlenmelidir.",
+      "Basınçlı hava anakartı ıslatır."
+    ],
+    "correctIndex": 0,
+    "explanation": "Toz temizliğinde fan kanatları parmakla sabitlenmeli ve kuru basınçlı hava kullanılmalıdır."
+  },
+  {
+    "id": "hd92",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "BIOS/UEFI güncellemesi (Flash işlemi) yapılırken elektrik kesilirse ne gibi bir risk oluşur?",
+    "options": [
+      "Hiçbir sorun olmaz, işlem kendiliğinden devam eder.",
+      "Anakart yazılımı bozulabilir ve bilgisayar hiç açılmayabilir (kurtarma özelliği yoksa).",
+      "Yalnızca masaüstü simgeleri yer değiştirir.",
+      "Sadece fare imleci kaybolur."
+    ],
+    "correctIndex": 1,
+    "explanation": "BIOS güncellemesi sırasında elektrik kesintisi riskine karşı mümkünse UPS kullanılmalı ve işlem kesilmemelidir."
+  },
+  {
+    "id": "hd93",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Bir bilgisayarda güç düğmesine basıldığında hiçbir fan dönmüyor, hiçbir LED yanmıyor ve ses gelmiyorsa ilk kontrol edilmesi gereken nedir?",
+    "options": [
+      "Masaüstü arka plan ayarları",
+      "Priz enerjisi, güç kablosu, PSU arka anahtarı (I/O) ve anakart 24-pin/F_PANEL bağlantıları",
+      "Yazıcı toner seviyesi",
+      "Tarayıcı geçmişi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hiç tepki vermeyen sistemde arıza tespiti prizden başlayıp PSU ve ön panel güç bağlantılarına doğru yapılır."
+  },
+  {
+    "id": "hd94",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Anakart üzerinde yanlış yapılan hız aşırtma veya BIOS ayarları yüzünden sistem açılmıyorsa BIOS ayarları donanımsal olarak nasıl fabrika ayarlarına döndürülür?",
+    "options": [
+      "Klavyedeki Space tuşuna basılı tutarak",
+      "Güç kesildikten sonra CMOS pilini birkaç dakika çıkararak veya anakarttaki CLR_CMOS jumper/butonunu kullanarak",
+      "Sabit diski söküp ters takarak",
+      "Monitör kablosunu çıkarıp takarak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Clear CMOS işlemi BIOS ayarlarını varsayılan güvenli değerlere sıfırlar."
+  },
+  {
+    "id": "hd95",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Modüler (Full Modular) bir güç kaynağının (PSU) standart sabit kablolu güç kaynağına göre avantajı nedir?",
+    "options": [
+      "Anakart olmadan görüntü verir.",
+      "Yalnızca ihtiyaç duyulan kablolar takıldığı için kasa içi kablo karmaşası azalır ve hava akışı iyileşir.",
+      "Daha ağır ve daha gürültülüdür.",
+      "Elektrik prizine takılmadan çalışır."
+    ],
+    "correctIndex": 1,
+    "explanation": "Modüler PSU'lar gereksiz kablo yığınını ortadan kaldırarak düzenli montaj ve daha iyi soğutma sağlar."
+  },
+  {
+    "id": "hd96",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "İşlemci soğutmada sıvı soğutma (AIO) sistemlerinin temel çalışma prensibi nedir?",
+    "options": [
+      "Fan kullanmadan elektriği kesmek",
+      "İşlemcinin üzerine doğrudan musluk suyu dökmek",
+      "Kasanın tamamını buzla doldurmak",
+      "Pompa yardımıyla ısıyı işlemci bloğundan soğutma sıvısıyla radyatöre taşıyıp fanlarla havaya dağıtmak"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kapalı devre sıvı soğutucular (AIO) yüksek ısı taşıma kapasitesiyle özellikle güçlü işlemcilerde etkili soğutma sağlar."
+  },
+  {
+    "id": "hd97",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Bilgisayar çalışırken sık sık mavi ekran (BSOD) hataları alınıyorsa donanımsal olarak ilk test edilmesi önerilen bileşenlerden biri hangisidir?",
+    "options": [
+      "RAM bellek modülleri (ör. Windows Bellek Tanılama / MemTest86 ile) ve disk sağlığı",
+      "Mouse pad yüzeyi",
+      "Kasa ön kapağının rengi",
+      "Hoparlör kablosu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arızalı veya uyumsuz RAM modülleri ile bozuk disk sektörleri mavi ekran hatalarının en sık donanımsal nedenleridir."
+  },
+  {
+    "id": "hd98",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Güç kaynağının yüksek akım, aşırı gerilim ve kısa devreye karşı bileşenleri koruyan güvenlik özelliklerine ne ad verilir?",
+    "options": [
+      "RGB / ARGB kontrolcüleri",
+      "HTML / CSS motoru",
+      "FPS / V-Sync kilitleri",
+      "OVP / UVP / OCP / SCP koruma devreleri"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kaliteli PSU'lar OVP (aşırı gerilim), OCP (aşırı akım) ve SCP (kısa devre) korumalarıyla donanımı güvende tutar."
+  },
+  {
+    "id": "hd99",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Anakart üzerinde dahili 8-pin (4+4 pin) EPS/ATX12V güç bağlantısı hangi bileşene doğrudan güç sağlamak için kullanılır?",
+    "options": [
+      "Fare ve klavyeye",
+      "İşlemciye (CPU)",
+      "Kasa ön USB 2.0 portlarına",
+      "Optik DVD sürücüye"
+    ],
+    "correctIndex": 1,
+    "explanation": "Anakartın üst köşesindeki 4+4 pin EPS12V soketi işlemcinin VRM beslemesine yüksek akım sağlar."
+  },
+  {
+    "id": "hd100",
+    "category": "BIOS, Güç ve Bakım",
+    "text": "Bilgisayar laboratuvarında bir donanım parçasının (örneğin ekran kartı) arızalı olduğundan emin olmak için en güvenilir temel arıza tespit yöntemi hangisidir?",
+    "options": [
+      "Parçayı suya batırıp kurutmak",
+      "Kasa kapağına vurmak",
+      "İşletim sistemini 5 kez yeniden kurmak",
+      "Parçayı çalıştığı bilinen sağlam bir bilgisayarda test etmek veya sisteme sağlam bir yedek parça takarak denemek (Çapraz test)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sağlam bilinen yedek parça ile çapraz test yapmak donanım arızasını kesin olarak izole etmenin en hızlı yoludur."
+  }
+]

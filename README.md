@@ -1,12 +1,23 @@
-# T.C. MEB MTSK (Ehliyet) e-Sınav Sistemi (Server + Client)
+# T.C. MEB e-Sınav Sistemi (Çoklu Ders — Server + Client)
 
-Sıfır dış bağımlılıkla (yalnızca Node.js yerleşik modülleriyle) çalışan, gerçek zamanlı **Sunucu (Yönetici) ↔ İstemci (Öğrenci Bilgisayarı)** mimarisine sahip MEB Ehliyet e-Sınav uygulaması.
+Sıfır dış bağımlılıkla (yalnızca Node.js yerleşik modülleriyle) çalışan, gerçek zamanlı **Sunucu (Yönetici) ↔ İstemci (Öğrenci Bilgisayarı)** mimarisine sahip çoklu ders MEB e-Sınav uygulaması.
+
+## Desteklenen Sınav Dersleri (Toplam 820 Soru)
+
+Yönetici / öğretmen panelindeki üst araç çubuğundan (veya **Sınav Ayarları** sekmesinden) tek tıkla aktif sınav dersi seçilebilir:
+
+| Ders | Soru Havuzu | Sınavda Çıkan | Varsayılan Süre | Geçme Puanı | Kategori Dağılımı |
+| --- | :---: | :---: | :---: | :---: | --- |
+| **Trafik Bilgisi (MEB Ehliyet)** | 520 soru | 20 soru | 45 dk | 70 | 8 Trafik ve Çevre, 5 İlk Yardım, 4 Araç Tekniği, 3 Trafik Adabı |
+| **Bilgisayar Donanımı** | 100 soru | 20 soru | 40 dk | 50 | 5 Temel Bileşenler (CPU/Anakart), 5 Bellek ve Depolama, 5 Giriş/Çıkış ve Bağlantılar, 5 BIOS, Güç ve Bakım |
+| **Bilgisayar Yazılımı** | 100 soru | 20 soru | 40 dk | 50 | 5 İşletim Sistemleri, 5 Algoritma ve Programlama, 5 Veritabanı ve Web, 5 Ağ ve Bilgi Güvenliği |
+| **Mesleki Gelişim Atölyesi** | 100 soru | 20 soru | 40 dk | 50 | 5 İş Sağlığı ve Güvenliği, 5 İş Etiği ve Ahilik, 5 İletişim ve Girişimcilik, 5 Çevre, Kalite ve Planlama |
 
 ## Öne Çıkan Özellikler
 
-- **520 Soruluk MEB Ehliyet Soru Havuzu → 20 Soruluk Dengeli Sınav:** Her sınav başlangıcında havuzdan resmi MEB dağılımına uygun (8 Trafik ve Çevre, 5 İlk Yardım, 4 Araç Tekniği, 3 Trafik Adabı) rastgele 20 soru seçilir; 35 soru yerleşik SVG trafik levhası/gösterge görseli içerir.
-- **Öğrenci Bilgi Yazmaz — Gerçek Bilgisayar Kullanıcı Adına Göre Sıkı Eşleştirme:** Öğrenciler isim, T.C. veya masa numarası yazmaz. Client bilgisayarda `client-baslat.bat` (Windows `%USERNAME%`) veya `client-baslat.sh` (Linux/macOS `whoami`) çalıştırıldığında client bilgisayarın işletim sistemi kullanıcı adı (`PC01`, `PC02`, `PC14` vb.) masa numarası olarak otomatik alınır (yerel açılışta doğrudan OS kullanıcı adı, ağda NetBIOS/DNS/IP kullanılır). Oturum sırasına göre başka bir adayın bilgisi **kesinlikle atanmaz**; listede (`data/roster.json`) kaydı olmayan bir bilgisayar kendi kullanıcı adıyla **"Aday Atanmadı"** durumunda bekler ve Yönetici Panelinden tek tıkla **"Aday Ata"** ile eşleştirildiği anda ekranı otomatik güncellenir.
-- **Geç Giriş Serbest, Tekrar Giriş Yasak:** Sınav başladıktan sonra geç kalan yeni adaylar sınava katılabilir; ancak sınavını erken bitiren aday yeni sekme açsa dahi sunucu tarafı kilitleri (`HttpOnly` çerez, T.C., masa/PC kullanıcı adı, IP ve sekme senkronizasyonu) nedeniyle tekrar sınava giremez.
+- **Yönetici Tarafından Tek Tıkla Ders Seçimi:** Yönetici panelinden aktif sınav değiştirildiğinde soru havuzu, kategori filtreleri, varsayılan sınav başlığı, süre, geçme puanı ve beklemedeki tüm öğrenci bilgisayarlarının ekranları anlık olarak güncellenir (sınav aktifken yanlışlıkla değiştirilmemesi için kilitlenir).
+- **Öğrenci Bilgi Yazmaz — Otomatik Bilgisayar Kimliği (`PC01`..`PC20`):** Client bilgisayarlar bağlandığında bilgisayarın oturum kullanıcı adı / masa numarası ile doğrudan bekleme ekranına alınır; ağda IP ↔ Masa eşlemesi (`data/pc-map.json`) kalıcı olarak hatırlanır ve Yönetici Panelinden tek tıkla **"Masa Ata"** yapılabilir.
+- **Geç Giriş Serbest, Tekrar Giriş Yasak:** Sınav başladıktan sonra geç kalan yeni adaylar sınava katılabilir; ancak sınavını erken bitiren aday yeni sekme açsa dahi çok katmanlı sunucu ve tarayıcı kilitleri (`HttpOnly` oturum çerezi, T.C., masa/PC kullanıcı adı, IP, clientId ve `localStorage` kilidi) nedeniyle tekrar sınava giremez.
 - **Erken Bitirenlere Cevap Anahtarı Gizli:** Toplam sınav süresi bitmeden kendi sınavını bitiren öğrenci yalnızca puanını ve ders özetini görür; soru bazlı doğru cevaplar toplam sınav süresi dolduğunda veya Yönetici **"Sınavı Bitir"** dediğinde otomatik açılır.
 
 ## Mimari ve Dosya Yapısı
@@ -17,10 +28,12 @@ Sıfır dış bağımlılıkla (yalnızca Node.js yerleşik modülleriyle) çal�
 - `client/client-baslat.bat` — Windows client bilgisayarlar için `%USERNAME%` okuyan otomatik başlatıcı.
 - `client/client-baslat.sh` — Linux / macOS client bilgisayarlar için `whoami` okuyan otomatik başlatıcı.
 - `shared/styles.css` — Kurumsal MEB e-Sınav arayüz ve erişilebilirlik stilleri.
-- `data/questions.json` — 520 adet MEB MTSK (Ehliyet) sorusu (yönetici panelinden aranabilir, düzenlenebilir, JSON içe/dışa aktarılabilir).
-- `data/roster.json` — Client bilgisayar kullanıcı adı (`pcUsername`) ↔ Aday Ad Soyad / T.C. No eşleştirme listesi.
-- `data/results.json` — Tamamlanan sınav oturumlarının otomatik kayıt arşivi.
-- `onizleme-tek-dosya.html` — Kurulumsuz, tek dosya tarayıcı önizleme sürümü.
+- `data/questions.json` — 520 adet **Trafik Bilgisi (MEB Ehliyet)** sorusu (35 SVG trafik levhası görselli).
+- `data/questions-donanim.json` — 100 adet **Bilgisayar Donanımı** sorusu.
+- `data/questions-yazilim.json` — 100 adet **Bilgisayar Yazılımı** sorusu.
+- `data/questions-mesleki.json` — 100 adet **Mesleki Gelişim Atölyesi** sorusu.
+- `data/roster.json` — Client bilgisayar masa adı (`PC01`..`PC20`) ↔ Aday Ad Soyad / T.C. No eşleştirme listesi.
+- `onizleme-tek-dosya.html` — 4 dersin tamamını (820 soru) içeren kurulumsuz, tek dosya tarayıcı önizleme sürümü.
 
 ## Kurulum ve Çalıştırma
 

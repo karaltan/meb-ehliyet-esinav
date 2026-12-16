@@ -292,7 +292,7 @@
     </div>
     <div class="score-hero">
       <div>
-        <div style="font-size: 12.5px; opacity: 0.85;">T.C. MEB MTSK (EHLİYET) e-SINAV SONUÇ BELGESİ</div>
+        <div id="resExamTitleBanner" style="font-size: 12.5px; opacity: 0.85;">T.C. MEB e-SINAV SONUÇ BELGESİ</div>
         <h2 style="margin: 6px 0;" id="resCandidateName">Aday Adı</h2>
         <div style="font-size: 13.5px; opacity: 0.9;" id="resMetaInfo"></div>
       </div>
@@ -567,7 +567,10 @@
 
       const displayName = st.fullName || st.seatNo || 'Aday';
 
-      document.getElementById('hdrExamTitle').textContent = cfg.examTitle || 'T.C. MEB MTSK (Ehliyet) e-Sınavı';
+      const titleText = cfg.examTitle || 'T.C. MEB e-Sınavı';
+      document.getElementById('hdrExamTitle').textContent = titleText;
+      const resBanner = document.getElementById('resExamTitleBanner');
+      if (resBanner) resBanner.textContent = `${titleText.toUpperCase()} — SONUÇ BELGESİ`;
       document.getElementById('hdrCandidateInfo').textContent =
         `Masa: ${st.seatNo || ''} • ${displayName} (T.C. ${st.tcNo || ''})`;
 
@@ -681,10 +684,15 @@
         if (syncData) {
           syncData.config = d.config;
           remainingSec = d.remainingSeconds;
+          const titleText = d.config.examTitle || 'T.C. MEB e-Sınavı';
+          document.getElementById('hdrExamTitle').textContent = titleText;
+          const resBanner = document.getElementById('resExamTitleBanner');
+          if (resBanner) resBanner.textContent = `${titleText.toUpperCase()} — SONUÇ BELGESİ`;
           document.getElementById('waitSalonName').textContent = d.config.salonName;
           document.getElementById('ruleDuration').textContent = d.config.durationMinutes;
           document.getElementById('ruleQCount').textContent = d.config.questionCount;
           document.getElementById('rulePass').textContent = d.config.passScore;
+          updateTimerUI();
         }
       });
 
