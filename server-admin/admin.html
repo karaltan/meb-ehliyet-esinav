@@ -636,6 +636,7 @@
             <td>${resultHtml}</td>
             <td class="no-print">
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="setStudentSeat('${s.id}', '${encodeURIComponent(s.seatNo)}')">Masa Ata</button>
                 ${!s.rosterMatched ? `<button class="btn btn-outline btn-sm" onclick="assignRosterForPc('${encodeURIComponent(s.seatNo)}')">İsim Ata</button>` : ''}
                 ${s.status === 'in_exam' ? `<button class="btn btn-warning btn-sm" onclick="finishStudent('${s.id}')">Bitir</button>` : ''}
                 ${s.status === 'finished' && (state.status === 'running' || state.status === 'paused') ? `<button class="btn btn-outline btn-sm" onclick="unlockStudent('${s.id}')">Kilidi Aç</button>` : ''}
@@ -791,6 +792,22 @@
         alert(err.message);
       }
     });
+
+    window.setStudentSeat = async (id, encCurrentSeat) => {
+      const currentSeat = decodeURIComponent(encCurrentSeat || '');
+      const val = prompt('Bu bilgisayar için Masa / PC adını girin (ör: PC01, PC02, PC14).\nBu IP adresi kalıcı olarak bu masayla eşleştirilecektir:', /^IP-/i.test(currentSeat) ? 'PC' : currentSeat);
+      if (val === null) return;
+      const seatNo = val.trim();
+      if (!seatNo) return;
+      try {
+        await api(`/api/admin/students/${encodeURIComponent(id)}/seat`, {
+          method: 'POST',
+          body: JSON.stringify({ seatNo })
+        });
+      } catch (err) {
+        alert(err.message);
+      }
+    };
 
     window.finishStudent = async (id) => {
       if (!confirm('Bu öğrencinin sınavını sonlandırmak istiyor musunuz?')) return;

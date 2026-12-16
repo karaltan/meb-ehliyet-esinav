@@ -526,6 +526,11 @@
         saveStoredSession(payload);
       }
 
+      if (st.seatNo && !/^IP-/i.test(st.seatNo) && !/^(admin|administrator|user|ogrenci|local-pc)$/i.test(st.seatNo)) {
+        clientPcIdentity.pcUsername = st.seatNo;
+        try { localStorage.setItem(PC_USER_KEY, st.seatNo); } catch {}
+      }
+
       const displayName = st.fullName || st.seatNo || 'Aday';
 
       document.getElementById('hdrExamTitle').textContent = cfg.examTitle || 'T.C. MEB MTSK (Ehliyet) e-Sınavı';

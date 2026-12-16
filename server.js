@@ -14,6 +14,7 @@ const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
 const DATA_DIR = path.join(__dirname, 'data');
 const QUESTIONS_FILE = path.join(DATA_DIR, 'questions.json');
 const ROSTER_FILE = path.join(DATA_DIR, 'roster.json');
+const PC_MAP_FILE = path.join(DATA_DIR, 'pc-map.json');
 const RESULTS_FILE = path.join(DATA_DIR, 'results.json');
 const ADMIN_HTML = path.join(__dirname, 'server-admin', 'admin.html');
 const STUDENT_HTML = path.join(__dirname, 'client', 'student.html');
@@ -50,6 +51,35 @@ function loadRoster() {
 
 function saveRoster(list) {
   fs.writeFileSync(ROSTER_FILE, JSON.stringify(list, null, 2), 'utf8');
+}
+
+function loadPcMap() {
+  try {
+    if (!fs.existsSync(PC_MAP_FILE)) return {};
+    const raw = fs.readFileSync(PC_MAP_FILE, 'utf8');
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function savePcMap(mapObj) {
+  try {
+    fs.writeFileSync(PC_MAP_FILE, JSON.stringify(mapObj, null, 2), 'utf8');
+  } catch {}
+}
+
+let pcMap = loadPcMap();
+
+function rememberIpSeat(ip, seatNo) {
+  if (!ip || isLoopbackIp(ip)) return;
+  const cleanSeat = String(seatNo || '').trim().slice(0, 40);
+  if (!cleanSeat || isGenericPcUsername(cleanSeat) || /^IP-/i.test(cleanSeat)) return;
+  if (pcMap[ip] !== cleanSeat) {
+    pcMap[ip] = cleanSeat;
+    savePcMap(pcMap);
+  }
 }
 
 const GENERIC_PC_USERNAMES = new Set([
@@ -94,13 +124,13 @@ function resolveNetbiosClientInfo(ip) {
     if (!ip || isLoopbackIp(ip) || process.platform !== 'win32') {
       return resolve({ userName: '', computerName: '' });
     }
-    execFile('nbtstat', ['-A', ip], { timeout: 500, windowsHide: true }, (err, stdout) => {
+    execFile('nbtstat', ['-A', ip], { timeout: 600, windowsHide: true }, (err, stdout) => {
       if (err || !stdout) return resolve({ userName: '', computerName: '' });
       const lines = String(stdout).split(/\r?\n/);
       let computerName = '';
       let userName = '';
       for (const line of lines) {
-        const m = line.match(/^\s*([^\s<]+)\s+<([0-9A-Fa-f]{2})>\s+UNIQUE/i);
+        const m = line.match(/^\s*([^\s<]+)\s+<([0-9A-Fa-f]{2})>\s+(?:UNIQUE|BENZERS[İI]Z|TEKL[İI])/i);
         if (!m) continue;
         const name = m[1].trim();
         const code = m[2].toUpperCase();
@@ -141,46 +171,51 @@ function findRosterEntry(pcUsername, hostName, ip) {
 async function resolveClientSeatIdentity(rawPc, rawHost, ip) {
   let pcCand = String(rawPc || '').trim().slice(0, 40);
   let hostCand = String(rawHost || '').trim().slice(0, 40);
+  const mappedSeat = !isLoopbackIp(ip) ? String(pcMap[ip] || '').trim().slice(0, 40) : '';
+
+  // Auto-learn IP -> PC username whenever a real PC username arrives from client-baslat.bat or ?pc=PC14
+  if (!isLoopbackIp(ip) && pcCand && !isGenericPcUsername(pcCand) && !/^IP-/i.test(pcCand)) {
+    rememberIpSeat(ip, pcCand);
+  }
 
   if (isLoopbackIp(ip)) {
     if (!pcCand) pcCand = getLocalOsUsername();
     if (!hostCand) hostCand = String(os.hostname() || '').trim().slice(0, 40);
-  } else if (!pcCand || isGenericPcUsername(pcCand) || !hostCand) {
+  } else if ((!pcCand || isGenericPcUsername(pcCand)) && !mappedSeat) {
     const lan = await resolveLanClientInfo(ip);
     if (!pcCand && lan.userName) pcCand = lan.userName;
     if (!hostCand && lan.computerName) hostCand = lan.computerName;
   }
 
-  // 1. Direct roster match by non-generic username first, then computer/host name, then generic username or IP
-  const rosterByPc = pcCand && !isGenericPcUsername(pcCand) ? findRosterByKey(pcCand) : null;
+  const effectivePc = (pcCand && !isGenericPcUsername(pcCand)) ? pcCand : mappedSeat;
+
+  // 1. Direct roster match by specific PC username / remembered IP-seat, then non-generic host, then IP
+  const rosterByPc = effectivePc ? findRosterByKey(effectivePc) : null;
   if (rosterByPc) {
+    rememberIpSeat(ip, rosterByPc.pcUsername);
     return { seatNo: rosterByPc.pcUsername, hostName: hostCand, matchedEntry: rosterByPc };
   }
-  const rosterByHost = hostCand ? findRosterByKey(hostCand) : null;
+  const rosterByHost = hostCand && !isGenericPcUsername(hostCand) ? findRosterByKey(hostCand) : null;
   if (rosterByHost) {
+    rememberIpSeat(ip, rosterByHost.pcUsername);
     return { seatNo: rosterByHost.pcUsername, hostName: hostCand, matchedEntry: rosterByHost };
-  }
-  const rosterByGenericPc = pcCand ? findRosterByKey(pcCand) : null;
-  if (rosterByGenericPc) {
-    return { seatNo: rosterByGenericPc.pcUsername, hostName: hostCand, matchedEntry: rosterByGenericPc };
   }
   const rosterByIp = !isLoopbackIp(ip) ? findRosterByKey(ip) : null;
   if (rosterByIp) {
     return { seatNo: rosterByIp.pcUsername, hostName: hostCand, matchedEntry: rosterByIp };
   }
 
-  // 2. No roster entry: prefer specific PC username, else computer/host name (avoids every lab PC showing "admin")
+  // 2. No roster entry: prefer specific PC username or remembered IP-seat, then non-generic host.
+  //    NEVER fall back to generic "admin" on LAN — use IP-<ip> so every desk is distinct!
   let seatNo = '';
-  if (pcCand && !isGenericPcUsername(pcCand)) {
-    seatNo = pcCand;
+  if (effectivePc) {
+    seatNo = effectivePc;
   } else if (hostCand && !isGenericPcUsername(hostCand)) {
     seatNo = hostCand;
-  } else if (pcCand) {
-    seatNo = pcCand;
-  } else if (hostCand) {
-    seatNo = hostCand;
+  } else if (isLoopbackIp(ip)) {
+    seatNo = pcCand || hostCand || 'LOCAL-PC';
   } else {
-    seatNo = isLoopbackIp(ip) ? 'LOCAL-PC' : `IP-${ip}`;
+    seatNo = `IP-${ip}`;
   }
 
   return { seatNo, hostName: hostCand, matchedEntry: null };
@@ -962,7 +997,7 @@ const server = http.createServer(async (req, res) => {
       }
 
       // Single student actions
-      const studentActionMatch = pathname.match(/^\/api\/admin\/students\/([^/]+)\/(finish|kick|unlock)$/);
+      const studentActionMatch = pathname.match(/^\/api\/admin\/students\/([^/]+)\/(finish|kick|unlock|seat)$/);
       if (method === 'POST' && studentActionMatch) {
         const studentId = decodeURIComponent(studentActionMatch[1]);
         const action = studentActionMatch[2];
@@ -970,7 +1005,27 @@ const server = http.createServer(async (req, res) => {
         if (!student) {
           return sendJson(res, 404, { error: 'Öğrenci bulunamadı' });
         }
-        if (action === 'finish' && student.status === 'in_exam') {
+        if (action === 'seat') {
+          const body = await readJsonBody(req);
+          const rawNewSeat = String(body.seatNo || '').trim().slice(0, 40);
+          if (!rawNewSeat) {
+            return sendJson(res, 400, { error: 'Geçerli bir masa / PC adı giriniz (ör. PC14).' });
+          }
+          const matched = findRosterByKey(rawNewSeat);
+          const finalSeat = matched ? matched.pcUsername : rawNewSeat;
+          student.seatNo = finalSeat;
+          student.pcUsername = finalSeat;
+          if (matched) {
+            student.fullName = matched.fullName;
+            student.tcNo = matched.tcNo;
+            student.rosterMatched = true;
+          } else {
+            student.fullName = finalSeat;
+            student.rosterMatched = false;
+          }
+          rememberIpSeat(student.ip, finalSeat);
+          broadcastStudent(student.id, 'identity_updated', buildStudentSyncPayload(student));
+        } else if (action === 'finish' && student.status === 'in_exam') {
           gradeStudent(student);
           broadcastStudent(student.id, 'exam_finished', buildStudentSyncPayload(student));
         } else if (action === 'unlock' && student.status === 'finished') {
