@@ -136,7 +136,7 @@
         <strong>Öğrenci (Client) Bağlantı Adresi:</strong>
         <span id="lanUrls" style="margin-left: 6px;"></span>
         <div style="font-size: 12px; margin-top: 4px; color: #334155;">
-          Öğrenciler isim yazmaz: client bilgisayarda aşağıdaki başlatıcıyı çalıştırdığınızda bilgisayarın kullanıcı adı (<code>%USERNAME%</code> / <code>whoami</code>) masa numarası olarak otomatik alınır ve aday bilgileri ekrana gelir.
+          Öğrenciler isim yazmaz: client bilgisayarda aşağıdaki başlatıcıyı çalıştırdığınızda bilgisayarın kullanıcı/masa adı (<code>%USERNAME%</code> / <code>%COMPUTERNAME%</code>) otomatik alınır ve doğrudan bekleme ekranı açılır.
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -187,9 +187,8 @@
 
     <div class="tabs-bar no-print">
       <button class="tab-btn active" data-tab="students">1. Salon & Öğrenci Takibi</button>
-      <button class="tab-btn" data-tab="roster">2. Aday / Masa Listesi</button>
-      <button class="tab-btn" data-tab="questions">3. Soru Bankası Yönetimi</button>
-      <button class="tab-btn" data-tab="settings">4. Sınav Ayarları</button>
+      <button class="tab-btn" data-tab="questions">2. Soru Bankası Yönetimi</button>
+      <button class="tab-btn" data-tab="settings">3. Sınav Ayarları</button>
     </div>
 
     <!-- TAB 1: STUDENTS -->
@@ -203,16 +202,14 @@
       </div>
 
       <div id="emptyStudentsMsg" class="alert alert-info">
-        Henüz salona bağlı öğrenci bilgisayarı yok. Client bilgisayarlarda <code>client-baslat.bat</code> çalıştırıldığında veya üstteki "Öğrenci Ekranını Aç" tıklandığında adaylar kendi bilgisayar kullanıcı adlarıyla otomatik olarak burada listelenir.
+        Henüz salona bağlı öğrenci bilgisayarı yok. Client bilgisayarlarda <code>client-baslat.bat</code> çalıştırıldığında veya üstteki "Öğrenci Ekranını Aç" tıklandığında bilgisayarlar kendi masa/kullanıcı adlarıyla otomatik olarak burada listelenir.
       </div>
 
       <div class="table-wrap">
         <table id="studentsTable" class="hidden">
           <thead>
             <tr>
-              <th>Masa (PC Kullanıcı)</th>
-              <th>Aday Adı Soyadı</th>
-              <th>T.C. / Aday No</th>
+              <th>Masa (Bilgisayar / PC Adı)</th>
               <th>Bağlantı</th>
               <th>Durum</th>
               <th>İlerleme</th>
@@ -221,72 +218,6 @@
             </tr>
           </thead>
           <tbody id="studentsBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- TAB 2: ROSTER (PC USERNAME <-> CANDIDATE MAPPING) -->
-    <section id="tab-roster" class="card hidden">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
-        <div>
-          <h2 class="card-title" style="margin: 0;">Otomatik Aday / Bilgisayar Kullanıcı Adı Eşleştirme</h2>
-          <div style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">
-            Client bilgisayar açıldığında işletim sistemi kullanıcı adı masa numarası olarak alınır ve buradaki aday bilgisi öğrenci ekranına otomatik yüklenir.
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="/api/public/launcher.bat" class="btn btn-primary btn-sm" download="client-baslat.bat">⬇ client-baslat.bat İndir</a>
-          <a href="/api/public/launcher.sh" class="btn btn-outline btn-sm" download="client-baslat.sh">⬇ client-baslat.sh İndir</a>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom: 18px;">
-        <div style="background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
-          <h3 style="margin: 0 0 10px 0; font-size: 15px;">Tekil Aday Ekle / Güncelle</h3>
-          <form id="rosterForm">
-            <div class="form-group">
-              <label class="form-label" for="rPcInput">Bilgisayar Kullanıcı Adı (Masa No)</label>
-              <input id="rPcInput" class="form-input" placeholder="Örn: PC01, PC02, PC14" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="rNameInput">Aday Adı Soyadı</label>
-              <input id="rNameInput" class="form-input" placeholder="Örn: Ahmet Yılmaz" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="rTcInput">T.C. Kimlik / Aday No</label>
-              <input id="rTcInput" class="form-input" inputmode="numeric" maxlength="11" placeholder="11 haneli T.C. No (boşsa otomatik üretilir)" />
-            </div>
-            <button type="submit" class="btn btn-primary btn-sm">Listeye Kaydet / Güncelle</button>
-          </form>
-        </div>
-
-        <div style="background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
-          <h3 style="margin: 0 0 10px 0; font-size: 15px;">Toplu Liste Yapıştır (Excel / CSV)</h3>
-          <p style="font-size: 12.5px; color: var(--text-muted); margin: 0 0 8px 0;">
-            Her satıra <code>KullanıcıAdı;Ad Soyad;T.C. No</code> biçiminde yapıştırın:
-          </p>
-          <textarea id="rosterBulkText" class="form-textarea" rows="5" placeholder="PC01;Ahmet Yılmaz;12345678902&#10;PC02;Zeynep Kaya;23456789014&#10;PC14;Esra Kılıç;55667788994"></textarea>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
-            <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;">
-              <input type="checkbox" id="rosterBulkReplace" /> Mevcut listenin üzerine yaz
-            </label>
-            <button type="button" id="btnRosterBulkImport" class="btn btn-success btn-sm">Toplu Yükle</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Masa No (PC Kullanıcı Adı)</th>
-              <th>Aday Adı Soyadı</th>
-              <th>T.C. Kimlik / Aday No</th>
-              <th>İşlem</th>
-            </tr>
-          </thead>
-          <tbody id="rosterBody"></tbody>
         </table>
       </div>
     </section>
@@ -656,32 +587,8 @@
         : '-';
 
       renderStudentsTable(students);
-      renderRosterTable(state.roster || []);
       renderQuestionsList(state.questions || []);
       syncSettingsForm();
-    }
-
-    function renderRosterTable(list) {
-      const tbody = document.getElementById('rosterBody');
-      if (!tbody) return;
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:16px;">Henüz kayıtlı aday eşleştirmesi yok. Yukarıdan ekleyin.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = list.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td><span class="lan-code">${escapeHtml(r.pcUsername)}</span></td>
-          <td><strong>${escapeHtml(r.fullName)}</strong></td>
-          <td style="font-variant-numeric:tabular-nums;">${escapeHtml(r.tcNo)}</td>
-          <td>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="editRosterItem('${encodeURIComponent(r.pcUsername)}')">Düzenle</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteRosterItem('${encodeURIComponent(r.pcUsername)}')">Sil</button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
     }
 
     function renderStudentsTable(students) {
@@ -714,9 +621,7 @@
 
         return `
           <tr>
-            <td><strong>${escapeHtml(s.seatNo)}</strong></td>
-            <td>${escapeHtml(s.fullName)}</td>
-            <td style="font-variant-numeric: tabular-nums;">${escapeHtml(s.tcNo)}</td>
+            <td><strong style="font-size:15px;">${escapeHtml(s.seatNo)}</strong></td>
             <td><span class="${s.connected ? 'dot-online' : 'dot-offline'}"></span> ${s.connected ? 'Çevrimiçi' : 'Koptu'}<div style="font-size:11px;color:var(--text-muted)">${escapeHtml(s.ip)}</div></td>
             <td>${(stBadge[s.status] || stBadge.waiting)}${readyTag}</td>
             <td>
@@ -727,7 +632,6 @@
             <td class="no-print">
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button class="btn btn-outline btn-sm" onclick="setStudentSeat('${s.id}', '${encodeURIComponent(s.seatNo)}')">Masa Ata</button>
-                ${!s.rosterMatched ? `<button class="btn btn-outline btn-sm" onclick="assignRosterForPc('${encodeURIComponent(s.seatNo)}')">İsim Ata</button>` : ''}
                 ${s.status === 'in_exam' ? `<button class="btn btn-warning btn-sm" onclick="finishStudent('${s.id}')">Bitir</button>` : ''}
                 ${s.status === 'finished' && (state.status === 'running' || state.status === 'paused') ? `<button class="btn btn-outline btn-sm" onclick="unlockStudent('${s.id}')">Kilidi Aç</button>` : ''}
                 <button class="btn btn-outline btn-sm" onclick="kickStudent('${s.id}')">Çıkar</button>
@@ -920,78 +824,12 @@
         document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const tab = btn.dataset.tab;
-        ['students', 'roster', 'questions', 'settings'].forEach((t) => {
-          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        ['students', 'questions', 'settings'].forEach((t) => {
+          const el = document.getElementById(`tab-${t}`);
+          if (el) el.classList.toggle('hidden', t !== tab);
         });
       });
     });
-
-    // Roster (PC Username <-> Candidate) CRUD
-    document.getElementById('rosterForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      try {
-        await api('/api/admin/roster', {
-          method: 'POST',
-          body: JSON.stringify({
-            pcUsername: document.getElementById('rPcInput').value,
-            fullName: document.getElementById('rNameInput').value,
-            tcNo: document.getElementById('rTcInput').value
-          })
-        });
-        document.getElementById('rosterForm').reset();
-      } catch (err) {
-        alert(err.message);
-      }
-    });
-
-    document.getElementById('btnRosterBulkImport').addEventListener('click', async () => {
-      const text = document.getElementById('rosterBulkText').value;
-      const replace = document.getElementById('rosterBulkReplace').checked;
-      if (!text.trim()) {
-        alert('Lütfen önce aday listesini yapıştırın.');
-        return;
-      }
-      try {
-        const res = await api('/api/admin/roster/bulk', {
-          method: 'POST',
-          body: JSON.stringify({ text, replace })
-        });
-        document.getElementById('rosterBulkText').value = '';
-        alert(`${res.imported} aday kaydı başarıyla yüklendi.`);
-      } catch (err) {
-        alert(err.message);
-      }
-    });
-
-    window.assignRosterForPc = (encPc) => {
-      const pc = decodeURIComponent(encPc);
-      const rosterBtn = document.querySelector('.tab-btn[data-tab="roster"]');
-      if (rosterBtn) rosterBtn.click();
-      document.getElementById('rPcInput').value = pc;
-      document.getElementById('rNameInput').value = '';
-      document.getElementById('rTcInput').value = '';
-      document.getElementById('rNameInput').focus();
-    };
-
-    window.editRosterItem = (encPc) => {
-      const pc = decodeURIComponent(encPc);
-      const item = (state && state.roster || []).find((r) => r.pcUsername === pc);
-      if (!item) return;
-      document.getElementById('rPcInput').value = item.pcUsername;
-      document.getElementById('rNameInput').value = item.fullName;
-      document.getElementById('rTcInput').value = item.tcNo;
-      document.getElementById('rNameInput').focus();
-    };
-
-    window.deleteRosterItem = async (encPc) => {
-      const pc = decodeURIComponent(encPc);
-      if (!confirm(`"${pc}" bilgisayar eşleştirmesini silmek istiyor musunuz?`)) return;
-      try {
-        await api(`/api/admin/roster/${encPc}`, { method: 'DELETE' });
-      } catch (err) {
-        alert(err.message);
-      }
-    };
 
     document.getElementById('filterCategory').addEventListener('change', () => {
       qPage = 1;
@@ -1155,10 +993,11 @@
     // CSV Export
     document.getElementById('btnExportCsv').addEventListener('click', () => {
       if (!state || !state.students.length) return;
-      const rows = [['Masa', 'Ad Soyad', 'TC/Aday No', 'Durum', 'Dogru', 'Yanlis', 'Bos', 'Puan', 'Sonuc']];
+      const examName = (state.activeExam && state.activeExam.shortName) || (state.config && state.config.examTypeName) || 'e-Sinav';
+      const rows = [['Masa / PC', 'IP', 'Sinav Dersi', 'Durum', 'Dogru', 'Yanlis', 'Bos', 'Puan', 'Sonuc']];
       state.students.forEach((s) => {
         rows.push([
-          s.seatNo, s.fullName, s.tcNo, s.status,
+          s.seatNo, s.ip || '', examName, s.status,
           s.correctCount ?? '', s.wrongCount ?? '', s.blankCount ?? '',
           s.score ?? '', s.passed === true ? 'BASARILI' : (s.passed === false ? 'BASARISIZ' : '')
         ]);
@@ -1167,7 +1006,8 @@
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'meb-esinav-salon-sonuclari.csv';
+      const slug = (state.config && state.config.examType) || 'esinav';
+      a.download = `meb-${slug}-salon-sonuclari.csv`;
       a.click();
     });
 

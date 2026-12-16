@@ -147,10 +147,7 @@
         <!-- Admin Tabs -->
         <div class="flex gap-1 border-b border-[var(--border)] overflow-x-auto whitespace-nowrap">
           <button class="admin-tab px-3 py-2 text-xs sm:text-sm font-bold border-b-2 border-[#c8102e] text-[var(--foreground)] cursor-pointer" data-atab="salon">
-            Salon & Öğrenciler
-          </button>
-          <button class="admin-tab px-3 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer" data-atab="roster">
-            Aday / Masa Listesi (<span id="tabRosterCount">10</span>)
+            Salon & Bilgisayarlar
           </button>
           <button class="admin-tab px-3 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer" data-atab="bank">
             Soru Bankası (<span id="tabBankCount">20</span>)
@@ -163,9 +160,9 @@
         <!-- Admin Tab 1: Salon & Students -->
         <div id="atab-salon" class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Ağdaki Client Bilgisayarları (Gerçek PC Kullanıcı Adı)</span>
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Ağdaki Client Bilgisayarları (PC / Masa Adı)</span>
             <form id="simConnectForm" class="flex items-center gap-1.5">
-              <input id="simPcInput" required placeholder="PC kullanıcı adı (ör: PC02, PC14, PC25)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] text-xs w-56" />
+              <input id="simPcInput" required placeholder="Masa adı (ör: PC03, PC14)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] text-xs w-48" />
               <button type="submit" id="btnAddDemoStudent" class="px-2.5 py-1.5 rounded-md text-xs font-bold bg-[#1d5fa7] hover:bg-[#174d8a] text-white cursor-pointer whitespace-nowrap">
                 + Client Bağla
               </button>
@@ -175,8 +172,7 @@
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-[var(--content)] border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
-                  <th class="p-2.5 font-bold">Masa (PC Kullanıcı)</th>
-                  <th class="p-2.5 font-bold">Aday</th>
+                  <th class="p-2.5 font-bold">Masa (PC Adı)</th>
                   <th class="p-2.5 font-bold">Durum</th>
                   <th class="p-2.5 font-bold">İlerleme</th>
                   <th class="p-2.5 font-bold">Sonuç</th>
@@ -373,31 +369,10 @@
     const INITIAL_QUESTIONS = PREVIEW_EXAM_BANKS.ehliyet;
 
     // Simulated Server State (persisted in localStorage & synced across tabs!)
-    const PREVIEW_STORE_KEY = 'meb_ehliyet_preview_state_v9';
+    const PREVIEW_STORE_KEY = 'meb_ehliyet_preview_state_v10';
     const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('meb-ehliyet-esinav-preview') : null;
 
-    const DEFAULT_ROSTER = [
-      { pcUsername: 'PC01', tcNo: '12345678902', fullName: 'Ahmet Yılmaz' },
-      { pcUsername: 'PC02', tcNo: '23456789014', fullName: 'Zeynep Kaya' },
-      { pcUsername: 'PC03', tcNo: '34567890126', fullName: 'Mehmet Demir' },
-      { pcUsername: 'PC04', tcNo: '45678901238', fullName: 'Elif Şahin' },
-      { pcUsername: 'PC05', tcNo: '56789012340', fullName: 'Caner Aydın' },
-      { pcUsername: 'PC06', tcNo: '67890123452', fullName: 'Fatma Çelik' },
-      { pcUsername: 'PC07', tcNo: '78901234564', fullName: 'Burak Koç' },
-      { pcUsername: 'PC08', tcNo: '89012345676', fullName: 'Merve Arslan' },
-      { pcUsername: 'PC09', tcNo: '90123456788', fullName: 'Emre Öztürk' },
-      { pcUsername: 'PC10', tcNo: '11223344556', fullName: 'Selin Aksoy' },
-      { pcUsername: 'PC11', tcNo: '22334455668', fullName: 'Murat Yıldız' },
-      { pcUsername: 'PC12', tcNo: '33445566770', fullName: 'Ayşe Doğan' },
-      { pcUsername: 'PC13', tcNo: '44556677882', fullName: 'Hakan Kurt' },
-      { pcUsername: 'PC14', tcNo: '55667788994', fullName: 'Esra Kılıç' },
-      { pcUsername: 'PC15', tcNo: '66778899006', fullName: 'Onur Polat' },
-      { pcUsername: 'PC16', tcNo: '77889900118', fullName: 'Gamze Özdemir' },
-      { pcUsername: 'PC17', tcNo: '88990011220', fullName: 'Serkan Şimşek' },
-      { pcUsername: 'PC18', tcNo: '99001122332', fullName: 'Büşra Yalçın' },
-      { pcUsername: 'PC19', tcNo: '10293847564', fullName: 'Yusuf Karaca' },
-      { pcUsername: 'PC20', tcNo: '20394857616', fullName: 'Derya Güneş' }
-    ];
+    const DEFAULT_ROSTER = [];
 
     function createDefaultState() {
       return {
@@ -416,7 +391,7 @@
         },
         remainingSeconds: 45 * 60,
         questions: INITIAL_QUESTIONS.map((q) => ({ ...q })),
-        roster: DEFAULT_ROSTER.map((r) => ({ ...r })),
+        roster: [],
         activeQuestions: [],
         finishedLocks: { tcNos: [], seatNos: [] },
         students: [
@@ -424,9 +399,9 @@
             id: 'stu_1',
             seatNo: 'PC01',
             pcUsername: 'PC01',
-            tcNo: '12345678902',
-            fullName: 'Ahmet Yılmaz',
-            rosterMatched: true,
+            tcNo: '',
+            fullName: 'PC01',
+            rosterMatched: false,
             joined: true,
             ready: false,
             status: 'waiting',
@@ -437,10 +412,10 @@
           },
           {
             id: 'stu_2',
-            seatNo: 'PC25',
-            pcUsername: 'PC25',
-            tcNo: '90000000025',
-            fullName: 'PC25',
+            seatNo: 'PC02',
+            pcUsername: 'PC02',
+            tcNo: '',
+            fullName: 'PC02',
             rosterMatched: false,
             joined: true,
             ready: false,
@@ -749,10 +724,6 @@
         return `
           <tr class="${st.id === selectedClientId ? 'bg-[var(--content)]' : ''}">
             <td class="p-2.5 font-bold whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-[#0e2a47] text-white text-xs font-mono">${esc(st.seatNo)}</span></td>
-            <td class="p-2.5">
-              <div class="font-semibold">${esc(st.fullName || st.seatNo)}</div>
-              <div class="text-xs text-[var(--muted-foreground)] font-mono">${esc(st.tcNo)}</div>
-            </td>
             <td class="p-2.5 whitespace-nowrap">${stPill}</td>
             <td class="p-2.5 min-w-[110px]">
               <div class="text-xs font-semibold mb-1 tabular-nums">${ansCount} / ${totalQ}</div>
@@ -763,7 +734,6 @@
             <td class="p-2.5 whitespace-nowrap">${resCell}</td>
             <td class="p-2.5 whitespace-nowrap">
               <div class="flex gap-1.5">
-                ${!st.rosterMatched ? `<button onclick="assignPreviewRoster('${encodeURIComponent(st.seatNo)}')" class="px-2 py-1 rounded border border-[var(--border)] text-xs font-semibold hover:bg-[var(--sidebar)] cursor-pointer">İsim Ata</button>` : ''}
                 <button onclick="focusClient('${st.id}')" class="px-2 py-1 rounded border border-[var(--border)] text-xs font-semibold hover:bg-[var(--sidebar)] cursor-pointer">İzle</button>
                 ${st.status === 'in_exam' ? `<button onclick="forceFinishStudent('${st.id}')" class="px-2 py-1 rounded bg-amber-600 text-white text-xs font-semibold cursor-pointer">Bitir</button>` : ''}
                 ${st.status === 'finished' && (serverState.status === 'running' || serverState.status === 'paused') ? `<button onclick="unlockStudent('${st.id}')" class="px-2 py-1 rounded border border-[var(--border)] text-xs font-semibold cursor-pointer">Kilidi Aç</button>` : ''}
@@ -879,23 +849,23 @@
             <div class="p-5 space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-lg border-l-4 border-[#0e2a47] border border-[var(--border)] bg-[var(--card)]">
                 <div>
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Masa (PC Kullanıcısı)</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Masa No (Bilgisayar Adı)</div>
                   <div class="mt-1"><span class="inline-block px-2 py-0.5 rounded bg-[#0e2a47] text-white font-mono font-extrabold text-xs sm:text-sm">${esc(st.seatNo)}</span></div>
                 </div>
                 <div>
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Aday Adı Soyadı</div>
-                  <div class="mt-1 font-extrabold text-sm">${esc(displayName)}</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Sınav Salonu</div>
+                  <div class="mt-1 font-extrabold text-sm">${esc(serverState.config.salonName || 'e-Sınav Salonu')}</div>
                 </div>
                 <div>
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">T.C. Kimlik / Aday No</div>
-                  <div class="mt-1 font-mono font-bold text-sm">${esc(st.tcNo || '-')}</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Aktif Sınav Dersi</div>
+                  <div class="mt-1 font-bold text-sm">${esc((PREVIEW_EXAM_CATALOG[serverState.config.examType] && PREVIEW_EXAM_CATALOG[serverState.config.examType].name) || serverState.config.examTitle)}</div>
                 </div>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg border border-[var(--border)] bg-[var(--card)]">
-                <span class="text-xs text-[var(--muted-foreground)]">Bilgileriniz bu bilgisayarın kullanıcı adına göre otomatik yüklendi.</span>
+                <span class="text-xs text-[var(--muted-foreground)]">Masa numarası bu bilgisayarın kullanıcı adına göre otomatik tanımlandı.</span>
                 <button type="button" onclick="confirmClientReady('${st.id}')" ${st.ready ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${st.ready ? 'border border-emerald-500 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 cursor-default' : 'bg-emerald-600 hover:bg-emerald-700 text-white'}">
-                  ${st.ready ? '✓ Kimlik Onaylandı — Hazırsınız' : '✓ Bilgilerim Doğru, Sınava Hazırım'}
+                  ${st.ready ? '✓ Onaylandı — Hazırsınız' : '✓ Sınava Hazırım'}
                 </button>
               </div>
 
@@ -907,7 +877,7 @@
               </div>
 
               <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm space-y-1.5 text-[var(--muted-foreground)]">
-                <div class="font-bold text-[var(--foreground)]">MEB MTSK (Ehliyet) e-Sınav Bilgileri:</div>
+                <div class="font-bold text-[var(--foreground)]">${esc(serverState.config.examTitle)} Bilgileri:</div>
                 <div>• Süre: <strong>${serverState.config.durationMinutes} dakika</strong> • Soru Sayısı: <strong>${Math.min(serverState.config.questionCount, serverState.questions.length)}</strong></div>
                 <div>• Başarı barajı: <strong>${serverState.config.passScore} puan</strong> (Yanlış cevaplar doğruyu götürmez).</div>
               </div>
@@ -927,9 +897,9 @@
             </div>
             <div class="p-5 rounded-xl bg-[#0e2a47] text-white border-b-4 border-[#c8102e] flex flex-wrap items-center justify-between gap-4">
               <div>
-                <div class="text-xs opacity-80">T.C. MEB MTSK (EHLİYET) e-SINAV SONUÇ BELGESİ</div>
-                <div class="text-lg font-extrabold mt-0.5">${esc(st.fullName)}</div>
-                <div class="text-xs opacity-85">${esc(st.seatNo)} • T.C. ${esc(st.tcNo)}</div>
+                <div class="text-xs opacity-80">${esc(serverState.config.examTitle).toUpperCase()} — SONUÇ BELGESİ</div>
+                <div class="text-lg font-extrabold mt-0.5">${esc(st.seatNo)}</div>
+                <div class="text-xs opacity-85">${esc(serverState.config.salonName || 'e-Sınav Salonu')}</div>
               </div>
               <div class="flex items-center gap-4">
                 <div class="text-right">
@@ -1286,16 +1256,14 @@
         return;
       }
 
-      // Match roster record if present; otherwise auto-open directly with this PC's username in waiting state!
-      const isMatched = Boolean(match);
-      const canonicalSeat = isMatched ? match.pcUsername : pcUser;
+      const canonicalSeat = pcUser;
       const newSt = {
         id: 'stu_' + Date.now(),
         seatNo: canonicalSeat,
         pcUsername: canonicalSeat,
-        tcNo: isMatched ? match.tcNo : String(90000000000 + (Date.now() % 999999999)),
-        fullName: isMatched ? match.fullName : canonicalSeat,
-        rosterMatched: isMatched,
+        tcNo: '',
+        fullName: canonicalSeat,
+        rosterMatched: false,
         joined: true,
         ready: false,
         status: (serverState.status === 'running' || serverState.status === 'paused') ? 'in_exam' : 'waiting',

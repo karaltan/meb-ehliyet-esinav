@@ -1315,6 +1315,7 @@ const server = http.createServer(async (req, res) => {
             student.rosterMatched = true;
           } else {
             student.fullName = finalSeat;
+            student.tcNo = '';
             student.rosterMatched = false;
           }
           rememberIpSeat(student.ip, finalSeat);
@@ -1821,10 +1822,10 @@ const server = http.createServer(async (req, res) => {
         }
       }
 
-      // 4. Auto-join directly with PC's roster record if matched, OR directly with PC username in waiting state!
+      // 4. Auto-join directly with PC username / seat number (no fake names or fake TC numbers)
       const isMatched = Boolean(matchedEntry && !examState.finishedLocks.tcNos.has(matchedEntry.tcNo));
       const fullName = isMatched ? matchedEntry.fullName : seatNo;
-      const tcNo = isMatched ? matchedEntry.tcNo : generateFallbackTc(`${seatNo}@${ip}`);
+      const tcNo = isMatched ? matchedEntry.tcNo : '';
       const initialStatus = (examState.status === 'running' || examState.status === 'paused') ? 'in_exam' : 'waiting';
 
       const id = 'stu_' + crypto.randomBytes(6).toString('hex');

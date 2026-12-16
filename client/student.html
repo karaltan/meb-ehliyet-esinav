@@ -200,24 +200,21 @@
       <div class="auth-card-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
         <div>
           <div style="font-size: 12px; opacity: 0.85;" id="waitSalonName">e-Sınav Salonu - 01</div>
-          <h2 style="margin: 4px 0 0 0; font-size: 20px;">Aday Kimlik Onayı ve Sınav Bekleme</h2>
+          <h2 style="margin: 4px 0 0 0; font-size: 20px;">Masa Bilgisi ve Sınav Bekleme Ekranı</h2>
         </div>
         <span class="badge badge-waiting" id="waitConnBadge">● Sunucuya Bağlı</span>
       </div>
       <div class="auth-card-body">
         <div class="candidate-strip" id="waitCandidateCard"></div>
 
-        <div id="unassignedWarnBox" class="alert alert-warn hidden">
-          ⚠ <strong>Aday Eşleştirmesi Bekleniyor:</strong> Bu bilgisayar (<strong id="unassignedPcName"></strong>) henüz Yönetici Panelindeki <em>Aday / Masa Listesi</em> ile eşleştirilmedi.
-          Başka bir adayın bilgisi bu bilgisayara atanmaz. Salon Başkanı Yönetici Panelinden bu bilgisayar adına aday atadığında bilgileriniz bu ekrana otomatik olarak gelecektir.
-        </div>
+        <div id="unassignedWarnBox" class="alert alert-warn hidden"></div>
 
         <div id="readyBarWrap" class="ready-bar">
           <div style="font-size: 12.5px; color: var(--text-muted); flex: 1; min-width: 220px;">
-            Bilgileriniz bu bilgisayarın kullanıcı adına göre otomatik getirilmiştir. Hatalıysa Salon Başkanına bildiriniz.
+            Masa numaranız bu bilgisayarın kullanıcı adına göre otomatik tanımlandı. Hatalıysa öğretmeninize bildiriniz.
           </div>
           <button type="button" id="btnConfirmReady" class="btn btn-success btn-sm">
-            ✓ Bilgilerim Doğru, Sınava Hazırım
+            ✓ Sınava Hazırım
           </button>
         </div>
 
@@ -585,32 +582,31 @@
         try { localStorage.setItem(PC_USER_KEY, st.seatNo); } catch {}
       }
 
-      const displayName = st.fullName || st.seatNo || 'Aday';
-
+      const seatLabel = st.seatNo || 'PC';
       const titleText = cfg.examTitle || 'T.C. MEB e-Sınavı';
       document.getElementById('hdrExamTitle').textContent = titleText;
       const resBanner = document.getElementById('resExamTitleBanner');
       if (resBanner) resBanner.textContent = `${titleText.toUpperCase()} — SONUÇ BELGESİ`;
       document.getElementById('hdrCandidateInfo').textContent =
-        `Masa: ${st.seatNo || ''} • ${displayName} (T.C. ${st.tcNo || ''})`;
+        `Masa / Bilgisayar: ${seatLabel} • ${cfg.salonName || 'e-Sınav Salonu'}`;
 
-      // Rule updates & Read-only MEB Candidate Card
+      // Rule updates & Read-only MEB PC Seat Card
       document.getElementById('waitSalonName').textContent = cfg.salonName || 'e-Sınav Salonu';
       document.getElementById('ruleDuration').textContent = cfg.durationMinutes || 45;
       document.getElementById('ruleQCount').textContent = cfg.questionCount || 20;
       document.getElementById('rulePass').textContent = cfg.passScore || 70;
       document.getElementById('waitCandidateCard').innerHTML = `
         <div>
-          <div class="id-field-label">Masa No (Bilgisayar Kullanıcısı)</div>
-          <div class="id-field-value"><span class="id-seat-pill">${escapeHtml(st.seatNo)}</span></div>
+          <div class="id-field-label">Masa No (Bilgisayar Adı)</div>
+          <div class="id-field-value"><span class="id-seat-pill">${escapeHtml(seatLabel)}</span></div>
         </div>
         <div>
-          <div class="id-field-label">Aday Adı Soyadı</div>
-          <div class="id-field-value">${escapeHtml(displayName)}</div>
+          <div class="id-field-label">Sınav Salonu</div>
+          <div class="id-field-value">${escapeHtml(cfg.salonName || 'e-Sınav Salonu')}</div>
         </div>
         <div>
-          <div class="id-field-label">T.C. Kimlik / Aday No</div>
-          <div class="id-field-value" style="font-variant-numeric:tabular-nums;">${escapeHtml(st.tcNo || '-')}</div>
+          <div class="id-field-label">Aktif Sınav Dersi</div>
+          <div class="id-field-value">${escapeHtml(cfg.examTypeName || titleText)}</div>
         </div>
       `;
       const warnBox = document.getElementById('unassignedWarnBox');
@@ -866,8 +862,9 @@
     function renderResult(res) {
       if (!res || !syncData) return;
       const st = syncData.student || {};
-      document.getElementById('resCandidateName').textContent = st.fullName || 'Aday';
-      document.getElementById('resMetaInfo').textContent = `${st.seatNo || ''} • T.C. ${st.tcNo || ''} • ${syncData.config.salonName || ''}`;
+      const seatLabel = st.seatNo || st.fullName || 'PC';
+      document.getElementById('resCandidateName').textContent = seatLabel;
+      document.getElementById('resMetaInfo').textContent = `${syncData.config.salonName || 'e-Sınav Salonu'} • ${(syncData.config && syncData.config.examTypeName) || ''}`.replace(/\s*•\s*$/, '');
       document.getElementById('resScore').textContent = res.score;
       document.getElementById('resCorrect').textContent = res.correctCount;
       document.getElementById('resWrong').textContent = res.wrongCount;
