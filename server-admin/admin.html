@@ -213,7 +213,8 @@
     <section id="tab-questions" class="card hidden">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
         <h2 class="card-title" style="margin: 0;">Ehliyet (MTSK) Soru Bankası</h2>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <input id="searchQuestion" class="form-input" style="width: 210px; padding: 6px 10px;" placeholder="Sorularda ara..." />
           <select id="filterCategory" class="form-select" style="width: auto; padding: 6px 10px;">
             <option value="">Tüm Dersler</option>
             <option value="Trafik ve Çevre">Trafik ve Çevre</option>
@@ -226,6 +227,7 @@
           <button id="btnExportJson" class="btn btn-outline btn-sm">JSON Dışa Aktar</button>
         </div>
       </div>
+      <div id="questionsPagination" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;"></div>
       <div id="questionsList"></div>
     </section>
 
@@ -544,21 +546,51 @@
       }).join('');
     }
 
+    let qPage = 1;
+    const Q_PER_PAGE = 20;
+
     function renderQuestionsList(list) {
       const cat = document.getElementById('filterCategory').value;
-      const filtered = cat ? list.filter((q) => q.category === cat) : list;
+      const query = (document.getElementById('searchQuestion')?.value || '').trim().toLowerCase();
+      let filtered = cat ? list.filter((q) => q.category === cat) : list;
+      if (query) {
+        filtered = filtered.filter((q) =>
+          q.text.toLowerCase().includes(query) ||
+          (q.options || []).some((o) => o.toLowerCase().includes(query))
+        );
+      }
+
       const el = document.getElementById('questionsList');
+      const pagEl = document.getElementById('questionsPagination');
 
       if (!filtered.length) {
-        el.innerHTML = '<div class="alert alert-info">Bu kategoride soru bulunamadı.</div>';
+        pagEl.innerHTML = '';
+        el.innerHTML = '<div class="alert alert-info">Eşleşen soru bulunamadı.</div>';
         return;
       }
 
-      el.innerHTML = filtered.map((q, idx) => `
+      const totalPages = Math.max(1, Math.ceil(filtered.length / Q_PER_PAGE));
+      if (qPage > totalPages) qPage = totalPages;
+      if (qPage < 1) qPage = 1;
+      const start = (qPage - 1) * Q_PER_PAGE;
+      const pageItems = filtered.slice(start, start + Q_PER_PAGE);
+
+      pagEl.innerHTML = `
+        <span style="font-size:13px;color:var(--text-muted);font-weight:600;">
+          Toplam <strong>${filtered.length}</strong> soru (${start + 1} - ${start + pageItems.length} arası gösteriliyor • Sınavda rastgele <strong>${state?.config?.questionCount || 20}</strong> soru sorulur)
+        </span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" ${qPage <= 1 ? 'disabled' : ''} onclick="setQPage(${qPage - 1})">← Önceki</button>
+          <span style="font-size:13px;font-weight:700;padding:0 6px;">${qPage} / ${totalPages}</span>
+          <button type="button" class="btn btn-outline btn-sm" ${qPage >= totalPages ? 'disabled' : ''} onclick="setQPage(${qPage + 1})">Sonraki →</button>
+        </div>
+      `;
+
+      el.innerHTML = pageItems.map((q, idx) => `
         <div class="q-list-item">
           <div class="q-item-head">
             <div style="display:flex;align-items:center;gap:8px;">
-              <strong>#${idx + 1}</strong>
+              <strong>#${start + idx + 1}</strong>
               <span class="category-chip">${escapeHtml(q.category)}</span>
               ${q.svg || q.imageUrl ? '<span class="badge badge-waiting">Görselli</span>' : ''}
             </div>
@@ -579,6 +611,11 @@
         </div>
       `).join('');
     }
+
+    window.setQPage = (p) => {
+      qPage = p;
+      if (state) renderQuestionsList(state.questions || []);
+    };
 
     let settingsInitialized = false;
     function syncSettingsForm() {
@@ -682,6 +719,12 @@
     });
 
     document.getElementById('filterCategory').addEventListener('change', () => {
+      qPage = 1;
+      if (state) renderQuestionsList(state.questions || []);
+    });
+
+    document.getElementById('searchQuestion').addEventListener('input', () => {
+      qPage = 1;
       if (state) renderQuestionsList(state.questions || []);
     });
 

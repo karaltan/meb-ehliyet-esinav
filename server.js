@@ -65,7 +65,7 @@ const examState = {
     durationMinutes: 45,
     passScore: 70,
     questionCount: Math.min(20, Math.max(1, questions.length || 20)),
-    shuffleQuestions: false,
+    shuffleQuestions: true,
     showReviewAfterExam: true,
     allowLateJoin: false
   },
@@ -510,6 +510,48 @@ function shuffleArray(arr) {
   return copy;
 }
 
+function selectExamQuestions(allQuestions, count, shuffle) {
+  const target = Math.min(allQuestions.length, Math.max(1, Number(count) || 20));
+  if (!shuffle) {
+    return allQuestions.slice(0, target);
+  }
+
+  // Official MEB MTSK category weights (for 20 questions: 8 Trafik, 5 İlk Yardım, 4 Araç Tekniği, 3 Trafik Adabı)
+  const weights = [
+    ['Trafik ve Çevre', 0.40],
+    ['İlk Yardım', 0.25],
+    ['Araç Tekniği', 0.20],
+    ['Trafik Adabı', 0.15]
+  ];
+
+  const picked = [];
+  const pickedIds = new Set();
+
+  for (const [cat, ratio] of weights) {
+    const quota = Math.round(target * ratio);
+    if (quota <= 0) continue;
+    const catPool = shuffleArray(allQuestions.filter((q) => q.category === cat));
+    for (const q of catPool.slice(0, quota)) {
+      if (picked.length < target && !pickedIds.has(q.id)) {
+        picked.push(q);
+        pickedIds.add(q.id);
+      }
+    }
+  }
+
+  // Fill any shortfall (or rounding remainder) randomly from remaining unused questions
+  if (picked.length < target) {
+    const rest = shuffleArray(allQuestions.filter((q) => !pickedIds.has(q.id)));
+    for (const q of rest) {
+      if (picked.length >= target) break;
+      picked.push(q);
+      pickedIds.add(q.id);
+    }
+  }
+
+  return shuffleArray(picked).slice(0, target);
+}
+
 const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = urlObj.pathname;
@@ -616,9 +658,8 @@ const server = http.createServer(async (req, res) => {
         }
         clearFinishedLocks();
 
-        const count = Math.min(questions.length, Math.max(1, Number(examState.config.questionCount) || questions.length));
-        const pool = examState.config.shuffleQuestions ? shuffleArray(questions) : [...questions];
-        examState.activeQuestions = pool.slice(0, count);
+        const count = Math.min(questions.length, Math.max(1, Number(examState.config.questionCount) || 20));
+        examState.activeQuestions = selectExamQuestions(questions, count, examState.config.shuffleQuestions);
         examState.status = 'running';
         examState.startedAt = Date.now();
         examState.remainingSeconds = examState.config.durationMinutes * 60;
@@ -753,9 +794,6 @@ const server = http.createServer(async (req, res) => {
         };
         questions.push(newQ);
         saveQuestions(questions);
-        if (examState.config.questionCount < questions.length && examState.status === 'waiting') {
-          examState.config.questionCount = questions.length;
-        }
         broadcastAdmin('state');
         return sendJson(res, 201, { question: newQ, state: getAdminSnapshot() });
       }
