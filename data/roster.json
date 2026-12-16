@@ -1,52 +1,22 @@
 [
-  {
-    "pcUsername": "OGRENCI-01",
-    "tcNo": "12345678902",
-    "fullName": "Ahmet Yılmaz"
-  },
-  {
-    "pcUsername": "OGRENCI-02",
-    "tcNo": "23456789014",
-    "fullName": "Zeynep Kaya"
-  },
-  {
-    "pcUsername": "OGRENCI-03",
-    "tcNo": "34567890126",
-    "fullName": "Mehmet Demir"
-  },
-  {
-    "pcUsername": "OGRENCI-04",
-    "tcNo": "45678901238",
-    "fullName": "Elif Şahin"
-  },
-  {
-    "pcUsername": "OGRENCI-05",
-    "tcNo": "56789012340",
-    "fullName": "Caner Aydın"
-  },
-  {
-    "pcUsername": "OGRENCI-06",
-    "tcNo": "67890123452",
-    "fullName": "Fatma Çelik"
-  },
-  {
-    "pcUsername": "OGRENCI-07",
-    "tcNo": "78901234564",
-    "fullName": "Burak Koç"
-  },
-  {
-    "pcUsername": "OGRENCI-08",
-    "tcNo": "89012345676",
-    "fullName": "Merve Arslan"
-  },
-  {
-    "pcUsername": "OGRENCI-09",
-    "tcNo": "90123456788",
-    "fullName": "Emre Öztürk"
-  },
-  {
-    "pcUsername": "OGRENCI-10",
-    "tcNo": "11223344556",
-    "fullName": "Selin Aksoy"
-  }
+  { "pcUsername": "PC01", "tcNo": "12345678902", "fullName": "Ahmet Yılmaz" },
+  { "pcUsername": "PC02", "tcNo": "23456789014", "fullName": "Zeynep Kaya" },
+  { "pcUsername": "PC03", "tcNo": "34567890126", "fullName": "Mehmet Demir" },
+  { "pcUsername": "PC04", "tcNo": "45678901238", "fullName": "Elif Şahin" },
+  { "pcUsername": "PC05", "tcNo": "56789012340", "fullName": "Caner Aydın" },
+  { "pcUsername": "PC06", "tcNo": "67890123452", "fullName": "Fatma Çelik" },
+  { "pcUsername": "PC07", "tcNo": "78901234564", "fullName": "Burak Koç" },
+  { "pcUsername": "PC08", "tcNo": "89012345676", "fullName": "Merve Arslan" },
+  { "pcUsername": "PC09", "tcNo": "90123456788", "fullName": "Emre Öztürk" },
+  { "pcUsername": "PC10", "tcNo": "11223344556", "fullName": "Selin Aksoy" },
+  { "pcUsername": "PC11", "tcNo": "22334455668", "fullName": "Murat Yıldız" },
+  { "pcUsername": "PC12", "tcNo": "33445566770", "fullName": "Ayşe Doğan" },
+  { "pcUsername": "PC13", "tcNo": "44556677882", "fullName": "Hakan Kurt" },
+  { "pcUsername": "PC14", "tcNo": "55667788994", "fullName": "Esra Kılıç" },
+  { "pcUsername": "PC15", "tcNo": "66778899006", "fullName": "Onur Polat" },
+  { "pcUsername": "PC16", "tcNo": "77889900118", "fullName": "Gamze Özdemir" },
+  { "pcUsername": "PC17", "tcNo": "88990011220", "fullName": "Serkan Şimşek" },
+  { "pcUsername": "PC18", "tcNo": "99001122332", "fullName": "Büşra Yalçın" },
+  { "pcUsername": "PC19", "tcNo": "10293847564", "fullName": "Yusuf Karaca" },
+  { "pcUsername": "PC20", "tcNo": "20394857616", "fullName": "Derya Güneş" }
 ]

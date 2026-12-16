@@ -1098,7 +1098,7 @@ const server = http.createServer(async (req, res) => {
           }
         }
         if (parsedEntries.length === 0) {
-          return sendJson(res, 400, { error: 'Geçerli aday satırı bulunamadı. Örnek biçim: OGRENCI-01;Ahmet Yılmaz;12345678902' });
+          return sendJson(res, 400, { error: 'Geçerli aday satırı bulunamadı. Örnek biçim: PC01;Ahmet Yılmaz;12345678902' });
         }
         if (body.replace) {
           roster = [];
@@ -1288,7 +1288,7 @@ const server = http.createServer(async (req, res) => {
         }
       }
 
-      // Strictly resolve this client PC's real username / host (NEVER assign sequential OGRENCI-01!)
+      // Strictly resolve this client PC's real username / host (NEVER assign sequential PC01!)
       let seatNo = rawPc || rawHost;
       if (!seatNo && existingByCookie) {
         seatNo = existingByCookie.seatNo;
@@ -1301,6 +1301,9 @@ const server = http.createServer(async (req, res) => {
       }
 
       const matchedEntry = findRosterEntry(seatNo, rawHost, ip);
+      if (matchedEntry && normalizeSeat(seatNo) === normalizeSeat(matchedEntry.pcUsername)) {
+        seatNo = matchedEntry.pcUsername;
+      }
       const candidateTc = matchedEntry ? matchedEntry.tcNo : '';
 
       // 1. Strictly block re-entry if this PC / cookie / TC / IP already finished this session
