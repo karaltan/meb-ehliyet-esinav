@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const dns = require('dns');
 const crypto = require('crypto');
 const { URL } = require('url');
 
@@ -11,6 +12,7 @@ const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
 
 const DATA_DIR = path.join(__dirname, 'data');
 const QUESTIONS_FILE = path.join(DATA_DIR, 'questions.json');
+const ROSTER_FILE = path.join(DATA_DIR, 'roster.json');
 const RESULTS_FILE = path.join(DATA_DIR, 'results.json');
 const ADMIN_HTML = path.join(__dirname, 'server-admin', 'admin.html');
 const STUDENT_HTML = path.join(__dirname, 'client', 'student.html');
@@ -34,6 +36,105 @@ function saveQuestions(list) {
   fs.writeFileSync(QUESTIONS_FILE, JSON.stringify(list, null, 2), 'utf8');
 }
 
+function loadRoster() {
+  try {
+    if (!fs.existsSync(ROSTER_FILE)) return [];
+    const raw = fs.readFileSync(ROSTER_FILE, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveRoster(list) {
+  fs.writeFileSync(ROSTER_FILE, JSON.stringify(list, null, 2), 'utf8');
+}
+
+function resolveClientHostname(ip) {
+  return new Promise((resolve) => {
+    if (!ip || isLoopbackIp(ip)) return resolve('');
+    let done = false;
+    const timer = setTimeout(() => {
+      if (!done) { done = true; resolve(''); }
+    }, 300);
+    dns.reverse(ip, (err, hostnames) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (err || !Array.isArray(hostnames) || !hostnames[0]) return resolve('');
+      resolve(String(hostnames[0]).split('.')[0]);
+    });
+  });
+}
+
+function findRosterEntry(pcUsername, hostName, ip) {
+  const candidates = [pcUsername, hostName, ip]
+    .map((v) => normalizeSeat(v))
+    .filter(Boolean);
+  for (const key of candidates) {
+    const found = roster.find((r) => normalizeSeat(r.pcUsername) === key);
+    if (found) return found;
+  }
+  return null;
+}
+
+function getNextUnassignedRosterEntry() {
+  const usedTcs = new Set();
+  const usedSeats = new Set();
+  for (const s of examState.students.values()) {
+    if (s.tcNo) usedTcs.add(s.tcNo);
+    if (s.seatNo) usedSeats.add(normalizeSeat(s.seatNo));
+  }
+  for (const r of roster) {
+    const normPc = normalizeSeat(r.pcUsername);
+    if (
+      r.tcNo &&
+      !usedTcs.has(r.tcNo) &&
+      !examState.finishedLocks.tcNos.has(r.tcNo) &&
+      !usedSeats.has(normPc) &&
+      !examState.finishedLocks.seatNos.has(normPc)
+    ) {
+      return r;
+    }
+  }
+  return null;
+}
+
+function generateFallbackTc(seed) {
+  const hash = crypto.createHash('sha256').update(String(seed) + ':' + examState.sessionId).digest('hex');
+  const digits = BigInt('0x' + hash.slice(0, 12)).toString().padStart(9, '0').slice(0, 9);
+  return '90' + digits;
+}
+
+function syncConnectedStudentsWithRoster() {
+  let changed = false;
+  for (const student of examState.students.values()) {
+    if (student.status === 'finished') continue;
+    const match = findRosterEntry(student.pcUsername || student.seatNo, '', student.ip);
+    if (match && (student.fullName !== match.fullName || student.tcNo !== match.tcNo)) {
+      student.fullName = match.fullName;
+      student.tcNo = match.tcNo;
+      changed = true;
+      broadcastStudent(student.id, 'identity_updated', buildStudentSyncPayload(student));
+    }
+  }
+  return changed;
+}
+
+function resolvePublicBaseUrl(req, urlObj) {
+  const override = String(urlObj.searchParams.get('serverUrl') || '').trim().replace(/\/+$/, '');
+  if (/^https?:\/\/[^/\s]+/i.test(override)) return override;
+  const hostHeader = String((req.headers && req.headers.host) || '').trim();
+  const isLocalHost = !hostHeader || /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(hostHeader);
+  if (isLocalHost) {
+    const lans = getLanUrls();
+    if (lans.length > 0) return lans[0];
+    return `http://localhost:${PORT}`;
+  }
+  return `http://${hostHeader}`;
+}
+
 function loadResultsHistory() {
   try {
     if (!fs.existsSync(RESULTS_FILE)) return [];
@@ -52,6 +153,7 @@ function appendResultRecord(record) {
 }
 
 let questions = loadQuestions();
+let roster = loadRoster();
 const adminTokens = new Set();
 const adminClients = new Set(); // SSE responses
 const studentStreams = new Map(); // studentId -> Set<res>
@@ -260,8 +362,10 @@ function serializeStudentForAdmin(s) {
     tcNo: s.tcNo,
     fullName: s.fullName,
     seatNo: s.seatNo,
+    pcUsername: s.pcUsername || s.seatNo,
     ip: s.ip,
     status: s.status,
+    ready: Boolean(s.ready),
     connected: s.connected,
     joinedAt: s.joinedAt,
     finishedAt: s.finishedAt,
@@ -290,6 +394,7 @@ function getAdminSnapshot() {
     activeQuestionCount: examState.activeQuestions.length,
     students: studentList.map(serializeStudentForAdmin),
     questions,
+    roster,
     serverInfo: {
       port: PORT,
       lanUrls: getLanUrls()
@@ -341,6 +446,8 @@ function buildStudentSyncPayload(student) {
       tcNo: student.tcNo,
       fullName: student.fullName,
       seatNo: student.seatNo,
+      pcUsername: student.pcUsername || student.seatNo,
+      ready: Boolean(student.ready),
       status: student.status,
       answers: student.answers,
       flagged: student.flagged,
@@ -873,9 +980,116 @@ const server = http.createServer(async (req, res) => {
         broadcastAdmin('state');
         return sendJson(res, 200, { imported: normalized.length, state: getAdminSnapshot() });
       }
+
+      // Admin Roster (PC Kullanıcı Adı <-> Aday Eşleştirme) CRUD
+      if (method === 'GET' && pathname === '/api/admin/roster') {
+        return sendJson(res, 200, { roster });
+      }
+
+      if (method === 'POST' && pathname === '/api/admin/roster') {
+        const body = await readJsonBody(req);
+        const pcUsername = String(body.pcUsername || '').trim().slice(0, 40);
+        const fullName = String(body.fullName || '').trim().slice(0, 80);
+        const tcNo = String(body.tcNo || '').replace(/\D/g, '').slice(0, 11) || generateFallbackTc(pcUsername);
+        if (!pcUsername || !fullName) {
+          return sendJson(res, 400, { error: 'Bilgisayar kullanıcı adı (Masa No) ve Ad Soyad zorunludur.' });
+        }
+        const normKey = normalizeSeat(pcUsername);
+        const idx = roster.findIndex((r) => normalizeSeat(r.pcUsername) === normKey);
+        const entry = { pcUsername, tcNo, fullName };
+        if (idx >= 0) {
+          roster[idx] = entry;
+        } else {
+          roster.push(entry);
+        }
+        saveRoster(roster);
+        syncConnectedStudentsWithRoster();
+        broadcastAdmin('state');
+        return sendJson(res, 200, { entry, roster, state: getAdminSnapshot() });
+      }
+
+      if (method === 'POST' && pathname === '/api/admin/roster/bulk') {
+        const body = await readJsonBody(req);
+        let parsedEntries = [];
+        if (Array.isArray(body.items)) {
+          parsedEntries = body.items
+            .map((it) => ({
+              pcUsername: String((it && it.pcUsername) || '').trim().slice(0, 40),
+              fullName: String((it && it.fullName) || '').trim().slice(0, 80),
+              tcNo: String((it && it.tcNo) || '').replace(/\D/g, '').slice(0, 11)
+            }))
+            .filter((e) => e.pcUsername && e.fullName);
+        } else if (typeof body.text === 'string') {
+          const lines = body.text.split(/\r?\n/);
+          for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line || line.startsWith('#')) continue;
+            const parts = line.split(/[;,\t]+/).map((p) => p.trim()).filter(Boolean);
+            if (parts.length < 2) continue;
+            const pcUsername = parts[0].slice(0, 40);
+            let fullName = '';
+            let tcNo = '';
+            if (parts.length === 2) {
+              fullName = parts[1].slice(0, 80);
+              tcNo = generateFallbackTc(pcUsername);
+            } else {
+              // Support both "PC;Ad Soyad;TC" and "PC;TC;Ad Soyad"
+              const p1Digits = parts[1].replace(/\D/g, '');
+              const p2Digits = parts[2].replace(/\D/g, '');
+              if (p1Digits.length >= 6 && p1Digits.length === parts[1].replace(/\s/g, '').length) {
+                tcNo = p1Digits.slice(0, 11);
+                fullName = parts[2].slice(0, 80);
+              } else {
+                fullName = parts[1].slice(0, 80);
+                tcNo = (p2Digits || generateFallbackTc(pcUsername)).slice(0, 11);
+              }
+            }
+            if (pcUsername && fullName) {
+              parsedEntries.push({ pcUsername, tcNo: tcNo || generateFallbackTc(pcUsername), fullName });
+            }
+          }
+        }
+        if (parsedEntries.length === 0) {
+          return sendJson(res, 400, { error: 'Geçerli aday satırı bulunamadı. Örnek biçim: OGRENCI-01;Ahmet Yılmaz;12345678902' });
+        }
+        if (body.replace) {
+          roster = [];
+        }
+        for (const item of parsedEntries) {
+          const normKey = normalizeSeat(item.pcUsername);
+          const idx = roster.findIndex((r) => normalizeSeat(r.pcUsername) === normKey);
+          const cleanItem = {
+            pcUsername: item.pcUsername,
+            tcNo: item.tcNo || generateFallbackTc(item.pcUsername),
+            fullName: item.fullName
+          };
+          if (idx >= 0) {
+            roster[idx] = cleanItem;
+          } else {
+            roster.push(cleanItem);
+          }
+        }
+        saveRoster(roster);
+        syncConnectedStudentsWithRoster();
+        broadcastAdmin('state');
+        return sendJson(res, 200, { imported: parsedEntries.length, roster, state: getAdminSnapshot() });
+      }
+
+      const rosterMatch = pathname.match(/^\/api\/admin\/roster\/([^/]+)$/);
+      if (rosterMatch && method === 'DELETE') {
+        const key = normalizeSeat(decodeURIComponent(rosterMatch[1]));
+        const prevLen = roster.length;
+        roster = roster.filter((r) => normalizeSeat(r.pcUsername) !== key);
+        if (roster.length === prevLen) {
+          return sendJson(res, 404, { error: 'Kayıt bulunamadı.' });
+        }
+        saveRoster(roster);
+        broadcastAdmin('state');
+        return sendJson(res, 200, { roster, state: getAdminSnapshot() });
+      }
     }
 
-    // Student API routes
+    // Public API & Launcher downloads
     if (method === 'GET' && pathname === '/api/public/info') {
       return sendJson(res, 200, {
         sessionId: examState.sessionId,
@@ -885,14 +1099,65 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
+    if (method === 'GET' && pathname === '/api/public/launcher.bat') {
+      const baseUrl = resolvePublicBaseUrl(req, urlObj);
+      const bat = [
+        '@echo off',
+        'chcp 65001 >nul',
+        'REM T.C. MEB MTSK (Ehliyet) e-Sinav — Ogrenci Bilgisayari Otomatik Baslatici',
+        'REM Client bilgisayarin Windows kullanici adini (%USERNAME%) masa numarasi olarak otomatik gonderir.',
+        `set SERVER_URL=${baseUrl}`,
+        'powershell -NoProfile -Command "$u=[uri]::EscapeDataString($env:USERNAME); $h=[uri]::EscapeDataString($env:COMPUTERNAME); Start-Process (\'%SERVER_URL%/?pc=\' + $u + \'&host=\' + $h)"',
+        ''
+      ].join('\r\n');
+      res.writeHead(200, {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="client-baslat.bat"',
+        'Cache-Control': 'no-store'
+      });
+      res.end(bat);
+      return;
+    }
+
+    if (method === 'GET' && pathname === '/api/public/launcher.sh') {
+      const baseUrl = resolvePublicBaseUrl(req, urlObj);
+      const sh = [
+        '#!/usr/bin/env bash',
+        '# T.C. MEB MTSK (Ehliyet) e-Sınav — Öğrenci Bilgisayarı Otomatik Başlatıcı (Linux / macOS)',
+        `SERVER_URL="\${1:-${baseUrl}}"`,
+        'PC_USER="$(whoami)"',
+        'PC_HOST="$(hostname -s 2>/dev/null || hostname)"',
+        'ENC_USER="$(python3 -c \'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1]))\' "$PC_USER" 2>/dev/null || echo "$PC_USER")"',
+        'ENC_HOST="$(python3 -c \'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1]))\' "$PC_HOST" 2>/dev/null || echo "$PC_HOST")"',
+        'TARGET="${SERVER_URL}/?pc=${ENC_USER}&host=${ENC_HOST}"',
+        'if command -v xdg-open >/dev/null 2>&1; then',
+        '  xdg-open "$TARGET" >/dev/null 2>&1 &',
+        'elif command -v open >/dev/null 2>&1; then',
+        '  open "$TARGET"',
+        'else',
+        '  echo "Tarayıcıda açın: $TARGET"',
+        'fi',
+        ''
+      ].join('\n');
+      res.writeHead(200, {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="client-baslat.sh"',
+        'Cache-Control': 'no-store'
+      });
+      res.end(sh);
+      return;
+    }
+
     if (method === 'GET' && pathname === '/api/student/session') {
       const cookies = parseCookies(req);
       const clientCookieId = cookies.meb_client_id || '';
       const qStudentId = urlObj.searchParams.get('studentId') || '';
+      const qPc = String(urlObj.searchParams.get('pc') || '').trim().slice(0, 40);
       const ip = getClientIp(req);
 
-      // 1. Check if this browser/device already finished this session
-      const lockedFinished = findFinishedStudentForRequest(req, '', '');
+      // 1. Check if this browser/device/PC username already finished this session
+      const matchedForLock = qPc ? findRosterEntry(qPc, '', ip) : null;
+      const lockedFinished = findFinishedStudentForRequest(req, matchedForLock ? matchedForLock.tcNo : '', qPc);
       if (lockedFinished) {
         return sendJson(res, 200, {
           sessionId: examState.sessionId,
@@ -903,11 +1168,20 @@ const server = http.createServer(async (req, res) => {
         });
       }
 
-      // 2. Check existing active session by studentId, browser cookie, or LAN IP
+      // 2. Check existing active session by studentId, browser cookie, pc username, or LAN IP
       let found = qStudentId ? examState.students.get(qStudentId) : null;
       if (!found && clientCookieId) {
         for (const s of examState.students.values()) {
           if (s.clientCookieId === clientCookieId) {
+            found = s;
+            break;
+          }
+        }
+      }
+      if (!found && qPc) {
+        const normPc = normalizeSeat(qPc);
+        for (const s of examState.students.values()) {
+          if (normalizeSeat(s.seatNo) === normPc) {
             found = s;
             break;
           }
@@ -941,6 +1215,161 @@ const server = http.createServer(async (req, res) => {
         examStatus: examState.status,
         allowLateJoin: Boolean(examState.config.allowLateJoin)
       });
+    }
+
+    if (method === 'POST' && pathname === '/api/student/auto-join') {
+      const body = await readJsonBody(req);
+      const rawPc = String(body.pcUsername || '').trim().slice(0, 40);
+      const rawHost = String(body.hostName || '').trim().slice(0, 40);
+      const cookies = parseCookies(req);
+      const clientCookieId = cookies.meb_client_id || ('cli_' + crypto.randomBytes(12).toString('hex'));
+      const ip = getClientIp(req);
+      const cookieHeader = {
+        'Set-Cookie': `meb_client_id=${encodeURIComponent(clientCookieId)}; Path=/; HttpOnly; SameSite=Lax`
+      };
+
+      // Check existing student by cookie first so reloads without ?pc keep the same seat
+      let existingByCookie = null;
+      if (cookies.meb_client_id) {
+        for (const s of examState.students.values()) {
+          if (s.clientCookieId === cookies.meb_client_id) {
+            existingByCookie = s;
+            break;
+          }
+        }
+      }
+
+      // Resolve client PC username -> seatNo
+      let seatNo = rawPc || rawHost;
+      if (!seatNo && existingByCookie) {
+        seatNo = existingByCookie.seatNo;
+      }
+      if (!seatNo && !isLoopbackIp(ip)) {
+        const rdns = await resolveClientHostname(ip);
+        seatNo = rdns || `PC-${ip.split('.').pop()}`;
+      }
+      if (!seatNo) {
+        const nextR = getNextUnassignedRosterEntry();
+        seatNo = nextR ? nextR.pcUsername : `PC-${String(examState.students.size + 1).padStart(2, '0')}`;
+      }
+
+      const matchedEntry = findRosterEntry(seatNo, rawHost, ip);
+      const candidateTc = matchedEntry ? matchedEntry.tcNo : '';
+
+      // 1. Strictly block re-entry if this PC / cookie / TC / IP already finished this session
+      const lockedFinished = findFinishedStudentForRequest(req, candidateTc, seatNo);
+      if (lockedFinished) {
+        return sendJson(res, 403, {
+          error: 'Bu oturumda sınav zaten tamamlandı. Yeni sekme açarak tekrar sınava giremezsiniz.',
+          alreadyFinished: true,
+          payload: lockedFinished.lockedWithoutRecord ? null : buildStudentSyncPayload(lockedFinished)
+        }, cookieHeader);
+      }
+
+      // 2. Reuse existing active student (by cookie, seatNo, or non-loopback IP)
+      let existing = existingByCookie;
+      if (!existing) {
+        const normSeat = normalizeSeat(seatNo);
+        for (const s of examState.students.values()) {
+          if (normalizeSeat(s.seatNo) === normSeat || (!isLoopbackIp(ip) && s.ip === ip)) {
+            existing = s;
+            break;
+          }
+        }
+      }
+
+      if (existing) {
+        if (existing.status === 'finished') {
+          return sendJson(res, 403, {
+            error: 'Bu oturumda sınav zaten tamamlandı. Tekrar giriş yapılamaz.',
+            alreadyFinished: true,
+            payload: buildStudentSyncPayload(existing)
+          }, cookieHeader);
+        }
+        if (rawPc && normalizeSeat(existing.seatNo) !== normalizeSeat(rawPc)) {
+          existing.seatNo = rawPc;
+          existing.pcUsername = rawPc;
+        }
+        const liveRoster = findRosterEntry(existing.pcUsername || existing.seatNo, rawHost, ip);
+        if (liveRoster) {
+          existing.fullName = liveRoster.fullName;
+          existing.tcNo = liveRoster.tcNo;
+        }
+        existing.connected = true;
+        existing.ip = ip;
+        existing.clientCookieId = clientCookieId;
+        broadcastAdmin('state');
+        return sendJson(res, 200, buildStudentSyncPayload(existing), cookieHeader);
+      }
+
+      // 3. Enforce exam status & late join settings
+      if (examState.status === 'finished') {
+        return sendJson(res, 403, {
+          error: 'Bu sınav oturumu sona erdi. Yönetici yeni oturum başlatana kadar giriş yapılamaz.'
+        }, cookieHeader);
+      }
+      if ((examState.status === 'running' || examState.status === 'paused') && !examState.config.allowLateJoin) {
+        return sendJson(res, 403, {
+          error: 'Sınav başladıktan sonra yeni aday girişi kapalıdır. Teknik sorun varsa Salon Başkanına başvurun.'
+        }, cookieHeader);
+      }
+
+      // 4. Automatically resolve candidate Full Name & T.C. from roster (never typed by student)
+      let fullName = '';
+      let tcNo = '';
+      if (matchedEntry && !examState.finishedLocks.tcNos.has(matchedEntry.tcNo)) {
+        fullName = matchedEntry.fullName;
+        tcNo = matchedEntry.tcNo;
+      } else {
+        const nextEntry = getNextUnassignedRosterEntry();
+        if (nextEntry) {
+          fullName = nextEntry.fullName;
+          tcNo = nextEntry.tcNo;
+        } else {
+          fullName = `Aday (${seatNo})`;
+          tcNo = generateFallbackTc(seatNo);
+        }
+      }
+
+      const id = 'stu_' + crypto.randomBytes(6).toString('hex');
+      const initialStatus = examState.status === 'running' || examState.status === 'paused' ? 'in_exam' : 'waiting';
+      const student = {
+        id,
+        tcNo,
+        fullName,
+        seatNo,
+        pcUsername: seatNo,
+        ready: false,
+        ip,
+        clientCookieId,
+        status: initialStatus,
+        connected: true,
+        joinedAt: Date.now(),
+        finishedAt: null,
+        answers: {},
+        flagged: [],
+        currentQuestion: 0,
+        score: null,
+        correctCount: null,
+        wrongCount: null,
+        blankCount: null,
+        passed: null,
+        categoryBreakdown: [],
+        review: []
+      };
+      examState.students.set(id, student);
+
+      broadcastAdmin('state');
+      return sendJson(res, 200, buildStudentSyncPayload(student), cookieHeader);
+    }
+
+    if (method === 'POST' && pathname === '/api/student/confirm-ready') {
+      const body = await readJsonBody(req);
+      const student = examState.students.get(body.studentId);
+      if (!student) return sendJson(res, 404, { error: 'Öğrenci oturumu bulunamadı.' });
+      student.ready = true;
+      broadcastAdmin('state');
+      return sendJson(res, 200, { ok: true, student: buildStudentSyncPayload(student).student });
     }
 
     if (method === 'POST' && pathname === '/api/student/join') {

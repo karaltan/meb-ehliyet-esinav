@@ -1,0 +1,52 @@
+[
+  {
+    "pcUsername": "OGRENCI-01",
+    "tcNo": "12345678902",
+    "fullName": "Ahmet Yılmaz"
+  },
+  {
+    "pcUsername": "OGRENCI-02",
+    "tcNo": "23456789014",
+    "fullName": "Zeynep Kaya"
+  },
+  {
+    "pcUsername": "OGRENCI-03",
+    "tcNo": "34567890126",
+    "fullName": "Mehmet Demir"
+  },
+  {
+    "pcUsername": "OGRENCI-04",
+    "tcNo": "45678901238",
+    "fullName": "Elif Şahin"
+  },
+  {
+    "pcUsername": "OGRENCI-05",
+    "tcNo": "56789012340",
+    "fullName": "Caner Aydın"
+  },
+  {
+    "pcUsername": "OGRENCI-06",
+    "tcNo": "67890123452",
+    "fullName": "Fatma Çelik"
+  },
+  {
+    "pcUsername": "OGRENCI-07",
+    "tcNo": "78901234564",
+    "fullName": "Burak Koç"
+  },
+  {
+    "pcUsername": "OGRENCI-08",
+    "tcNo": "89012345676",
+    "fullName": "Merve Arslan"
+  },
+  {
+    "pcUsername": "OGRENCI-09",
+    "tcNo": "90123456788",
+    "fullName": "Emre Öztürk"
+  },
+  {
+    "pcUsername": "OGRENCI-10",
+    "tcNo": "11223344556",
+    "fullName": "Selin Aksoy"
+  }
+]
