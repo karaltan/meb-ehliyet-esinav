@@ -207,7 +207,12 @@
       <div class="auth-card-body">
         <div class="candidate-strip" id="waitCandidateCard"></div>
 
-        <div class="ready-bar">
+        <div id="unassignedWarnBox" class="alert alert-warn hidden">
+          ⚠ <strong>Aday Eşleştirmesi Bekleniyor:</strong> Bu bilgisayar (<strong id="unassignedPcName"></strong>) henüz Yönetici Panelindeki <em>Aday / Masa Listesi</em> ile eşleştirilmedi.
+          Başka bir adayın bilgisi bu bilgisayara atanmaz. Salon Başkanı Yönetici Panelinden bu bilgisayar adına aday atadığında bilgileriniz bu ekrana otomatik olarak gelecektir.
+        </div>
+
+        <div id="readyBarWrap" class="ready-bar">
           <div style="font-size: 12.5px; color: var(--text-muted); flex: 1; min-width: 220px;">
             Bilgileriniz bu bilgisayarın kullanıcı adına göre otomatik getirilmiştir. Hatalıysa Salon Başkanına bildiriniz.
           </div>
@@ -216,7 +221,7 @@
           </button>
         </div>
 
-        <div style="text-align: center; padding: 12px 0;">
+        <div id="waitPulseWrap" style="text-align: center; padding: 12px 0;">
           <div class="wait-pulse">
             <span class="pulse-dot"></span>
             Yönetici sınavı başlattığında sorular otomatik olarak açılacaktır...
@@ -521,8 +526,12 @@
         saveStoredSession(payload);
       }
 
+      const isUnassigned = st.status === 'unassigned' || st.rosterMatched === false;
+
       document.getElementById('hdrExamTitle').textContent = cfg.examTitle || 'T.C. MEB MTSK (Ehliyet) e-Sınavı';
-      document.getElementById('hdrCandidateInfo').textContent = `Masa: ${st.seatNo || ''} • ${st.fullName || ''} (T.C. ${st.tcNo || ''})`;
+      document.getElementById('hdrCandidateInfo').textContent = isUnassigned
+        ? `Masa: ${st.seatNo || ''} • Aday Ataması Bekleniyor`
+        : `Masa: ${st.seatNo || ''} • ${st.fullName || ''} (T.C. ${st.tcNo || ''})`;
 
       // Rule updates & Read-only MEB Candidate Card
       document.getElementById('waitSalonName').textContent = cfg.salonName || 'e-Sınav Salonu';
@@ -536,13 +545,17 @@
         </div>
         <div>
           <div class="id-field-label">Aday Adı Soyadı</div>
-          <div class="id-field-value">${escapeHtml(st.fullName)}</div>
+          <div class="id-field-value" style="${isUnassigned ? 'color:#b45309;' : ''}">${isUnassigned ? 'Aday Atanmadı' : escapeHtml(st.fullName)}</div>
         </div>
         <div>
           <div class="id-field-label">T.C. Kimlik / Aday No</div>
-          <div class="id-field-value" style="font-variant-numeric:tabular-nums;">${escapeHtml(st.tcNo)}</div>
+          <div class="id-field-value" style="font-variant-numeric:tabular-nums;${isUnassigned ? 'color:var(--text-muted);' : ''}">${isUnassigned ? '-' : escapeHtml(st.tcNo)}</div>
         </div>
       `;
+      document.getElementById('unassignedPcName').textContent = st.seatNo || '';
+      document.getElementById('unassignedWarnBox').classList.toggle('hidden', !isUnassigned);
+      document.getElementById('readyBarWrap').classList.toggle('hidden', isUnassigned);
+      document.getElementById('waitPulseWrap').classList.toggle('hidden', isUnassigned);
       updateReadyButton(Boolean(st.ready));
 
       answers = { ...(st.answers || {}) };
@@ -558,7 +571,7 @@
         return;
       }
 
-      if ((payload.examStatus === 'running' || payload.examStatus === 'paused') && Array.isArray(payload.questions) && payload.questions.length > 0) {
+      if (!isUnassigned && (payload.examStatus === 'running' || payload.examStatus === 'paused') && Array.isArray(payload.questions) && payload.questions.length > 0) {
         questions = payload.questions;
         if (currentIdx >= questions.length) currentIdx = 0;
         showOnly('viewExam');

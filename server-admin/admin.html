@@ -608,15 +608,19 @@
       tableEl.classList.remove('hidden');
 
       const stBadge = {
+        unassigned: '<span class="badge badge-paused">⚠ Aday Atanmadı</span>',
         waiting: '<span class="badge badge-waiting">Bekliyor</span>',
         in_exam: '<span class="badge badge-running">Sınavda</span>',
         finished: '<span class="badge badge-finished">🔒 Bitirdi</span>'
       };
 
       tbody.innerHTML = students.map((s) => {
+        const isUnassigned = s.status === 'unassigned' || s.rosterMatched === false;
         const pct = s.totalQuestions ? Math.round((s.answeredCount / s.totalQuestions) * 100) : 0;
         const resultHtml = s.status === 'finished'
           ? `<strong>${s.score} Puan</strong> <span class="badge ${s.passed ? 'badge-pass' : 'badge-fail'}">${s.passed ? 'BAŞARILI' : 'BAŞARISIZ'}</span><div style="font-size:11.5px;color:var(--text-muted)">D:${s.correctCount} Y:${s.wrongCount} B:${s.blankCount}</div>`
+          : isUnassigned
+          ? '<span style="color:#b45309;font-size:12px;">Eşleştirme bekliyor</span>'
           : `<span style="color:var(--text-muted)">Soru ${(s.currentQuestion || 0) + 1}</span>`;
         const readyTag = s.status === 'waiting' && s.ready
           ? ' <span class="badge badge-pass" style="margin-left:4px;">✓ Hazır</span>'
@@ -625,7 +629,7 @@
         return `
           <tr>
             <td><strong>${escapeHtml(s.seatNo)}</strong></td>
-            <td>${escapeHtml(s.fullName)}</td>
+            <td style="${isUnassigned ? 'color:#b45309;font-style:italic;' : ''}">${escapeHtml(s.fullName)}</td>
             <td style="font-variant-numeric: tabular-nums;">${escapeHtml(s.tcNo)}</td>
             <td><span class="${s.connected ? 'dot-online' : 'dot-offline'}"></span> ${s.connected ? 'Çevrimiçi' : 'Koptu'}<div style="font-size:11px;color:var(--text-muted)">${escapeHtml(s.ip)}</div></td>
             <td>${(stBadge[s.status] || s.status)}${readyTag}</td>
@@ -636,6 +640,7 @@
             <td>${resultHtml}</td>
             <td class="no-print">
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${isUnassigned ? `<button class="btn btn-primary btn-sm" onclick="assignRosterForPc('${encodeURIComponent(s.seatNo)}')">Aday Ata</button>` : ''}
                 ${s.status === 'in_exam' ? `<button class="btn btn-warning btn-sm" onclick="finishStudent('${s.id}')">Bitir</button>` : ''}
                 ${s.status === 'finished' && (state.status === 'running' || state.status === 'paused') ? `<button class="btn btn-outline btn-sm" onclick="unlockStudent('${s.id}')">Kilidi Aç</button>` : ''}
                 <button class="btn btn-outline btn-sm" onclick="kickStudent('${s.id}')">Çıkar</button>
@@ -854,6 +859,16 @@
         alert(err.message);
       }
     });
+
+    window.assignRosterForPc = (encPc) => {
+      const pc = decodeURIComponent(encPc);
+      const rosterBtn = document.querySelector('.tab-btn[data-tab="roster"]');
+      if (rosterBtn) rosterBtn.click();
+      document.getElementById('rPcInput').value = pc;
+      document.getElementById('rNameInput').value = '';
+      document.getElementById('rTcInput').value = '';
+      document.getElementById('rNameInput').focus();
+    };
 
     window.editRosterItem = (encPc) => {
       const pc = decodeURIComponent(encPc);

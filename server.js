@@ -4,6 +4,7 @@ const path = require('path');
 const os = require('os');
 const dns = require('dns');
 const crypto = require('crypto');
+const { execFile } = require('child_process');
 const { URL } = require('url');
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -51,6 +52,14 @@ function saveRoster(list) {
   fs.writeFileSync(ROSTER_FILE, JSON.stringify(list, null, 2), 'utf8');
 }
 
+function getLocalOsUsername() {
+  try {
+    const info = os.userInfo();
+    if (info && info.username) return String(info.username).trim();
+  } catch {}
+  return String(process.env.USERNAME || process.env.USER || os.hostname() || 'LOCAL-PC').trim();
+}
+
 function resolveClientHostname(ip) {
   return new Promise((resolve) => {
     if (!ip || isLoopbackIp(ip)) return resolve('');
@@ -68,6 +77,35 @@ function resolveClientHostname(ip) {
   });
 }
 
+function resolveNetbiosClientName(ip) {
+  return new Promise((resolve) => {
+    if (!ip || isLoopbackIp(ip) || process.platform !== 'win32') return resolve('');
+    execFile('nbtstat', ['-A', ip], { timeout: 500, windowsHide: true }, (err, stdout) => {
+      if (err || !stdout) return resolve('');
+      const lines = String(stdout).split(/\r?\n/);
+      let computerName = '';
+      let userName = '';
+      for (const line of lines) {
+        const m = line.match(/^\s*([^\s<]+)\s+<([0-9A-Fa-f]{2})>\s+UNIQUE/i);
+        if (!m) continue;
+        const name = m[1].trim();
+        const code = m[2].toUpperCase();
+        if (code === '00' && !computerName) computerName = name;
+        if (code === '03' && name.toUpperCase() !== computerName.toUpperCase()) userName = name;
+      }
+      resolve(userName || computerName || '');
+    });
+  });
+}
+
+async function resolveLanClientIdentity(ip) {
+  const nb = await resolveNetbiosClientName(ip);
+  if (nb) return nb;
+  const rdns = await resolveClientHostname(ip);
+  if (rdns) return rdns;
+  return `IP-${ip}`;
+}
+
 function findRosterEntry(pcUsername, hostName, ip) {
   const candidates = [pcUsername, hostName, ip]
     .map((v) => normalizeSeat(v))
@@ -75,28 +113,6 @@ function findRosterEntry(pcUsername, hostName, ip) {
   for (const key of candidates) {
     const found = roster.find((r) => normalizeSeat(r.pcUsername) === key);
     if (found) return found;
-  }
-  return null;
-}
-
-function getNextUnassignedRosterEntry() {
-  const usedTcs = new Set();
-  const usedSeats = new Set();
-  for (const s of examState.students.values()) {
-    if (s.tcNo) usedTcs.add(s.tcNo);
-    if (s.seatNo) usedSeats.add(normalizeSeat(s.seatNo));
-  }
-  for (const r of roster) {
-    const normPc = normalizeSeat(r.pcUsername);
-    if (
-      r.tcNo &&
-      !usedTcs.has(r.tcNo) &&
-      !examState.finishedLocks.tcNos.has(r.tcNo) &&
-      !usedSeats.has(normPc) &&
-      !examState.finishedLocks.seatNos.has(normPc)
-    ) {
-      return r;
-    }
   }
   return null;
 }
@@ -111,10 +127,31 @@ function syncConnectedStudentsWithRoster() {
   let changed = false;
   for (const student of examState.students.values()) {
     if (student.status === 'finished') continue;
-    const match = findRosterEntry(student.pcUsername || student.seatNo, '', student.ip);
-    if (match && (student.fullName !== match.fullName || student.tcNo !== match.tcNo)) {
-      student.fullName = match.fullName;
-      student.tcNo = match.tcNo;
+    const match = findRosterEntry(student.pcUsername || student.seatNo, student.hostName || '', student.ip);
+    if (match) {
+      const wasUnassigned = !student.rosterMatched || student.status === 'unassigned';
+      const infoChanged = student.fullName !== match.fullName || student.tcNo !== match.tcNo || !student.rosterMatched;
+      if (infoChanged) {
+        student.fullName = match.fullName;
+        student.tcNo = match.tcNo;
+        student.rosterMatched = true;
+        changed = true;
+      }
+      if (wasUnassigned) {
+        const shouldEnterExam = (examState.status === 'running' || examState.status === 'paused') && examState.config.allowLateJoin;
+        student.status = shouldEnterExam ? 'in_exam' : 'waiting';
+        changed = true;
+        broadcastStudent(student.id, shouldEnterExam ? 'exam_started' : 'identity_updated', buildStudentSyncPayload(student));
+      } else if (infoChanged) {
+        broadcastStudent(student.id, 'identity_updated', buildStudentSyncPayload(student));
+      }
+    } else if (student.status === 'waiting' && student.rosterMatched) {
+      // Roster entry was removed while waiting -> revert to unassigned rather than keeping stale identity
+      student.rosterMatched = false;
+      student.status = 'unassigned';
+      student.fullName = 'Aday Atanmadı';
+      student.tcNo = '-';
+      student.ready = false;
       changed = true;
       broadcastStudent(student.id, 'identity_updated', buildStudentSyncPayload(student));
     }
@@ -365,6 +402,7 @@ function serializeStudentForAdmin(s) {
     pcUsername: s.pcUsername || s.seatNo,
     ip: s.ip,
     status: s.status,
+    rosterMatched: Boolean(s.rosterMatched),
     ready: Boolean(s.ready),
     connected: s.connected,
     joinedAt: s.joinedAt,
@@ -447,6 +485,7 @@ function buildStudentSyncPayload(student) {
       fullName: student.fullName,
       seatNo: student.seatNo,
       pcUsername: student.pcUsername || student.seatNo,
+      rosterMatched: Boolean(student.rosterMatched),
       ready: Boolean(student.ready),
       status: student.status,
       answers: student.answers,
@@ -471,7 +510,7 @@ function buildStudentSyncPayload(student) {
         review: [],
         reviewLockedUntilExamEnds: Boolean(examState.config.showReviewAfterExam)
       };
-    } else {
+    } else if (student.status === 'in_exam' && student.rosterMatched !== false) {
       payload.questions = getStudentQuestionsPayload();
     }
   } else if (examState.status === 'finished' && student.status === 'finished') {
@@ -500,6 +539,10 @@ function finishExamForAll() {
 
   const summaryStudents = [];
   for (const student of examState.students.values()) {
+    if (student.status === 'unassigned' || !student.rosterMatched) {
+      broadcastStudent(student.id, 'identity_updated', buildStudentSyncPayload(student));
+      continue;
+    }
     if (student.status !== 'finished') {
       gradeStudent(student);
     }
@@ -779,6 +822,10 @@ const server = http.createServer(async (req, res) => {
         examState.endsAt = Date.now() + examState.remainingSeconds * 1000;
 
         for (const student of examState.students.values()) {
+          if (!student.rosterMatched || student.status === 'unassigned') {
+            student.status = 'unassigned';
+            continue;
+          }
           student.status = 'in_exam';
           student.answers = {};
           student.flagged = [];
@@ -793,7 +840,7 @@ const server = http.createServer(async (req, res) => {
           student.review = [];
         }
 
-        // Push questions to all connected student computers immediately!
+        // Push questions to all matched connected student computers immediately!
         broadcastAllStudents('exam_started', (student) => (student ? buildStudentSyncPayload(student) : {}));
         broadcastAdmin('state');
         return sendJson(res, 200, getAdminSnapshot());
@@ -836,7 +883,8 @@ const server = http.createServer(async (req, res) => {
           examState.students.clear();
         } else {
           for (const student of examState.students.values()) {
-            student.status = 'waiting';
+            student.status = student.rosterMatched ? 'waiting' : 'unassigned';
+            student.ready = false;
             student.answers = {};
             student.flagged = [];
             student.currentQuestion = 0;
@@ -1084,6 +1132,7 @@ const server = http.createServer(async (req, res) => {
           return sendJson(res, 404, { error: 'Kayıt bulunamadı.' });
         }
         saveRoster(roster);
+        syncConnectedStudentsWithRoster();
         broadcastAdmin('state');
         return sendJson(res, 200, { roster, state: getAdminSnapshot() });
       }
@@ -1239,18 +1288,16 @@ const server = http.createServer(async (req, res) => {
         }
       }
 
-      // Resolve client PC username -> seatNo
+      // Strictly resolve this client PC's real username / host (NEVER assign sequential OGRENCI-01!)
       let seatNo = rawPc || rawHost;
       if (!seatNo && existingByCookie) {
         seatNo = existingByCookie.seatNo;
       }
-      if (!seatNo && !isLoopbackIp(ip)) {
-        const rdns = await resolveClientHostname(ip);
-        seatNo = rdns || `PC-${ip.split('.').pop()}`;
+      if (!seatNo && isLoopbackIp(ip)) {
+        seatNo = getLocalOsUsername();
       }
-      if (!seatNo) {
-        const nextR = getNextUnassignedRosterEntry();
-        seatNo = nextR ? nextR.pcUsername : `PC-${String(examState.students.size + 1).padStart(2, '0')}`;
+      if (!seatNo && !isLoopbackIp(ip)) {
+        seatNo = await resolveLanClientIdentity(ip);
       }
 
       const matchedEntry = findRosterEntry(seatNo, rawHost, ip);
@@ -1290,10 +1337,16 @@ const server = http.createServer(async (req, res) => {
           existing.seatNo = rawPc;
           existing.pcUsername = rawPc;
         }
-        const liveRoster = findRosterEntry(existing.pcUsername || existing.seatNo, rawHost, ip);
+        if (rawHost) existing.hostName = rawHost;
+        const liveRoster = findRosterEntry(existing.pcUsername || existing.seatNo, existing.hostName || rawHost, ip);
         if (liveRoster) {
           existing.fullName = liveRoster.fullName;
           existing.tcNo = liveRoster.tcNo;
+          existing.rosterMatched = true;
+          if (existing.status === 'unassigned') {
+            const canEnterExam = (examState.status === 'running' || examState.status === 'paused') && examState.config.allowLateJoin;
+            existing.status = canEnterExam ? 'in_exam' : 'waiting';
+          }
         }
         existing.connected = true;
         existing.ip = ip;
@@ -1314,31 +1367,23 @@ const server = http.createServer(async (req, res) => {
         }, cookieHeader);
       }
 
-      // 4. Automatically resolve candidate Full Name & T.C. from roster (never typed by student)
-      let fullName = '';
-      let tcNo = '';
-      if (matchedEntry && !examState.finishedLocks.tcNos.has(matchedEntry.tcNo)) {
-        fullName = matchedEntry.fullName;
-        tcNo = matchedEntry.tcNo;
-      } else {
-        const nextEntry = getNextUnassignedRosterEntry();
-        if (nextEntry) {
-          fullName = nextEntry.fullName;
-          tcNo = nextEntry.tcNo;
-        } else {
-          fullName = `Aday (${seatNo})`;
-          tcNo = generateFallbackTc(seatNo);
-        }
-      }
+      // 4. Strictly match ONLY this PC's own roster record — NEVER steal another seat's candidate!
+      const isMatched = Boolean(matchedEntry && !examState.finishedLocks.tcNos.has(matchedEntry.tcNo));
+      const fullName = isMatched ? matchedEntry.fullName : 'Aday Atanmadı';
+      const tcNo = isMatched ? matchedEntry.tcNo : '-';
+      const initialStatus = !isMatched
+        ? 'unassigned'
+        : (examState.status === 'running' || examState.status === 'paused' ? 'in_exam' : 'waiting');
 
       const id = 'stu_' + crypto.randomBytes(6).toString('hex');
-      const initialStatus = examState.status === 'running' || examState.status === 'paused' ? 'in_exam' : 'waiting';
       const student = {
         id,
         tcNo,
         fullName,
         seatNo,
         pcUsername: seatNo,
+        hostName: rawHost,
+        rosterMatched: isMatched,
         ready: false,
         ip,
         clientCookieId,
@@ -1367,6 +1412,9 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       const student = examState.students.get(body.studentId);
       if (!student) return sendJson(res, 404, { error: 'Öğrenci oturumu bulunamadı.' });
+      if (!student.rosterMatched || student.status === 'unassigned') {
+        return sendJson(res, 400, { error: 'Bu bilgisayar için henüz aday eşleştirmesi yapılmadı.' });
+      }
       student.ready = true;
       broadcastAdmin('state');
       return sendJson(res, 200, { ok: true, student: buildStudentSyncPayload(student).student });
